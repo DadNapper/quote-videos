@@ -1,0 +1,42 @@
+# How the narrator sounds. Changing model/voice/delivery regenerates audio (paid);
+# changing pauses or loudness does not (they are applied locally to cached audio).
+provider: elevenlabs
+
+# Overridden by ELEVENLABS_VOICE_ID in .env when that is set.
+voice_id: ""
+
+# eleven_multilingual_v2: stable, supports speed and style.
+# eleven_v4: most expressive, but ignores speed and style.
+model: eleven_multilingual_v2
+output_format: mp3_44100_128
+
+delivery:
+  stability: 0.5          # lower = more emotional range, higher = more even
+  similarity: 0.75
+  style: 0.0              # keep near 0 to avoid a theatrical read
+  speaker_boost: true
+  speed: 0.92             # 0.7 - 1.2; slightly slower than conversation
+  seed: 7                 # best-effort repeatability
+
+# Minimum silence after each boundary, in seconds. Natural pauses that are already
+# longer are left alone; shorter ones are extended.
+pauses:
+  sentence: 0.45
+  line_break: 0.45
+  paragraph: 0.85
+
+loudness:
+  target_lufs: -14.0
+  peak_db: -2.0
+
+# Say a word differently without changing what is written on the note.
+# e.g.  Siobhan: Shivawn
+pronunciations: {}
+
+audition:
+  text: |-
+    You don't have to have everything figured out.
+
+    Sometimes, taking the next step is enough.
+  # Voice names or IDs compared by `daily-notes voices audition` when none are given.
+  voices: []

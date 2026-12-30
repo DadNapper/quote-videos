@@ -1,0 +1,165 @@
+"""Message in, validated Short out."""
+
+from __future__ import annotations
+
+import json
+import logging
+import math
+import os
+import re
+import tempfile
+import unicodedata
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from .alignment.words import word_timings
+from .config import Narrator
+from .content.message import parse_message
+from .errors import AlignmentError
+from .media import MediaTools
+from .renderer.animation import plan_reveals
+from .renderer.layout import compute_layout
+from .renderer.video import Scene, draw_safe_area, encode
+from .speech.audio import finish, write_soundtrack
+from .speech.service import SpeechService, spoken_text
+from .templates import FPS, Template
+from .validation.checks import Report, check_content, check_file
+
+log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class RenderResult:
+    video: Path
+    manifest: Path
+    report: Report
+    duration: float
+    billed_characters: int
+
+
+def render_short(
+    text: str,
+    *,
+    template: Template,
+    narrator: Narrator,
+    speech: SpeechService,
+    media: MediaTools,
+    output_dir: Path,
+    output: Path | None = None,
+    show_safe_area: bool = False,
+) -> RenderResult:
+    # Everything that can fail for free happens before narration is paid for.
+    message = parse_message(text)
+    layout = compute_layout(message, template)
+
+    log.info("Generating narration")
+    spoken = spoken_text(message, narrator.pronunciations)
+    narration = speech.narrate(spoken.text, narrator)
+    if narration.timings is None:
+        raise AlignmentError(
+            f"{narration.provider} returned no timing data, and no separate aligner exists yet."
+        )
+    raw = media.decode_audio(narration.audio_path)
+    timed = word_timings(spoken, narration.timings)
+    if timed[-1].start > len(raw) / 48_000:
+        raise AlignmentError("The narration audio is shorter than its timing data.")
+    voice = finish(media, raw, message, timed, narrator.pauses, narrator.loudness)
+
+    intro, hold = template.timing.intro, template.timing.hold
+    speech_end = intro + voice.speech_end
+    frame_count = math.ceil((speech_end + hold) * FPS)
+    duration = frame_count / FPS
+    words = [w.shifted(intro) for w in voice.words]
+    reveals = plan_reveals(message, layout, words, template.animation)
+
+    now = datetime.now(UTC)
+    paid = speech.provider.paid
+    output = output or output_dir / f"{now:%Y%m%d-%H%M%S}-{_slug(message.text)}.mp4"
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    log.info("Rendering %d frames (%.1fs)", frame_count, duration)
+    scene = Scene(template, layout)
+    frames = scene.frames(reveals, frame_count)
+    if show_safe_area:
+        frames = (draw_safe_area(f, template, layout) for f in frames)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=".render-") as work:
+        soundtrack, draft = Path(work) / "sound.wav", Path(work) / "draft.mp4"
+        write_soundtrack(media, voice.samples, soundtrack, intro, duration)
+        encode(media, frames, soundtrack, draft, comment="Daily Notes Studio")
+
+        manifest = {
+            "version": 1,
+            "created_at": now.isoformat(timespec="seconds"),
+            "message": message.text,
+            "template": template.name,
+            "animation": template.animation.mode,
+            # Placeholder narration and debug overlays must never reach the channel.
+            "publishable": paid and not show_safe_area,
+            "narration": {
+                "provider": narration.provider,
+                "voice_id": narration.voice_id,
+                "model": narration.model,
+                "billed_characters": narration.billed_characters,
+                "from_cache": narration.cached,
+                "audio": narration.audio_path.name,
+                "loudness_lufs": round(voice.lufs, 1),
+                "peak_dbfs": round(voice.peak_db, 1),
+                "ends_quietly": voice.ends_quietly,
+            },
+            "timeline": {
+                "fps": FPS,
+                "intro": intro,
+                "speech_end": round(speech_end, 3),
+                "hold": hold,
+                "duration": round(duration, 3),
+            },
+            "font_size": layout.font_size,
+            "safe_area": list(template.safe_area.box),
+            "words": [
+                {
+                    "text": placed.text,
+                    "start": round(timing.start, 3),
+                    "end": round(timing.end, 3),
+                    "box": [round(v, 1) for v in layout.on_canvas(placed)],
+                }
+                for placed, timing in zip(layout.words, words, strict=True)
+            ],
+        }
+        report = validate_video(media, draft, manifest)
+        manifest["validation"] = report.to_dict()
+        # A failed render keeps its file for inspection but can never be published.
+        manifest["publishable"] = manifest["publishable"] and report.passed
+        record = manifest_path(output)
+        record.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(draft, output)
+    return RenderResult(output, record, report, duration, narration.billed_characters)
+
+
+def render_still(text: str, template: Template, *, show_safe_area: bool = False) -> Image.Image:
+    """The finished note as a picture. Free and quick: no narration, no video."""
+    layout = compute_layout(parse_message(text), template)
+    frame: np.ndarray = Scene(template, layout).complete()
+    if show_safe_area:
+        frame = draw_safe_area(frame, template, layout)
+    return Image.fromarray(frame)
+
+
+def validate_video(media: MediaTools, path: Path, manifest: dict | None) -> Report:
+    report = Report()
+    duration = check_file(media, path, report)
+    if duration is not None and manifest is not None:
+        check_content(media, path, manifest, duration, report)
+    return report
+
+
+def manifest_path(video: Path) -> Path:
+    return video.with_suffix(".json")
+
+
+def _slug(text: str) -> str:
+    ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text).strip("-")[:40].strip("-") or "note"

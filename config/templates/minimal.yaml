@@ -1,0 +1,51 @@
+name: minimal
+description: Quiet serif typography on a deep, muted background.
+
+background:
+  color: "#14191b"
+  glow_color: "#263133"
+  glow_center: [0.5, 0.42]
+  glow_radius: 0.7
+  vignette: 0.35
+  grain: 1.6
+
+note:
+  kind: none
+  center: [540, 850]
+  width: 720
+  min_height: 700
+  max_height: 1120
+  rotation: 0
+  padding: {top: 10, right: 12, bottom: 110, left: 12}
+
+text:
+  font: newsreader/Newsreader.ttf
+  axes: {opsz: 60, wght: 380}
+  color: "#ece6d9"
+  opacity: 1.0
+  size_max: 88
+  size_min: 56
+  line_height: 1.2
+  paragraph_gap: 0.55
+  align: left
+  valign: middle
+
+animation:
+  mode: word
+  style: fade
+  lead: 0.05
+  min_reveal: 0.3
+  max_reveal: 0.45
+
+timing: {intro: 0.5, hold: 2.0}
+
+branding:
+  text: daily notes
+  font: newsreader/Newsreader.ttf
+  axes: {opsz: 16, wght: 400}
+  size: 30
+  color: "#ece6d9"
+  opacity: 0.42
+  inset: 12
+
+safe_area: {top: 288, right: 192, bottom: 480, left: 48}

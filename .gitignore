@@ -1,0 +1,20 @@
+# secrets and personal configuration
+.env
+.env.*
+!.env.example
+secrets/
+client_secret*.json
+token*.json
+
+# generated content
+data/
+output/
+
+# local toolchain
+.tools/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

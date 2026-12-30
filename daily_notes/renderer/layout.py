@@ -1,0 +1,288 @@
+"""Deciding where every word goes, once, before anything is animated.
+
+Coordinates are canvas pixels before the note's rotation is applied; `Placement` converts
+them to where they really appear.
+"""
+
+from __future__ import annotations
+
+import math
+import random
+from dataclasses import dataclass
+from functools import lru_cache
+from itertools import pairwise
+
+from ..content.message import Message, Word
+from ..errors import LayoutError
+from ..templates import HEIGHT, WIDTH, Template
+from .fonts import load_font, require_glyphs
+
+MEASURE = 4  # measure at a large size, where hinting and rounding do not matter
+Box = tuple[float, float, float, float]
+
+
+@dataclass(frozen=True)
+class Placement:
+    """A rotation about a point: clockwise degrees, y pointing down."""
+
+    degrees: float
+    cx: float
+    cy: float
+
+    def apply(self, x: float, y: float) -> tuple[float, float]:
+        angle = math.radians(self.degrees)
+        cos, sin = math.cos(angle), math.sin(angle)
+        dx, dy = x - self.cx, y - self.cy
+        return self.cx + cos * dx - sin * dy, self.cy + sin * dx + cos * dy
+
+    def bounds(self, box: Box) -> Box:
+        x0, y0, x1, y1 = box
+        corners = [self.apply(x, y) for x in (x0, x1) for y in (y0, y1)]
+        xs, ys = zip(*corners, strict=True)
+        return min(xs), min(ys), max(xs), max(ys)
+
+
+@dataclass(frozen=True)
+class PlacedWord:
+    index: int
+    text: str
+    x: float  # pen origin
+    baseline: float
+    width: float
+    line: int  # line as wrapped on the note
+    ink: Box  # visible extent
+    tilt: float = 0.0
+
+
+@dataclass(frozen=True)
+class Layout:
+    font_size: int
+    pitch: float
+    words: tuple[PlacedWord, ...]
+    baselines: tuple[float, ...]
+    note: Box
+    placement: Placement
+    signature: PlacedWord | None
+
+    def on_canvas(self, word: PlacedWord) -> Box:
+        return self.placement.bounds(word.ink)
+
+
+def compute_layout(message: Message, template: Template) -> Layout:
+    """Largest readable size at which the whole message fits, or a LayoutError."""
+    style, note = template.text, template.note
+    require_glyphs(message.text, style.font, template.name)
+    if template.signature:
+        require_glyphs(template.signature, template.branding.font, template.name)
+
+    width = note.width - note.padding.left - note.padding.right
+    height = note.max_height - note.padding.top - note.padding.bottom
+    lines = message.lines()
+    measure = _Measure(template)
+
+    longest = max(message.words, key=lambda w: measure.width(w.text, style.size_min))
+    if measure.width(longest.text, style.size_min) > width:
+        raise LayoutError(
+            f"'{longest.text}' is too wide for one line in the '{template.name}' template. "
+            "Split or shorten it."
+        )
+    problems: list[str] = []
+    for size in range(style.size_max, style.size_min - 1, -2):
+        if any(measure.width(w.text, size) > width for w in message.words):
+            continue
+        rows = _wrap_all(lines, size, width, measure)
+        if _height(rows, size, template, measure) <= height:
+            layout = _place(rows, size, template, measure)
+            problems = find_problems(layout, template)
+            if not problems:
+                return layout
+    if problems:
+        raise LayoutError("The text does not sit safely: " + " ".join(problems))
+
+    fits = _words_that_fit(lines, style.size_min, width, height, template, measure)
+    raise LayoutError(
+        f"The message is too long to read comfortably on one '{template.name}' note: about "
+        f"{fits} of its {len(message.words)} words fit at the smallest readable size. Shorten "
+        "it, use fewer line breaks, or split it into separate notes."
+    )
+
+
+def find_problems(layout: Layout, template: Template) -> list[str]:
+    """Anything outside the safe area or note, or words colliding. Empty when all is well."""
+    problems = []
+    left, top, right, bottom = template.safe_area.box
+    x0, y0, x1, y1 = layout.note
+    items = [*layout.words, *([layout.signature] if layout.signature else [])]
+    for word in items:
+        a, b, c, d = layout.on_canvas(word)
+        if a < left or b < top or c > right or d > bottom:
+            problems.append(f"'{word.text}' is outside the safe area.")
+        elif a < 0 or b < 0 or c > WIDTH or d > HEIGHT:
+            problems.append(f"'{word.text}' is outside the frame.")
+        if word.ink[0] < x0 or word.ink[1] < y0 or word.ink[2] > x1 or word.ink[3] > y1:
+            problems.append(f"'{word.text}' runs off the note.")
+    for a, b in pairwise(layout.words):
+        if a.line == b.line and a.ink[2] - b.ink[0] > layout.font_size * 0.12:
+            problems.append(f"'{a.text}' and '{b.text}' overlap.")
+    if layout.signature and layout.words:
+        if max(w.ink[3] for w in layout.words) > layout.signature.ink[1]:
+            problems.append("The text overlaps the channel signature.")
+    return problems
+
+
+class _Measure:
+    def __init__(self, template: Template):
+        self._style = template.text
+
+    def width(self, text: str, size: float) -> float:
+        return _unit_width(self._style.font, _axes(self._style.axes), text) * size
+
+    def ink(self, text: str, size: float) -> Box:
+        return tuple(v * size for v in _unit_ink(self._style.font, _axes(self._style.axes), text))
+
+
+def _axes(axes: dict[str, float]) -> tuple[tuple[str, float], ...]:
+    return tuple(sorted(axes.items()))
+
+
+_EM = 100 * MEASURE
+
+
+@lru_cache(maxsize=4096)
+def _unit_width(font: str, axes, text: str) -> float:
+    return load_font(font, dict(axes), _EM).getlength(text) / _EM
+
+
+@lru_cache(maxsize=4096)
+def _unit_ink(font: str, axes, text: str) -> Box:
+    box = load_font(font, dict(axes), _EM).getbbox(text, anchor="ls")
+    return tuple(v / _EM for v in box)
+
+
+Row = list[Word]
+
+
+def _wrap_all(
+    lines: list[Row], size: float, width: float, measure: _Measure
+) -> list[tuple[Row, bool]]:
+    """Wrapped rows, each flagged when it starts a new paragraph."""
+    rows: list[tuple[Row, bool]] = []
+    paragraph = lines[0][0].paragraph
+    for line in lines:
+        starts_paragraph = line[0].paragraph != paragraph
+        paragraph = line[0].paragraph
+        for i, row in enumerate(wrap(line, size, width, measure)):
+            rows.append((row, starts_paragraph and i == 0))
+    return rows
+
+
+def wrap(words: Row, size: float, width: float, measure: _Measure) -> list[Row]:
+    """Break one line into evenly filled rows (dynamic programming, not greedy filling)."""
+    space = measure.width(" ", size)
+    widths = [measure.width(w.text, size) for w in words]
+    count = len(words)
+    best: list[tuple[float, int]] = [(0.0, count)] * (count + 1)
+    for i in range(count - 1, -1, -1):
+        best[i] = (math.inf, i + 1)
+        row_width = -space
+        for j in range(i + 1, count + 1):
+            row_width += space + widths[j - 1]
+            if row_width > width and j > i + 1:
+                break
+            slack = max(width - row_width, 0) / width
+            cost = slack**2 + 0.08  # the constant discourages needless extra rows
+            if j == count:
+                cost *= 0.6
+                if j - i == 1 and count > 2:
+                    cost += 0.35  # avoid leaving one word alone on the last row
+            elif words[j - 1].ends_clause:
+                cost -= 0.04  # prefer to break where the reader would pause
+            if cost + best[j][0] < best[i][0]:
+                best[i] = (cost + best[j][0], j)
+    rows, i = [], 0
+    while i < count:
+        j = best[i][1]
+        rows.append(words[i:j])
+        i = j
+    return rows
+
+
+def _baselines(rows, size: float, template: Template) -> list[float]:
+    pitch = size * template.text.line_height
+    baselines = [0.0]
+    for _, starts_paragraph in rows[1:]:
+        gap = template.text.paragraph_gap if starts_paragraph else 0
+        baselines.append(baselines[-1] + pitch * (1 + gap))
+    return baselines
+
+
+def _extent(rows, size, template, measure) -> tuple[list[float], float, float]:
+    baselines = _baselines(rows, size, template)
+    top = min(measure.ink(w.text, size)[1] for w in rows[0][0])
+    bottom = baselines[-1] + max(measure.ink(w.text, size)[3] for w in rows[-1][0])
+    return baselines, top, bottom
+
+
+def _height(rows, size, template, measure) -> float:
+    _, top, bottom = _extent(rows, size, template, measure)
+    return bottom - top
+
+
+def _words_that_fit(lines, size, width, height, template, measure) -> int:
+    rows = _wrap_all(lines, size, width, measure)
+    while len(rows) > 1 and _height(rows, size, template, measure) > height:
+        rows.pop()
+    return sum(len(row) for row, _ in rows)
+
+
+def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
+    style, note, pad = template.text, template.note, template.note.padding
+    baselines, top, bottom = _extent(rows, size, template, measure)
+    text_height = bottom - top
+    note_height = min(max(text_height + pad.top + pad.bottom, note.min_height), note.max_height)
+    cx, cy = note.center
+    x0, y0 = cx - note.width / 2, cy - note_height / 2
+    box = (x0, y0, x0 + note.width, y0 + note_height)
+    placement = Placement(note.rotation, cx, cy)
+
+    offset = y0 + pad.top - top
+    if style.valign == "middle":
+        offset += (note_height - pad.top - pad.bottom - text_height) / 2
+    left, available = x0 + pad.left, note.width - pad.left - pad.right
+    space = measure.width(" ", size)
+    # Seeded by the text, so the same message is always written the same way.
+    wobble = random.Random(" ".join(w.text for row, _ in rows for w in row))
+
+    placed: list[PlacedWord] = []
+    for line, ((row, _), baseline) in enumerate(zip(rows, baselines, strict=True)):
+        widths = [measure.width(w.text, size) for w in row]
+        slack = available - sum(widths) - space * (len(row) - 1)
+        x = left + {"left": 0, "center": slack / 2, "right": slack}[style.align]
+        for word, width in zip(row, widths, strict=True):
+            y = baseline + offset + wobble.uniform(-1, 1) * style.jitter.offset
+            tilt = wobble.uniform(-1, 1) * style.jitter.rotation
+            a, b, c, d = measure.ink(word.text, size)
+            ink = Placement(tilt, x + width / 2, y).bounds((x + a, y + b, x + c, y + d))
+            placed.append(PlacedWord(word.index, word.text, x, y, width, line, ink, tilt))
+            x += width + space
+
+    signature = None
+    if template.signature:
+        brand = template.branding
+        axes = _axes(brand.axes)
+        width = _unit_width(brand.font, axes, template.signature) * brand.size
+        a, b, c, d = (v * brand.size for v in _unit_ink(brand.font, axes, template.signature))
+        x = left if style.align == "left" else cx - width / 2
+        y = box[3] - brand.inset
+        ink = (x + a, y + b, x + c, y + d)
+        signature = PlacedWord(-1, template.signature, x, y, width, -1, ink)
+
+    return Layout(
+        font_size=size,
+        pitch=size * style.line_height,
+        words=tuple(placed),
+        baselines=tuple(b + offset for b in baselines),
+        note=box,
+        placement=placement,
+        signature=signature,
+    )

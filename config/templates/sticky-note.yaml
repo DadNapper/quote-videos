@@ -1,0 +1,68 @@
+name: sticky-note
+description: Warm handwritten note on a dark desk, lit by a soft window.
+
+background:
+  color: "#24262e"
+  glow_color: "#574b40"
+  glow_center: [0.42, 0.36]
+  glow_radius: 0.62
+  vignette: 0.45
+  grain: 1.5
+
+light:                    # soft window light falling across the scene
+  strength: 0.3
+  angle: -21
+  softness: 30
+
+note:
+  kind: sticky            # sticky | page | none
+  color: "#f6dc8c"
+  shade_color: "#ecca6c"
+  center: [540, 850]
+  width: 880
+  min_height: 880
+  max_height: 1250
+  rotation: -1.4          # degrees, clockwise positive
+  corner_radius: 5
+  curl: 16                # how far the bottom corners lift, px
+  padding: {top: 92, right: 118, bottom: 150, left: 118}
+  texture: {mottle: 0.01, grain: 0.02, fibers: 420, fiber_strength: 0.05}
+
+shadow:
+  color: "#000000"
+  contact: {offset: [3, 6], blur: 7, opacity: 0.5}
+  ambient: {offset: [16, 38], blur: 42, opacity: 0.55}
+
+text:
+  font: caveat/Caveat.ttf
+  axes: {wght: 640}
+  color: "#2b2733"
+  opacity: 0.94
+  size_max: 112
+  size_min: 74
+  line_height: 0.96
+  paragraph_gap: 0.5
+  align: center
+  valign: middle
+  jitter: {offset: 1.6, rotation: 0.5}
+
+animation:
+  mode: word              # word | phrase | line | character
+  style: ink              # ink = written left to right, fade = opacity only
+  lead: 0.04
+  min_reveal: 0.16
+  max_reveal: 0.5
+  softness: 0.22
+
+timing: {intro: 0.5, hold: 2.0}
+
+branding:
+  text: daily notes
+  font: caveat/Caveat.ttf
+  axes: {wght: 500}
+  size: 44
+  color: "#5a4420"
+  opacity: 0.6
+  inset: 66
+
+safe_area: {top: 288, right: 192, bottom: 480, left: 48}
