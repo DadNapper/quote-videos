@@ -95,6 +95,8 @@ def source_problem(entry: Entry, calendar: Calendar, library: SourceLibrary) -> 
         if entry.excerpt != (wanted.strip('"') != passage.strip('"')):
             return "`excerpt` must be true when, and only when, part of the passage is left out."
         return None
+    if entry.source not in calendar.sources:
+        return "was not compared, because its source is not in the list."
     source = library.text(calendar.sources[entry.source].text_url)
     exact = contains(plain(source), plain(entry.text))
     if not exact and not contains(modern(source), modern(entry.text)):

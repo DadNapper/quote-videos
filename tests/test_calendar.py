@@ -188,6 +188,14 @@ def test_matching_but_unmarked_entries_are_reported():
     )
 
 
+@pytest.mark.parametrize("source", [None, "misspelled"])
+def test_an_unknown_source_does_not_stop_the_other_checks(source):
+    entries = quote(source=source), verse(date="2027-01-02", verified=False)
+    first, second = check_sources(calendar(*entries), FakeLibrary())
+    assert "was not compared" in first
+    assert "set `verified: true`" in second
+
+
 def test_both_outputs_come_from_the_same_record():
     entry = verse()
     (record,) = to_records(calendar(entry), NOTE)
