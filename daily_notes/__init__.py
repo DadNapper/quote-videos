@@ -1,1 +1,1 @@
-"""Daily Notes Studio: written message in, narrated YouTube Short out."""
+"""My Daily Grace Notes: written message in, narrated YouTube Short out."""

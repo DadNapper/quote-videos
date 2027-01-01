@@ -92,7 +92,8 @@ def check_content(
     )
     speech_start, speech_end = timeline["intro"], timeline["speech_end"]
     ordered = all(a["start"] <= b["start"] for a, b in pairwise(words))
-    inside = all(speech_start <= w["start"] < w["end"] <= speech_end + 0.05 for w in words)
+    spoken = [w for w in words if w.get("spoken", True)]
+    inside = all(speech_start <= w["start"] < w["end"] <= speech_end + 0.05 for w in spoken)
     report.add("sync data", ordered and inside, "ordered and within the narration")
 
     report.add(
@@ -100,11 +101,11 @@ def check_content(
         abs(duration - timeline["duration"]) <= 0.1,
         f"{duration:.2f}s, planned {timeline['duration']:.2f}s",
     )
-    hold = duration - speech_end
+    hold = duration - max(speech_end, words[-1]["end"])
     report.add("ending hold", hold >= timeline["hold"] - 0.1, f"{hold:.2f}s")
 
     samples = media.decode_audio(path)
-    last = words[-1]
+    last = spoken[-1]
     closing = samples[int(last["start"] * SAMPLE_RATE) : int((speech_end + 0.05) * SAMPLE_RATE)]
     heard = len(closing) > 0 and float(np.abs(closing).max()) > 0.01
     report.add("narration complete", heard, f"last word audible at {last['start']:.2f}s")

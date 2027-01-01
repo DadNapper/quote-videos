@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .alignment.words import word_timings
+from .alignment.words import WordTiming, word_timings
 from .config import Narrator
 from .content.message import Message, parse_message
 from .errors import AlignmentError
@@ -32,6 +32,11 @@ from .validation.checks import Report, check_content, check_file
 log = logging.getLogger(__name__)
 
 
+# The author is not narrated. It is written once the quote has been heard.
+AUTHOR_DELAY = 0.4
+AUTHOR_STEP = 0.2
+
+
 @dataclass(frozen=True)
 class RenderResult:
     video: Path
@@ -44,7 +49,7 @@ class RenderResult:
 def narrate_message(
     message: Message, narrator: Narrator, speech: SpeechService, media: MediaTools
 ) -> tuple[Narration, FinishedNarration]:
-    """The narration exactly as a video uses it, with every word timed."""
+    """The narration exactly as a video uses it, with every spoken word timed."""
     spoken = spoken_text(message, narrator.pronunciations)
     narration = speech.narrate(spoken.text, narrator)
     if narration.timings is None:
@@ -56,6 +61,13 @@ def narrate_message(
     if timed[-1].start > len(raw) / SAMPLE_RATE:
         raise AlignmentError("The narration audio is shorter than its timing data.")
     return narration, finish(media, raw, message, timed, narrator.pauses, narrator.loudness)
+
+
+def author_timings(message: Message, speech_end: float) -> list[WordTiming]:
+    """When to write the words nobody says, one after another."""
+    silent = [w.index for w in message.words if w.attribution]
+    starts = [speech_end + AUTHOR_DELAY + AUTHOR_STEP * i for i in range(len(silent))]
+    return [WordTiming(i, t, t + AUTHOR_STEP) for i, t in zip(silent, starts, strict=True)]
 
 
 def render_short(
@@ -78,9 +90,10 @@ def render_short(
 
     intro, hold = template.timing.intro, template.timing.hold
     speech_end = intro + voice.speech_end
-    frame_count = math.ceil((speech_end + hold) * FPS)
-    duration = frame_count / FPS
     words = [w.shifted(intro) for w in voice.words]
+    words += author_timings(message, speech_end)
+    frame_count = math.ceil((max(speech_end, words[-1].end) + hold) * FPS)
+    duration = frame_count / FPS
     reveals = plan_reveals(message, layout, words, template.animation)
 
     now = datetime.now(UTC)
@@ -96,7 +109,7 @@ def render_short(
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".render-") as work:
         soundtrack, draft = Path(work) / "sound.wav", Path(work) / "draft.mp4"
         write_soundtrack(media, voice.samples, soundtrack, intro, duration)
-        encode(media, frames, soundtrack, draft, comment="Daily Notes Studio")
+        encode(media, frames, soundtrack, draft, comment="My Daily Grace Notes")
 
         manifest = {
             "version": 1,
@@ -131,6 +144,7 @@ def render_short(
                     "text": placed.text,
                     "start": round(timing.start, 3),
                     "end": round(timing.end, 3),
+                    "spoken": not placed.attribution,
                     "box": [round(v, 1) for v in layout.on_canvas(placed)],
                 }
                 for placed, timing in zip(layout.words, words, strict=True)

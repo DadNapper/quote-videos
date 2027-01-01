@@ -28,16 +28,17 @@ class Scene:
         self.blank = draw_scene(template, layout)
         style = template.text
         self.sprites = [
-            WordSprite.build(w, layout.placement, style.font, style.axes, layout.font_size)
-            for w in layout.words
+            WordSprite.build(w, layout.placement, style.font, style.axes) for w in layout.words
         ]
         self._color = rgb(style.color)
+        faded = style.opacity * style.attribution.opacity
+        self._opacity = [faded if w.attribution else style.opacity for w in layout.words]
 
     def _write(self, canvas: np.ndarray, sprite: WordSprite, progress: float) -> None:
         animation = self.template.animation
         softness = 0.04 if animation.mode == "character" else animation.softness
         alpha = sprite.coverage(progress, softness, animation.style)
-        sprite.blend(canvas, self._color, alpha * self.template.text.opacity)
+        sprite.blend(canvas, self._color, alpha * self._opacity[sprite.index])
 
     def complete(self) -> np.ndarray:
         canvas = self.blank.copy()
@@ -87,6 +88,8 @@ def draw_safe_area(frame: np.ndarray, template: Template, layout: Layout) -> np.
     draw.rectangle((left, top, right, bottom), outline=(255, 90, 90, 255), width=3)
     for word in [*layout.words, *([layout.signature] if layout.signature else [])]:
         draw.rectangle(layout.on_canvas(word), outline=(40, 200, 120, 255), width=2)
+    if layout.logo:
+        draw.rectangle(layout.placement.bounds(layout.logo), outline=(40, 200, 120, 255), width=2)
     return np.asarray(Image.alpha_composite(image, shade).convert("RGB"))
 
 

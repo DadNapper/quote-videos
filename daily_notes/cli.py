@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import config
 from .config import Narrator, Settings, load_narrator, load_settings
-from .content.message import normalize, parse_message
+from .content.message import parse_message
 from .errors import ConfigError, DailyNotesError, SpeechError
 from .media import SAMPLE_RATE, MediaTools
 from .pipeline import manifest_path, narrate_message, render_short, render_still, validate_video
@@ -29,7 +29,7 @@ from .speech.importer import (
     is_importable,
     save_narrator,
 )
-from .speech.service import SpeechService, make_provider
+from .speech.service import SpeechService, make_provider, spoken_text
 from .storage.usage import UsageLedger
 from .templates import AnimationMode, Template, load_template, template_names
 
@@ -73,7 +73,7 @@ def _parser() -> argparse.ArgumentParser:
         source.add_argument("--input", type=Path, help="plain-text file, or - for standard input")
         sub.add_argument("--template", default=DEFAULT_TEMPLATE, help="see `daily-notes templates`")
         sub.add_argument("--safe-area", action="store_true", help="draw the Shorts safe area")
-        sub.add_argument("--signature", help="channel signature written on the note")
+        sub.add_argument("--signature", help="write this on the note instead of the logo")
 
     def provider_option(sub):
         sub.add_argument(
@@ -149,7 +149,7 @@ def _template(args) -> Template:
     if args.signature is not None:
         if not template.branding:
             raise ConfigError(f"The '{template.name}' template has no place for a signature.")
-        branding = template.branding.model_copy(update={"text": args.signature[:40]})
+        branding = template.branding.model_copy(update={"text": args.signature[:40], "logo": None})
         template = template.model_copy(update={"branding": branding})
     if animation := getattr(args, "animation", None):
         changed = template.animation.model_copy(update={"mode": animation})
@@ -264,7 +264,7 @@ def _audition(args) -> int:
         return 0
     available = service.provider.voices()
     chosen = [_find_voice(name, available) for name in wanted or ["mock"]]
-    text = normalize(args.text or narrator.audition.text)
+    text = spoken_text(parse_message(args.text or narrator.audition.text), {}).text
 
     if service.provider.paid and not args.yes:
         print(
@@ -305,7 +305,8 @@ def _audition_narrator(
     """One narrator, both as ElevenLabs delivers it and as it will sound in a video."""
     message, media = parse_message(text), MediaTools.locate(settings)
     if ask and service.provider.paid:
-        print(f"This reads {len(message.text)} characters with {narrator.model} (paid once).")
+        count = len(spoken_text(message, narrator.pronunciations).text)
+        print(f"This reads {count} characters with {narrator.model} (paid once).")
         if _ask("Continue? [y/N] ").lower() not in ("y", "yes"):
             print("Nothing was generated.")
             return

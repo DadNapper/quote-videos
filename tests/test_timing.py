@@ -7,6 +7,7 @@ from daily_notes.config import Pauses
 from daily_notes.content.message import parse_message
 from daily_notes.errors import AlignmentError
 from daily_notes.media import SAMPLE_RATE
+from daily_notes.pipeline import author_timings
 from daily_notes.renderer.animation import Reveal, plan_reveals
 from daily_notes.renderer.layout import compute_layout
 from daily_notes.speech.audio import extend_pauses
@@ -132,3 +133,14 @@ def test_progress_never_goes_backwards():
     reveal = Reveal(0, 1.0, 2.0)
     values = [reveal.progress(t / 10) for t in range(30)]
     assert values == sorted(values) and values[0] == 0 and values[-1] == 1
+
+
+def test_the_author_is_written_after_the_quote_and_never_spoken():
+    message = parse_message('"Do not fear."\n\n— Isaiah 41:10')
+    spoken = spoken_text(message, {})
+    assert spoken.text == '"Do not fear."'
+    assert len(word_timings(spoken, even(spoken.text))) == 3
+    silent = author_timings(message, 5.0)
+    assert [w.index for w in silent] == [3, 4, 5]
+    assert silent[0].start > 5.0 and silent[0].start < silent[1].start < silent[2].start
+    assert author_timings(parse_message("No author."), 5.0) == []

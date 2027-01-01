@@ -24,7 +24,10 @@ log = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class SpokenText:
-    """What the narrator reads. spans[i] locates message word i inside text."""
+    """What the narrator reads: everything but the closing author line.
+
+    spans[i] locates message word i inside text.
+    """
 
     text: str
     spans: tuple[tuple[int, int], ...]
@@ -47,6 +50,8 @@ def spoken_text(message: Message, pronunciations: dict[str, str]) -> SpokenText:
     spans: list[tuple[int, int]] = []
     length = previous_end = 0
     for word in message.words:
+        if word.attribution:
+            break  # always the last words of a message
         gap = message.text[previous_end : word.start]
         core = re.fullmatch(r"(\W*)(.*?)(\W*)", word.text, re.DOTALL)
         said = word.text

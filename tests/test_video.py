@@ -104,3 +104,23 @@ def test_cli_reports_errors_plainly(capsys, tmp_path):
     assert capsys.readouterr().err == "Error: The message is empty.\n"
     assert main(["preview", "--input", str(tmp_path / "none.txt")]) == 1
     assert "Cannot read" in capsys.readouterr().err
+
+
+def test_author_appears_silently_after_the_narration(media, mock_speech, narrator, tmp_path):
+    result = render_short(
+        "Go on.\n— Ann Lee",
+        template=load_template("sticky-note"),
+        narrator=narrator,
+        speech=mock_speech,
+        media=media,
+        output_dir=tmp_path,
+    )
+    assert result.report.passed, result.report.failures
+    manifest = json.loads(result.manifest.read_text("utf-8"))
+    speech_end = manifest["timeline"]["speech_end"]
+    author = [w for w in manifest["words"] if not w["spoken"]]
+    assert [w["text"] for w in author] == ["—", "Ann", "Lee"]
+    assert author[0]["start"] > speech_end
+    assert result.duration >= author[-1]["end"] + manifest["timeline"]["hold"]
+    samples = media.decode_audio(result.video)
+    assert np.abs(samples[int((speech_end + 0.1) * 48_000) :]).max() < 0.01
