@@ -31,6 +31,13 @@ compared before it replaces the old file.
 **Text never moves.** The complete layout is computed first and each word is a pre-rendered mask
 that is uncovered in place. The same message always produces the same layout.
 
+**The logo is printed on the note, not laid over the frame's corner.** The corners are covered by the
+Shorts interface. It replaces the text signature, since both say the same name. It is checked like
+text: inside the safe area, on the note, and never touching the message.
+
+**Curly quotes are for drawing only.** The narrator, timings and manifest keep the message as typed,
+so the change cannot alter a reading or make cached narration be paid for again.
+
 **Text is never shrunk below the template's minimum size.** The message is refused, with an
 estimate of how many words fit.
 

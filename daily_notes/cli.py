@@ -73,7 +73,7 @@ def _parser() -> argparse.ArgumentParser:
         source.add_argument("--input", type=Path, help="plain-text file, or - for standard input")
         sub.add_argument("--template", default=DEFAULT_TEMPLATE, help="see `daily-notes templates`")
         sub.add_argument("--safe-area", action="store_true", help="draw the Shorts safe area")
-        sub.add_argument("--signature", help="channel signature written on the note")
+        sub.add_argument("--signature", help="write this on the note instead of the logo")
 
     def provider_option(sub):
         sub.add_argument(
@@ -149,7 +149,7 @@ def _template(args) -> Template:
     if args.signature is not None:
         if not template.branding:
             raise ConfigError(f"The '{template.name}' template has no place for a signature.")
-        branding = template.branding.model_copy(update={"text": args.signature[:40]})
+        branding = template.branding.model_copy(update={"text": args.signature[:40], "logo": None})
         template = template.model_copy(update={"branding": branding})
     if animation := getattr(args, "animation", None):
         changed = template.animation.model_copy(update={"mode": animation})

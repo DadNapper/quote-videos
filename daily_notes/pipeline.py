@@ -96,7 +96,7 @@ def render_short(
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".render-") as work:
         soundtrack, draft = Path(work) / "sound.wav", Path(work) / "draft.mp4"
         write_soundtrack(media, voice.samples, soundtrack, intro, duration)
-        encode(media, frames, soundtrack, draft, comment="Daily Notes Studio")
+        encode(media, frames, soundtrack, draft, comment="My Daily Grace Notes")
 
         manifest = {
             "version": 1,

@@ -15,6 +15,7 @@ from .errors import ConfigError
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 TEMPLATE_DIR = ROOT / "config" / "templates"
 FONT_DIR = ROOT / "assets" / "fonts"
+BRAND_DIR = ROOT / "assets" / "brand"
 
 
 def _color(value: str) -> str:
@@ -30,8 +31,16 @@ def _font(value: str) -> str:
     return value
 
 
+def _logo(value: str) -> str:
+    path = (BRAND_DIR / value).resolve()
+    if not path.is_relative_to(BRAND_DIR.resolve()) or not path.is_file():
+        raise ValueError(f"logo file not found in assets/brand: {value}")
+    return value
+
+
 Color = Annotated[str, AfterValidator(_color)]
 Font = Annotated[str, AfterValidator(_font)]
+LogoFile = Annotated[str, AfterValidator(_logo)]
 Unit = Annotated[float, Field(ge=0, le=1)]
 Pair = tuple[float, float]
 
@@ -171,7 +180,19 @@ class Timing(Strict):
     hold: float = Field(2.0, ge=0, le=10)
 
 
+class Logo(Strict):
+    """A transparent PNG printed on the note as a watermark."""
+
+    file: LogoFile
+    width: int = Field(200, gt=0, le=600)
+    color: Color | None = None  # one flat color; None keeps the logo's own
+    opacity: Unit = 0.7
+    inset: float = 50  # from the bottom edge of the note to the bottom of the logo
+
+
 class Branding(Strict):
+    """The channel's mark: the logo when there is one, otherwise the text."""
+
     text: str = Field("", max_length=40)
     font: Font
     axes: dict[str, float] = {}
@@ -179,6 +200,7 @@ class Branding(Strict):
     color: Color
     opacity: Unit = 0.6
     inset: float = 60  # baseline distance from the bottom edge of the note
+    logo: Logo | None = None
 
 
 class SafeArea(Strict):
@@ -209,7 +231,11 @@ class Template(Strict):
 
     @cached_property
     def signature(self) -> str:
-        return self.branding.text.strip() if self.branding else ""
+        return self.branding.text.strip() if self.branding and not self.logo else ""
+
+    @property
+    def logo(self) -> Logo | None:
+        return self.branding.logo if self.branding else None
 
 
 def template_names(folder: Path = TEMPLATE_DIR) -> list[str]:

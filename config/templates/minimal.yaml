@@ -11,12 +11,12 @@ background:
 
 note:
   kind: none
-  center: [540, 850]
+  center: [540, 864]
   width: 720
   min_height: 700
-  max_height: 1120
+  max_height: 1148
   rotation: 0
-  padding: {top: 10, right: 12, bottom: 110, left: 12}
+  padding: {top: 10, right: 12, bottom: 180, left: 12}
 
 text:
   font: newsreader/Newsreader.ttf
@@ -40,12 +40,13 @@ animation:
 timing: {intro: 0.5, hold: 2.0}
 
 branding:
-  text: daily notes
+  text: My Daily Grace Notes
   font: newsreader/Newsreader.ttf
   axes: {opsz: 16, wght: 400}
   size: 30
   color: "#ece6d9"
   opacity: 0.42
   inset: 12
+  logo: {file: logo.png, width: 170, color: "#ece6d9", opacity: 0.5, inset: 8}
 
 safe_area: {top: 288, right: 192, bottom: 480, left: 48}

@@ -12,6 +12,10 @@ from ..errors import MessageError
 MAX_CHARACTERS = 2_500
 _INVISIBLE = dict.fromkeys(map(ord, "\u200b\u2060\ufeff\u00ad"))
 _SENTENCE_END = re.compile(r"[.!?…]+[\"'’”»)\]]*$")
+_QUOTE = re.compile("[\"']")
+_BEFORE_OPENING = " \n([{—–-/\"'“‘"
+# Words that start with an apostrophe rather than an opening quote.
+_ELISION = re.compile(r"'(?:tis|twas|til|cause|em|n|\d0s)\b", re.IGNORECASE)
 _CLAUSE_END = re.compile(r"[,;:.!?…—–]+[\"'’”»)\]]*$")
 
 
@@ -23,6 +27,7 @@ class Word:
     end: int
     line: int  # the author's own lines and paragraphs, not wrapped lines
     paragraph: int
+    shown: str  # as drawn on the note, with curly quotes
 
     @property
     def ends_sentence(self) -> bool:
@@ -66,6 +71,19 @@ def normalize(raw: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+def curl_quotes(text: str) -> str:
+    """Straight quotes made typographic, one character for one. Only for drawing."""
+
+    def curl(match: re.Match) -> str:
+        i, mark = match.start(), match.group()
+        opens = (i == 0 or text[i - 1] in _BEFORE_OPENING) and text[i + 1 : i + 2].strip()
+        if mark == '"':
+            return "“" if opens else "”"
+        return "‘" if opens and not _ELISION.match(text, i) else "’"
+
+    return _QUOTE.sub(curl, text)
+
+
 def parse_message(raw: str) -> Message:
     text = normalize(raw)
     if not text:
@@ -80,6 +98,7 @@ def parse_message(raw: str) -> Message:
         )
 
     spans = [m.span() for m in re.finditer(r"\S+", text)]
+    shown = curl_quotes(text)
     words: list[Word] = []
     line = paragraph = 0
     for i, (start, end) in enumerate(spans):
@@ -87,6 +106,6 @@ def parse_message(raw: str) -> Message:
             newlines = text.count("\n", spans[i - 1][1], start)
             line += newlines > 0
             paragraph += newlines > 1
-        words.append(Word(i, text[start:end], start, end, line, paragraph))
+        words.append(Word(i, text[start:end], start, end, line, paragraph, shown[start:end]))
     assert all(a.end <= b.start for a, b in pairwise(words))
     return Message(text, tuple(words))

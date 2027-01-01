@@ -26,11 +26,11 @@ class WordSprite:
         cls, word: PlacedWord, placement: Placement, font: str, axes: dict[str, float], size: float
     ) -> WordSprite:
         face = load_font(font, axes, size * SCALE)
-        a, b, c, d = face.getbbox(word.text, anchor="ls")
+        a, b, c, d = face.getbbox(word.shown, anchor="ls")
         margin = 6
         image = Image.new("L", (math.ceil(c - a) + 2 * margin, math.ceil(d - b) + 2 * margin))
         ImageDraw.Draw(image).text(
-            (margin - a, margin - b), word.text, font=face, fill=255, anchor="ls"
+            (margin - a, margin - b), word.shown, font=face, fill=255, anchor="ls"
         )
 
         # Combine the note's rotation with the word's own tilt about its middle.

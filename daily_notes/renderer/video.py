@@ -87,6 +87,8 @@ def draw_safe_area(frame: np.ndarray, template: Template, layout: Layout) -> np.
     draw.rectangle((left, top, right, bottom), outline=(255, 90, 90, 255), width=3)
     for word in [*layout.words, *([layout.signature] if layout.signature else [])]:
         draw.rectangle(layout.on_canvas(word), outline=(40, 200, 120, 255), width=2)
+    if layout.logo:
+        draw.rectangle(layout.placement.bounds(layout.logo), outline=(40, 200, 120, 255), width=2)
     return np.asarray(Image.alpha_composite(image, shade).convert("RGB"))
 
 

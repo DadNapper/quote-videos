@@ -1,6 +1,7 @@
 """The still scene behind the words: background, light, paper and shadows.
 
-Everything is generated procedurally, so there are no third-party images to license.
+Everything but the channel's own logo is generated procedurally, so there are no third-party
+images to license.
 """
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ import math
 import numpy as np
 from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter
 
-from ..templates import HEIGHT, WIDTH, Template
+from ..templates import BRAND_DIR, HEIGHT, WIDTH, Template
 from .layout import Layout, Placement
 
 SCALE = 2  # supersampling for anything with edges
@@ -29,7 +30,10 @@ def draw_scene(template: Template, layout: Layout) -> np.ndarray:
         if template.shadow:
             _cast_shadows(canvas, template, layout)
         paper, mask = _paper(template, layout, rng)
-        _composite(canvas, paper, mask, layout)
+        _composite(canvas, paper, mask, layout.note[:2], layout.placement)
+    if layout.logo:  # before the light, so shadows fall across it as on the paper
+        ink, mask = _logo(template, layout)
+        _composite(canvas, ink, mask, layout.logo[:2], layout.placement)
     if template.light.strength:
         canvas *= _window_light(template)[..., None]
     if layout.signature:
@@ -174,6 +178,19 @@ def _paper(
     return paper, np.asarray(mask, dtype=np.float32) / 255
 
 
+def _logo(template: Template, layout: Layout) -> tuple[np.ndarray, np.ndarray]:
+    style = template.logo
+    x0, y0, x1, y1 = layout.logo
+    size = (round((x1 - x0) * SCALE), round((y1 - y0) * SCALE))
+    with Image.open(BRAND_DIR / style.file) as image:
+        pixels = image.convert("RGBA").resize(size, Image.Resampling.LANCZOS)
+    pixels = np.asarray(pixels, dtype=np.float32)
+    ink = (
+        np.broadcast_to(rgb(style.color), pixels[..., :3].shape) if style.color else pixels[..., :3]
+    )
+    return ink, pixels[..., 3] / 255 * style.opacity
+
+
 def _draw_rules(paper: np.ndarray, template: Template, layout: Layout) -> None:
     """Rules follow the writing's own line spacing, so the text always sits on them."""
     rules = template.note.rules
@@ -254,9 +271,15 @@ def place(
     return np.stack(channels, axis=-1), tx, ty
 
 
-def _composite(canvas: np.ndarray, paper: np.ndarray, mask: np.ndarray, layout: Layout) -> None:
+def _composite(
+    canvas: np.ndarray,
+    paper: np.ndarray,
+    mask: np.ndarray,
+    origin: tuple[float, float],
+    placement: Placement,
+) -> None:
     premultiplied = np.dstack([paper * mask[..., None], mask])
-    tile, tx, ty = place(premultiplied, layout.note[:2], layout.placement)
+    tile, tx, ty = place(premultiplied, origin, placement)
     h, w = tile.shape[:2]
     cx, cy = max(tx, 0), max(ty, 0)
     ex, ey = min(tx + w, WIDTH), min(ty + h, HEIGHT)

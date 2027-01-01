@@ -1,8 +1,10 @@
+import numpy as np
 import pytest
 from conftest import SAMPLE
 
 from daily_notes.content.message import parse_message
 from daily_notes.errors import ConfigError, LayoutError
+from daily_notes.renderer.artwork import draw_scene
 from daily_notes.renderer.layout import compute_layout, find_problems
 from daily_notes.templates import Template, load_template, template_names
 
@@ -81,3 +83,48 @@ def test_template_mistakes_are_explained():
 
 def test_templates_are_named_after_their_files():
     assert [load_template(n).name for n in template_names()] == template_names()
+
+
+@pytest.mark.parametrize("name", template_names())
+def test_the_logo_is_drawn_inside_the_safe_area_and_nowhere_else(name):
+    template = load_template(name)
+    layout = compute_layout(parse_message(LONG), template)
+    assert layout.signature is None
+    a, b, c, d = layout.placement.bounds(layout.logo)
+    left, top, right, bottom = template.safe_area.box
+    assert left <= a and top <= b and c <= right and d <= bottom
+
+    hidden = template.logo.model_copy(update={"opacity": 0})
+    bare = template.model_copy(
+        update={"branding": template.branding.model_copy(update={"logo": hidden})}
+    )
+    change = np.abs(draw_scene(template, layout).astype(int) - draw_scene(bare, layout)).max(axis=2)
+    ys, xs = np.nonzero(change > 20)
+    assert len(xs) > 1000
+    assert a - 1 <= xs.min() and xs.max() <= c + 1 and b - 1 <= ys.min() and ys.max() <= d + 1
+
+
+def test_a_logo_in_the_way_is_detected():
+    template = load_template("sticky-note")
+    logo = template.logo.model_copy(update={"inset": 400})
+    raised = template.model_copy(
+        update={"branding": template.branding.model_copy(update={"logo": logo})}
+    )
+    with pytest.raises(LayoutError, match="overlaps the logo"):
+        compute_layout(parse_message(LONG), raised)
+
+
+def test_text_signature_is_used_without_a_logo():
+    template = load_template("sticky-note")
+    plain = template.model_copy(
+        update={"branding": template.branding.model_copy(update={"logo": None})}
+    )
+    layout = compute_layout(parse_message(SAMPLE), plain)
+    assert layout.logo is None and layout.signature.text == "My Daily Grace Notes"
+
+
+def test_logo_must_be_in_the_brand_folder():
+    data = load_template("minimal").model_dump()
+    data["branding"]["logo"]["file"] = "../fonts/kalam/OFL.txt"
+    with pytest.raises(ValueError, match="logo file not found"):
+        Template.model_validate(data)

@@ -12,9 +12,11 @@ from dataclasses import dataclass
 from functools import lru_cache
 from itertools import pairwise
 
-from ..content.message import Message, Word
+from PIL import Image
+
+from ..content.message import Message, Word, curl_quotes
 from ..errors import LayoutError
-from ..templates import HEIGHT, WIDTH, Template
+from ..templates import BRAND_DIR, HEIGHT, WIDTH, Template
 from .fonts import load_font, require_glyphs
 
 MEASURE = 4  # measure at a large size, where hinting and rounding do not matter
@@ -45,7 +47,8 @@ class Placement:
 @dataclass(frozen=True)
 class PlacedWord:
     index: int
-    text: str
+    text: str  # as written in the message
+    shown: str  # as drawn
     x: float  # pen origin
     baseline: float
     width: float
@@ -63,6 +66,7 @@ class Layout:
     note: Box
     placement: Placement
     signature: PlacedWord | None
+    logo: Box | None = None  # before the note's rotation, like `note`
 
     def on_canvas(self, word: PlacedWord) -> Box:
         return self.placement.bounds(word.ink)
@@ -71,7 +75,7 @@ class Layout:
 def compute_layout(message: Message, template: Template) -> Layout:
     """Largest readable size at which the whole message fits, or a LayoutError."""
     style, note = template.text, template.note
-    require_glyphs(message.text, style.font, template.name)
+    require_glyphs(curl_quotes(message.text), style.font, template.name)
     if template.signature:
         require_glyphs(template.signature, template.branding.font, template.name)
 
@@ -80,15 +84,15 @@ def compute_layout(message: Message, template: Template) -> Layout:
     lines = message.lines()
     measure = _Measure(template)
 
-    longest = max(message.words, key=lambda w: measure.width(w.text, style.size_min))
-    if measure.width(longest.text, style.size_min) > width:
+    longest = max(message.words, key=lambda w: measure.width(w.shown, style.size_min))
+    if measure.width(longest.shown, style.size_min) > width:
         raise LayoutError(
             f"'{longest.text}' is too wide for one line in the '{template.name}' template. "
             "Split or shorten it."
         )
     problems: list[str] = []
     for size in range(style.size_max, style.size_min - 1, -2):
-        if any(measure.width(w.text, size) > width for w in message.words):
+        if any(measure.width(w.shown, size) > width for w in message.words):
             continue
         rows = _wrap_all(lines, size, width, measure)
         if _height(rows, size, template, measure) <= height:
@@ -127,6 +131,15 @@ def find_problems(layout: Layout, template: Template) -> list[str]:
     if layout.signature and layout.words:
         if max(w.ink[3] for w in layout.words) > layout.signature.ink[1]:
             problems.append("The text overlaps the channel signature.")
+    if layout.logo:
+        a, b, c, d = layout.placement.bounds(layout.logo)
+        if a < left or b < top or c > right or d > bottom:
+            problems.append("The logo is outside the safe area.")
+        a, b, c, d = layout.logo
+        if a < x0 or b < y0 or c > x1 or d > y1:
+            problems.append("The logo runs off the note.")
+        if max(w.ink[3] for w in layout.words) > b:
+            problems.append("The text overlaps the logo.")
     return problems
 
 
@@ -179,7 +192,7 @@ def _wrap_all(
 def wrap(words: Row, size: float, width: float, measure: _Measure) -> list[Row]:
     """Break one line into evenly filled rows (dynamic programming, not greedy filling)."""
     space = measure.width(" ", size)
-    widths = [measure.width(w.text, size) for w in words]
+    widths = [measure.width(w.shown, size) for w in words]
     count = len(words)
     best: list[tuple[float, int]] = [(0.0, count)] * (count + 1)
     for i in range(count - 1, -1, -1):
@@ -218,8 +231,8 @@ def _baselines(rows, size: float, template: Template) -> list[float]:
 
 def _extent(rows, size, template, measure) -> tuple[list[float], float, float]:
     baselines = _baselines(rows, size, template)
-    top = min(measure.ink(w.text, size)[1] for w in rows[0][0])
-    bottom = baselines[-1] + max(measure.ink(w.text, size)[3] for w in rows[-1][0])
+    top = min(measure.ink(w.shown, size)[1] for w in rows[0][0])
+    bottom = baselines[-1] + max(measure.ink(w.shown, size)[3] for w in rows[-1][0])
     return baselines, top, bottom
 
 
@@ -255,15 +268,17 @@ def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
 
     placed: list[PlacedWord] = []
     for line, ((row, _), baseline) in enumerate(zip(rows, baselines, strict=True)):
-        widths = [measure.width(w.text, size) for w in row]
+        widths = [measure.width(w.shown, size) for w in row]
         slack = available - sum(widths) - space * (len(row) - 1)
         x = left + {"left": 0, "center": slack / 2, "right": slack}[style.align]
         for word, width in zip(row, widths, strict=True):
             y = baseline + offset + wobble.uniform(-1, 1) * style.jitter.offset
             tilt = wobble.uniform(-1, 1) * style.jitter.rotation
-            a, b, c, d = measure.ink(word.text, size)
+            a, b, c, d = measure.ink(word.shown, size)
             ink = Placement(tilt, x + width / 2, y).bounds((x + a, y + b, x + c, y + d))
-            placed.append(PlacedWord(word.index, word.text, x, y, width, line, ink, tilt))
+            placed.append(
+                PlacedWord(word.index, word.text, word.shown, x, y, width, line, ink, tilt)
+            )
             x += width + space
 
     signature = None
@@ -275,7 +290,17 @@ def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
         x = left if style.align == "left" else cx - width / 2
         y = box[3] - brand.inset
         ink = (x + a, y + b, x + c, y + d)
-        signature = PlacedWord(-1, template.signature, x, y, width, -1, ink)
+        name = template.signature
+        signature = PlacedWord(-1, name, name, x, y, width, -1, ink)
+
+    logo = None
+    if template.logo:
+        with Image.open(BRAND_DIR / template.logo.file) as image:
+            width = template.logo.width
+            height = width * image.height / image.width
+        x = left if style.align == "left" else cx - width / 2
+        y = box[3] - template.logo.inset
+        logo = (x, y - height, x + width, y)
 
     return Layout(
         font_size=size,
@@ -285,4 +310,5 @@ def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
         note=box,
         placement=placement,
         signature=signature,
+        logo=logo,
     )

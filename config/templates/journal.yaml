@@ -18,14 +18,14 @@ note:
   kind: page
   color: "#f7f0e0"
   shade_color: "#ece1ca"
-  center: [540, 862]
+  center: [540, 845]
   width: 920
   min_height: 1060
   max_height: 1290
   rotation: 0.9
   corner_radius: 14
   curl: 5
-  padding: {top: 120, right: 128, bottom: 150, left: 150}
+  padding: {top: 100, right: 128, bottom: 198, left: 150}
   texture: {mottle: 0.01, grain: 0.016, fibers: 260, fiber_strength: 0.04}
   rules: {color: "#7f97b5", opacity: 0.42, offset: 0.09, thickness: 2}
   margin_line: {x: 112, color: "#c0665c", opacity: 0.45, thickness: 2}
@@ -59,11 +59,12 @@ animation:
 timing: {intro: 0.5, hold: 2.0}
 
 branding:
-  text: daily notes
+  text: My Daily Grace Notes
   font: kalam/Kalam-Regular.ttf
   size: 34
   color: "#26324f"
   opacity: 0.5
   inset: 74
+  logo: {file: logo.png, width: 170, opacity: 0.75, inset: 58}
 
 safe_area: {top: 288, right: 192, bottom: 480, left: 48}
