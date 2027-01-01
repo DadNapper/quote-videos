@@ -85,9 +85,11 @@ says tags matter little and that piles of them are spam, so there are at most ei
 
 ## Assumptions to confirm
 
-- **Safe area** (top 288, right 192, bottom 480, left 48 px). Third-party guides quote 288/192/672/48
-  from Google's *ads* diagram. The bottom is smaller here because ordinary Shorts have no
-  call-to-action button. Check on a phone with a private upload in Phase 2.
+- **Safe area** (top 288, right 192, bottom 480, left 48 px; bottom 370 for the sticky note). Third-party
+  guides quote 288/192/672/48 from Google's *ads* diagram. The bottom is smaller here because ordinary
+  Shorts have no call-to-action button. Measured on the owner's iPhone on 2027-01-01: the icons end at
+  about y=223 and the channel's name starts at about y=1660. The sticky note is centered between them, at
+  y=941; at 839 it looked too high and touched the icons. Other phones have not been checked.
 - **Timestamps with v3.** The documentation neither confirms nor rules this out. Eleven v4 does return
   them: checked with a real narration on 2026-12-31, word starts after a pause were within about 60 ms
   of the sound. If timing is missing, rendering stops with an error rather than guessing. An audition during `voices import`

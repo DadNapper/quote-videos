@@ -4,7 +4,7 @@ description: Warm sticky note in an elegant flared serif, on a dark desk, lit by
 background:
   color: "#24262e"
   glow_color: "#574b40"
-  glow_center: [0.42, 0.36]
+  glow_center: [0.42, 0.41]
   glow_radius: 0.62
   vignette: 0.45
   grain: 1.5
@@ -18,7 +18,7 @@ note:
   kind: sticky            # sticky | page | none
   color: "#f6dc8c"
   shade_color: "#ecca6c"
-  center: [540, 839]
+  center: [540, 941]      # the middle of what a phone leaves clear, not of the frame
   width: 880
   min_height: 880
   max_height: 1272
@@ -70,4 +70,4 @@ branding:
     opacity: 0.75
     inset: 40
 
-safe_area: {top: 288, right: 192, bottom: 480, left: 48}
+safe_area: {top: 288, right: 192, bottom: 370, left: 48}
