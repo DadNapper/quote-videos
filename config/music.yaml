@@ -1,0 +1,14 @@
+# Background music, mixed quietly under the narration of every video.
+
+# Path from the project folder. Leave empty for no music.
+file: music/A Quiet Hour.mp3
+
+# Where in the track to begin, in seconds.
+start: 0.0
+
+# How much quieter than the narrator the music is, in LUFS, from 6 to 40. Higher is quieter.
+below_voice: 10.0
+
+# Seconds. The fade out ends with the video.
+fade_in: 0.5
+fade_out: 2.0

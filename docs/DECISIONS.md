@@ -23,6 +23,12 @@ cap it is 7%, at -18 LUFS instead of -14. YouTube does not turn quiet videos up,
 volume for natural delivery. `narrator.yaml` sets 3 for the current Eleven v4 voice: 7% of its speech
 is lowered by more than 1 dB, against 27% at 6, for 1.4 LUFS less volume.
 
+**Music is levelled against the voice, not to a fixed volume.** Narrations differ in loudness, so the
+part of the track a video uses is measured and set `below_voice` (10) LUFS under that narration. At 18 the voice overpowered it. The
+voice itself is exactly as loud as without music. The track is checked before narration is paid for.
+Because music also plays under the last word, "narration complete" requires sound clearly above the
+music's own peak under that word; otherwise a video with its voice missing would pass.
+
 **An imported narrator comes only from the chosen generation.** Settings ElevenLabs did not record
 take its documented defaults, never the previous configuration. Anything recorded that the app cannot
 send is shown. `narrator.yaml` is edited line by line to keep its comments, then parsed again and
@@ -38,8 +44,13 @@ text: inside the safe area, on the note, and never touching the message.
 **Curly quotes are for drawing only.** The narrator, timings and manifest keep the message as typed,
 so the change cannot alter a reading or make cached narration be paid for again.
 
-**The author line is shown, not read.** A last line starting with a dash is left out of the narration
-request and written 0.4 s after the speech ends. The closing hold starts after that.
+**The author line is shown, not read.** A line starting with a dash at the end of a page is left out of
+the narration request and written 0.4 s after the speech ends, or sooner if the page is about to turn.
+The closing hold starts after that.
+
+**A quote and its reflection are two pages of one note.** Both on one page would make the letters too
+small. The note keeps its size and place, so only the words change. Both pages are narrated in one
+request, so the voice stays the same. A quote is checked to be complete and readable before it fades.
 
 **Text is never shrunk below the template's minimum size.** The message is refused, with an
 estimate of how many words fit.
@@ -55,7 +66,22 @@ Compare with `voices audition --model eleven_v4`.
 have been billed.
 
 **Videos made with placeholder audio or the safe-area overlay are marked `publishable: false`** in
-their manifest. Uploading (Phase 2) must honour that.
+their manifest. `youtube publish` refuses them, and any video whose text differs from the calendar.
+
+**YouTube does the timing.** A video is uploaded early as private with a publish time. The clock that
+matters is then YouTube's, not this computer's. API uploads from projects Google has not audited may be
+public since 2 November 2026; older guides say they are locked as private.
+
+**An upload is written down before the file is sent.** If the connection or the computer fails, the next
+run asks YouTube whether that upload finished, and sends only what is missing. If YouTube no longer
+knows, the owner is asked to look rather than risk publishing twice.
+
+**The app asks for two permissions: upload and read.** Playlists and caption files would need one that
+also allows deleting videos, so they are left out.
+
+**Search wording is written for each day, not made from its theme.** Every title ends with what someone
+would type, and the description repeats it and includes the message, so each one is unique. YouTube
+says tags matter little and that piles of them are spam, so there are at most eight of our own.
 
 ## Assumptions to confirm
 
@@ -69,7 +95,7 @@ their manifest. Uploading (Phase 2) must honour that.
 
 ## Known limits
 
-- One note per video; about 50-60 words on the sticky note.
+- One note per video; about 50-60 words on each page of the sticky note.
 - No emoji, and only scripts the template's font covers. Anything else is reported by character.
 - Right-to-left scripts are not supported.
 - "Text visible" compares the first and last frames of the video; it does not read the words.

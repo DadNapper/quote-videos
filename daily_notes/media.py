@@ -57,22 +57,27 @@ class MediaTools:
             raise MediaError(f"ffprobe cannot read {path.name}: {tail(done.stderr)}")
         return json.loads(done.stdout)
 
-    def decode_audio(self, path: Path) -> np.ndarray:
-        """Any audio (or video) file as mono float32 at 48 kHz."""
+    def decode_audio(
+        self, path: Path, *, channels: int = 1, start: float = 0, duration: float | None = None
+    ) -> np.ndarray:
+        """Any audio (or video) file as float32 at 48 kHz. More than one channel gives columns."""
         done = self.run(
+            *(("-ss", f"{start:.3f}") if start else ()),
+            *(("-t", f"{duration:.3f}") if duration else ()),
             "-i",
             str(path),
             "-map",
             "0:a:0",
             "-ac",
-            "1",
+            str(channels),
             "-ar",
             str(SAMPLE_RATE),
             "-f",
             "f32le",
             "-",
         )
-        return np.frombuffer(done.stdout, dtype="<f4").copy()
+        samples = np.frombuffer(done.stdout, dtype="<f4").copy()
+        return samples if channels == 1 else samples.reshape(-1, channels)
 
     def frame_at(self, path: Path, seconds: float, size: tuple[int, int]) -> np.ndarray:
         done = self.run(

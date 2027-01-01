@@ -1,0 +1,481 @@
+# The quotes-only plan for January 1-30, replaced on 2027-01-01. Kept for its checked verses and quotes,
+# which later months can use. The calendar commands do not read this file.
+
+# The one place to edit the 2027 calendar. After a change, run: daily-notes calendar build
+#
+# approval: pending | approved | rejected
+# theme, also: topics from docs/CONTENT-VISION.md
+# excerpt: true when only part of the cited verse is used
+# adapted: says what differs from the source's spelling or capitals; the words never differ
+# verified: set once `daily-notes calendar check --sources` finds the text in its source
+
+year: 2027
+publish_time: "10:00"
+timezone: America/Los_Angeles
+
+sources:
+  augustine-confessions:
+    author: Saint Augustine
+    title: Confessions, translated by E. B. Pusey
+    url: https://www.gutenberg.org/ebooks/3296
+    text_url: https://www.gutenberg.org/cache/epub/3296/pg3296.txt
+    rights: Public domain (19th-century translation; Pusey died in 1882)
+  chesterton-calendar:
+    author: G. K. Chesterton
+    title: A Chesterton Calendar (1911)
+    url: https://www.gutenberg.org/ebooks/45811
+    text_url: https://www.gutenberg.org/cache/epub/45811/pg45811.txt
+    rights: Public domain (published 1911; author died in 1936)
+  edwards-resolutions:
+    author: Jonathan Edwards
+    title: The Works of Jonathan Edwards, volume 1
+    url: https://www.ccel.org/ccel/edwards/works1.i.iii.html
+    text_url: https://www.ccel.org/ccel/edwards/works1.i.iii.html
+    rights: Public domain (author died in 1758)
+  lawrence-practice:
+    author: Brother Lawrence
+    title: The Practice of the Presence of God (Fleming H. Revell edition)
+    url: https://www.gutenberg.org/ebooks/13871
+    text_url: https://www.gutenberg.org/cache/epub/13871/pg13871.txt
+    rights: Public domain in the US (Project Gutenberg 13871; anonymous translation)
+  macdonald-annals:
+    author: George MacDonald
+    title: Annals of a Quiet Neighbourhood
+    url: https://www.gutenberg.org/ebooks/5773
+    text_url: https://www.gutenberg.org/cache/epub/5773/pg5773.txt
+    rights: Public domain (author died in 1905)
+  miller-friendships:
+    author: J. R. Miller
+    title: Personal Friendships of Jesus (1897)
+    url: https://www.gutenberg.org/ebooks/27349
+    text_url: https://www.gutenberg.org/cache/epub/27349/pg27349.txt
+    rights: Public domain (published 1897; author died in 1912)
+  moody-way-to-god:
+    author: Dwight L. Moody
+    title: The Way to God and How to Find It (1884)
+    url: https://www.gutenberg.org/ebooks/30449
+    text_url: https://www.gutenberg.org/cache/epub/30449/pg30449.txt
+    rights: Public domain (published 1884; author died in 1899)
+  smith-secret:
+    author: Hannah Whitall Smith
+    title: The Christian's Secret of a Happy Life (Fleming H. Revell, 1888)
+    url: https://archive.org/details/christianssecret00smitiala
+    text_url: https://archive.org/download/christianssecret00smitiala/christianssecret00smitiala_djvu.txt
+    rights: Public domain (published 1888; author died in 1911)
+  spurgeon-gleanings:
+    author: Charles Spurgeon
+    title: Gleanings among the Sheaves (1869)
+    url: https://www.gutenberg.org/ebooks/42657
+    text_url: https://www.gutenberg.org/cache/epub/42657/pg42657.txt
+    rights: Public domain (published 1869; author died in 1892)
+
+entries:
+  - date: 2027-01-01
+    occasion: New Year's Day
+    type: bible_verse
+    text: >-
+      Behold, I will do a new thing. It springs out now. Don't you know it? I will even make a way
+      in the wilderness, and rivers in the desert.
+    attribution: Isaiah 43:19
+    theme: New beginnings
+    also: [Hope during difficult times]
+    verified: true
+    note: >-
+      God is speaking to Israel in exile about a way home, so the reflection does not promise the
+      viewer a particular outcome.
+    reflection: >-
+      You don't have to see the whole road on the first of January. Look for the one small green
+      thing that is already growing.
+
+  - date: 2027-01-02
+    type: author_quote
+    text: >-
+      The object of a New Year is not that we should have a new year. It is that we should have a
+      new soul and a new nose; new feet, a new backbone, new ears, and new eyes.
+    attribution: G. K. Chesterton
+    theme: New beginnings
+    also: [Renewal]
+    source: chesterton-calendar
+    location: New Year's Day, from the Daily News
+    verified: true
+    note: >-
+      The new nose is his joke, and it makes a light second day. Longer than preferred, but within
+      the limit.
+    reflection: >-
+      He's teasing, but he means it. Ask God for new eyes this year before you ask for a new
+      schedule.
+
+  - date: 2027-01-03
+    type: bible_verse
+    text: >-
+      It is because of the LORD's loving kindnesses that we are not consumed, because his mercies
+      don't fail. They are new every morning. Great is your faithfulness.
+    attribution: Lamentations 3:22–23
+    theme: God's mercy
+    also: [New beginnings, Hope during difficult times]
+    verified: true
+    note: Part of a lament over the fall of Jerusalem, which is what gives the hope its weight.
+    reflection: >-
+      These words were written in the ruins of a city. Mercy was still there in the morning. It will
+      be there tomorrow, too.
+
+  - date: 2027-01-04
+    type: original
+    text: >-
+      Start small, if small is all you have today. God has always known what to do with seeds.
+    theme: New beginnings
+    also: [Patience]
+    note: For the first Monday of the year, when big plans meet a normal week.
+
+  - date: 2027-01-05
+    type: bible_verse
+    text: >-
+      Haven't I commanded you? Be strong and courageous. Don't be afraid. Don't be dismayed, for the
+      LORD your God is with you wherever you go.
+    attribution: Joshua 1:9
+    theme: Courage
+    also: [God's presence, Overcoming fear]
+    verified: true
+    note: Said to Joshua as he takes over from Moses.
+    reflection: >-
+      Joshua was stepping into Moses' place. Nobody told him he was ready. He was told he wouldn't
+      be alone.
+
+  - date: 2027-01-06
+    occasion: Epiphany
+    type: bible_verse
+    text: When they saw the star, they rejoiced with exceedingly great joy.
+    attribution: Matthew 2:10
+    theme: Celebrating life
+    also: [Finding light in darkness]
+    verified: true
+    note: The wise men near Bethlehem. Shorter than preferred, and a good day for a brief note.
+    reflection: >-
+      They had traveled a long way with their questions. Think of one small light that has helped
+      you this far, and let yourself be glad.
+
+  - date: 2027-01-07
+    type: author_quote
+    text: Our hope does not rest in our love for Jesus, but in his love for us.
+    attribution: J. R. Miller
+    theme: Acceptance
+    also: [God's unconditional love]
+    source: miller-friendships
+    location: Chapter VI, Jesus and the Beloved Disciple
+    verified: true
+    note: Shorter than preferred. The thought is complete, and the next sentence only explains it.
+    reflection: >-
+      Some days your love for God feels strong, and some days it barely flickers. His love for you
+      isn't measured by either one.
+
+  - date: 2027-01-08
+    type: bible_verse
+    text: >-
+      Cause me to hear your loving kindness in the morning, for I trust in you. Cause me to know the
+      way in which I should walk, for I lift up my soul to you.
+    attribution: Psalm 143:8
+    theme: Listening to God
+    also: [Daily devotion, Trusting God's plan]
+    verified: true
+    note: A prayer, so it can be read as the viewer's own.
+    reflection: >-
+      Try this before you reach for your phone tomorrow: "Show me the way I should walk today." One
+      honest sentence is a prayer.
+
+  - date: 2027-01-09
+    type: bible_verse
+    text: >-
+      The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.
+    attribution: Psalm 34:18
+    theme: Heartbreak
+    also: [Grief and loss, God's presence]
+    verified: true
+    reflection: >-
+      If your heart is heavy today, you don't need to tidy it up before you pray. God is already
+      near.
+
+  - date: 2027-01-10
+    type: author_quote
+    text: >-
+      Let your souls lie down upon the couch of His sweet will, as your bodies lie down in their
+      beds at night.
+    attribution: Hannah Whitall Smith
+    theme: Rest
+    also: [Surrender]
+    source: smith-secret
+    location: Chapter III, The Life Defined
+    verified: true
+    note: >-
+      For a Sunday. CCEL's online copy rewords this sentence, so it was checked against the 1888
+      printing instead.
+    reflection: >-
+      Tonight, notice how completely you trust the bed to hold you. Try handing God the day in the
+      same way.
+
+  - date: 2027-01-11
+    type: bible_verse
+    text: >-
+      Trust in the LORD with all your heart, and don't lean on your own understanding. In all your
+      ways acknowledge him, and he will make your paths straight.
+    attribution: Proverbs 3:5–6
+    theme: Trusting God's plan
+    also: [Wisdom]
+    verified: true
+    reflection: >-
+      Bring God one decision you've been carrying alone. You can think it through and still ask him
+      to lead.
+
+  - date: 2027-01-12
+    type: bible_verse
+    text: >-
+      He has shown you, O man, what is good. What does the LORD require of you, but to act justly, to
+      love mercy, and to walk humbly with your God?
+    attribution: Micah 6:8
+    theme: Humility
+    also: [Integrity, Kindness]
+    verified: true
+    reflection: >-
+      Be fair with someone. Be gentle with someone. Stay close to God. That is plenty for a Tuesday.
+
+  - date: 2027-01-13
+    type: author_quote
+    text: Resolved, To live with all my might, while I do live.
+    attribution: Jonathan Edwards
+    theme: Purpose
+    also: [Celebrating life]
+    source: edwards-resolutions
+    location: Memoirs, chapter III, Resolution 6
+    verified: true
+    note: >-
+      The shortest entry, from the private list he wrote before he was twenty and meant to reread every week. It suits the
+      season of resolutions.
+    reflection: >-
+      It doesn't have to be loud. Give one person your full attention today, and you'll have lived
+      that hour with all your might.
+
+  - date: 2027-01-14
+    type: bible_verse
+    text: >-
+      If I take the wings of the dawn, and settle in the uttermost parts of the sea, even there your
+      hand will lead me, and your right hand will hold me.
+    attribution: Psalm 139:9–10
+    theme: Loneliness
+    also: [God's presence]
+    verified: true
+    reflection: >-
+      Wherever today finds you, in a crowded room or an empty one, you haven't gone too far to be
+      held.
+
+  - date: 2027-01-15
+    type: bible_verse
+    text: >-
+      Now may the God of hope fill you with all joy and peace in believing, that you may abound in
+      hope in the power of the Holy Spirit.
+    attribution: Romans 15:13
+    theme: Hope during difficult times
+    also: [Finding peace, Strengthening faith]
+    verified: true
+    reflection: >-
+      This is a blessing, so let it be one. Read it again slowly, and put in the name of someone you
+      love.
+
+  - date: 2027-01-16
+    type: original
+    text: >-
+      If your resolution has already slipped, you haven't ruined the year. Grace meets you here, in
+      the middle of January, and you can begin again tonight.
+    theme: Forgiving yourself
+    also: [Second chances]
+    note: Timed for the weeks when many resolutions fail.
+
+  - date: 2027-01-17
+    type: author_quote
+    text: Thou madest us for Thyself, and our heart is restless, until it repose in Thee.
+    attribution: Saint Augustine
+    theme: Finding meaning
+    also: [Spiritual closeness]
+    source: augustine-confessions
+    location: Book I, opening prayer
+    verified: true
+    note: >-
+      The one old-fashioned text in this sample, kept because it is the sentence people know. If
+      "Thou" feels too distant, it is the first quote to swap.
+    reflection: >-
+      Some restlessness can't be fixed by a busier week. It may be your heart remembering where home
+      is.
+
+  - date: 2027-01-18
+    type: bible_verse
+    text: >-
+      My little children, let's not love in word only, or with the tongue only, but in deed and truth.
+    attribution: 1 John 3:18
+    theme: Loving others
+    also: [Serving others, Compassion]
+    verified: true
+    note: >-
+      Martin Luther King Jr. Day in the US. A call to active love suits the day without quoting him
+      or touching on politics.
+    reflection: >-
+      Pick one person today. Make the call, bring the soup, send the note. Love likes to have
+      something to do.
+
+  - date: 2027-01-19
+    type: author_quote
+    text: >-
+      We may say of the tomorrows, "I do not boast of them, but I am not frightened at them; I would
+      not glory in them, but I will not tremble about them."
+    attribution: Charles Spurgeon
+    theme: Looking toward the future
+    also: [Releasing worry]
+    source: spurgeon-gleanings
+    location: Section headed To-morrow
+    adapted: '"to-morrows" is spelled "tomorrows".'
+    verified: true
+    reflection: >-
+      That's a good way to hold a calendar. Make your plans in pencil, and leave the rest with God.
+
+  - date: 2027-01-20
+    type: bible_verse
+    text: >-
+      Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don't
+      let your heart be troubled, neither let it be fearful.
+    attribution: John 14:27
+    theme: Finding peace
+    also: [Overcoming fear]
+    verified: true
+    note: Jesus to his disciples on the night before the crucifixion.
+    reflection: >-
+      Jesus said this on the night before he died. His peace didn't wait for a quiet day, and yours
+      doesn't have to either.
+
+  - date: 2027-01-21
+    type: bible_verse
+    text: >-
+      Therefore if anyone is in Christ, he is a new creation. The old things have passed away.
+      Behold, all things have become new.
+    attribution: 2 Corinthians 5:17
+    theme: Renewal
+    also: [Redemption, New beginnings]
+    verified: true
+    reflection: >-
+      You may still remember who you used to be. God isn't introducing you by that name anymore.
+
+  - date: 2027-01-22
+    type: author_quote
+    text: >-
+      We ought not to be weary of doing little things for the love of God, who regards not the
+      greatness of the work, but the love with which it is performed.
+    attribution: Brother Lawrence
+    theme: Serving others
+    also: [Appreciating ordinary moments, Purpose]
+    source: lawrence-practice
+    location: Fourth Conversation
+    adapted: 'The sentence begins "That we ought"; "That" is left out, "we" has a capital, and "GOD" is printed "God".'
+    verified: true
+    note: His words as written down by the friend who recorded their conversations.
+    reflection: >-
+      He worked in a monastery kitchen. Wash one dish, answer one message or hold one door today as
+      though it were for God.
+
+  - date: 2027-01-23
+    type: bible_verse
+    text: This is the day that the LORD has made. We will rejoice and be glad in it!
+    attribution: Psalm 118:24
+    theme: Appreciating ordinary moments
+    also: [Everyday gratitude]
+    verified: true
+    note: Shorter than preferred.
+    reflection: >-
+      Not yesterday, and not the day you're waiting for. This one. Name three good things in it
+      before you go to sleep.
+
+  - date: 2027-01-24
+    type: bible_verse
+    text: >-
+      The LORD, your God, is among you, a mighty one who will save. He will rejoice over you with joy.
+      He will calm you in his love. He will rejoice over you with singing.
+    attribution: Zephaniah 3:17
+    theme: God's unconditional love
+    also: [Acceptance]
+    verified: true
+    note: Spoken to Jerusalem after a book of warnings, which makes the tenderness surprising.
+    reflection: We often picture God keeping a list. Zephaniah pictures him singing.
+
+  - date: 2027-01-25
+    type: author_quote
+    text: >-
+      It has been well said that no man ever sank under the burden of the day. It is when tomorrow's
+      burden is added to the burden of today, that the weight is more than a man can bear.
+    attribution: George MacDonald
+    theme: Releasing worry
+    also: [Finding comfort in uncertainty]
+    source: macdonald-annals
+    location: Chapter XI, Sermon on God and Mammon
+    adapted: '"to-morrow''s" and "to-day" are spelled "tomorrow''s" and "today".'
+    verified: true
+    note: >-
+      From a novel; the vicar who tells the story says it in a sermon. Often quoted without "It has
+      been well said", which hides that MacDonald was passing on a saying.
+    reflection: >-
+      If tomorrow has climbed onto your shoulders, set it down for tonight. Today was enough to carry.
+
+  - date: 2027-01-26
+    type: bible_verse
+    text: The light shines in the darkness, and the darkness hasn't overcome it.
+    attribution: John 1:5
+    theme: Finding light in darkness
+    also: [Hope during difficult times]
+    verified: true
+    note: Shorter than preferred.
+    reflection: John doesn't pretend the dark isn't there. He tells us what it couldn't do.
+
+  - date: 2027-01-27
+    type: bible_verse
+    text: >-
+      And be kind to one another, tender hearted, forgiving each other, just as God also in Christ
+      forgave you.
+    attribution: Ephesians 4:32
+    theme: Forgiveness
+    also: [Kindness, Reconciliation]
+    verified: true
+    note: The reflection is careful not to tell anyone to stay in a harmful situation.
+    reflection: >-
+      Forgiving can be slow, and it never means staying where you're being hurt. Today it might begin
+      with one softer word.
+
+  - date: 2027-01-28
+    type: original
+    text: >-
+      Someone may be praying for you right now, without ever mentioning it. You are loved in more
+      places than you know.
+    theme: Loneliness
+    also: [The power of prayer, Friendship]
+    note: Says "may", so it does not claim to know the viewer's life.
+
+  - date: 2027-01-29
+    type: author_quote
+    text: >-
+      Many of us think we know something of God's love; but centuries hence we shall admit we have
+      never found out much about it.
+    attribution: Dwight L. Moody
+    theme: God's unconditional love
+    also: [Spiritual maturity]
+    source: moody-way-to-god
+    location: Chapter I, Love That Passeth Knowledge
+    verified: true
+    note: He goes on to compare it with Columbus, who never knew how much he had found.
+    reflection: >-
+      However long you've known God's love, there is more of it to find. Ask to see one new corner of
+      it this week.
+
+  - date: 2027-01-30
+    type: bible_verse
+    text: So teach us to count our days, that we may gain a heart of wisdom.
+    attribution: Psalm 90:12
+    theme: Wisdom
+    also: [Purpose]
+    verified: true
+    note: Shorter than preferred.
+    reflection: >-
+      January is nearly over. Before it goes, choose one day you'd like to remember, and thank God
+      for it.

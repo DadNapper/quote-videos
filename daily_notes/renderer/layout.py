@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from itertools import pairwise
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from ..content.message import Message, Word, curl_quotes
 from ..errors import LayoutError
@@ -69,20 +69,43 @@ class Layout:
     placement: Placement
     signature: PlacedWord | None
     logo: Box | None = None  # before the note's rotation, like `note`
+    mark: PlacedWord | None = None  # the opening quotation mark
 
     def on_canvas(self, word: PlacedWord) -> Box:
         return self.placement.bounds(word.ink)
 
 
-def compute_layout(message: Message, template: Template) -> Layout:
-    """Largest readable size at which the whole message fits, or a LayoutError."""
+def compute_pages(message: Message, template: Template) -> tuple[Layout, ...]:
+    """A layout for each page, all on a note of the same size."""
+    pages = message.pages()
+    layouts = [compute_layout(page, template) for page in pages]
+    tallest = max(_note_height(layout) for layout in layouts)
+    return tuple(
+        layout
+        if _note_height(layout) == tallest
+        else compute_layout(page, template, note_height=tallest)
+        for page, layout in zip(pages, layouts, strict=True)
+    )
+
+
+def _note_height(layout: Layout) -> float:
+    return layout.note[3] - layout.note[1]
+
+
+def compute_layout(message: Message, template: Template, note_height: float = 0) -> Layout:
+    """Largest readable size at which the whole message fits, or a LayoutError.
+
+    The note grows with the text, and is at least `note_height` tall.
+    """
     style, note = template.text, template.note
     require_glyphs(curl_quotes(message.text), style.font, template.name)
     if template.signature:
         require_glyphs(template.signature, template.branding.font, template.name)
 
     width = note.width - note.padding.left - note.padding.right
-    height = note.max_height - note.padding.top - note.padding.bottom
+    quoted = any(w.attribution for w in message.words)
+    top = note.padding.top + (_mark_space(template) if quoted else 0)
+    height = note.max_height - top - note.padding.bottom
     lines = message.lines()
     measure = _Measure(template)
 
@@ -98,7 +121,7 @@ def compute_layout(message: Message, template: Template) -> Layout:
             continue
         rows = _wrap_all(lines, size, width, measure)
         if _height(rows, size, template, measure) <= height:
-            layout = _place(rows, size, template, measure)
+            layout = _place(rows, size, template, measure, note_height, top)
             problems = find_problems(layout, template)
             if not problems:
                 return layout
@@ -118,7 +141,7 @@ def find_problems(layout: Layout, template: Template) -> list[str]:
     problems = []
     left, top, right, bottom = template.safe_area.box
     x0, y0, x1, y1 = layout.note
-    items = [*layout.words, *([layout.signature] if layout.signature else [])]
+    items = [*layout.words, *(w for w in (layout.signature, layout.mark) if w)]
     for word in items:
         a, b, c, d = layout.on_canvas(word)
         if a < left or b < top or c > right or d > bottom:
@@ -143,6 +166,30 @@ def find_problems(layout: Layout, template: Template) -> list[str]:
         if max(w.ink[3] for w in layout.words) > b:
             problems.append("The text overlaps the logo.")
     return problems
+
+
+MARK = "“"
+MARK_MARGIN = 34  # px between the top of the note and the quotation mark
+
+
+@lru_cache(maxsize=16)
+def _mark_ink(font: str, axes) -> Box:
+    """What is really drawn, per pixel of font size: a font's own box reaches to the baseline."""
+    image = Image.new("L", (_EM * 2, _EM * 2))
+    face = load_font(font, dict(axes), _EM)
+    ImageDraw.Draw(image).text((_EM / 2, _EM * 1.5), MARK, font=face, fill=255, anchor="ls")
+    a, b, c, d = image.getbbox()
+    return a / _EM - 0.5, b / _EM - 1.5, c / _EM - 0.5, d / _EM - 1.5
+
+
+def _mark_space(template: Template) -> float:
+    """Extra room a quotation mark needs above the text, beyond the note's own padding."""
+    style = template.text
+    if not style.quote_mark:
+        return 0
+    _, top, _, bottom = _mark_ink(style.font, _axes(style.axes))
+    tall = (bottom - top) * style.quote_mark.size + style.quote_mark.gap
+    return max(tall + MARK_MARGIN - template.note.padding.top, 0)
 
 
 Row = list[Word]
@@ -263,19 +310,23 @@ def _words_that_fit(lines, size, width, height, template, measure) -> int:
     return sum(len(row) for row, _ in rows)
 
 
-def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
+def _place(
+    rows, size: int, template: Template, measure: _Measure, at_least: float, above: float
+) -> Layout:
+    """`above` is the space between the top of the note and the text."""
     style, note, pad = template.text, template.note, template.note.padding
     baselines, top, bottom = _extent(rows, size, template, measure)
     text_height = bottom - top
-    note_height = min(max(text_height + pad.top + pad.bottom, note.min_height), note.max_height)
+    note_height = text_height + above + pad.bottom
+    note_height = min(max(note_height, note.min_height, at_least), note.max_height)
     cx, cy = note.center
     x0, y0 = cx - note.width / 2, cy - note_height / 2
     box = (x0, y0, x0 + note.width, y0 + note_height)
     placement = Placement(note.rotation, cx, cy)
 
-    offset = y0 + pad.top - top
+    offset = y0 + above - top
     if style.valign == "middle":
-        offset += (note_height - pad.top - pad.bottom - text_height) / 2
+        offset += (note_height - above - pad.bottom - text_height) / 2
     left, available = x0 + pad.left, note.width - pad.left - pad.right
     # Seeded by the text, so the same message is always written the same way.
     wobble = random.Random(" ".join(w.text for row, _ in rows for w in row))
@@ -320,6 +371,15 @@ def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
         name = template.signature
         signature = PlacedWord(-1, name, name, x, y, width, -1, ink, brand.size)
 
+    mark = None
+    if style.quote_mark and any(w.attribution for row, _ in rows for w in row):
+        big = style.quote_mark.size
+        a, b, c, d = (v * big for v in _mark_ink(style.font, _axes(style.axes)))
+        x = left - a if style.align == "left" else cx - (a + c) / 2
+        y = min(w.ink[1] for w in placed) - style.quote_mark.gap - d
+        ink = (x + a, y + b, x + c, y + d)
+        mark = PlacedWord(-1, MARK, MARK, x, y, c - a, -1, ink, big)
+
     logo = None
     if template.logo:
         with Image.open(BRAND_DIR / template.logo.file) as image:
@@ -338,4 +398,5 @@ def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
         placement=placement,
         signature=signature,
         logo=logo,
+        mark=mark,
     )

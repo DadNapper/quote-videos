@@ -14,7 +14,7 @@ from ..media import SAMPLE_RATE, MediaTools
 from ..templates import FPS, HEIGHT, WIDTH
 
 SHORTS_LIMIT = 180.0
-TARGET = (10.0, 30.0)
+TARGET = (20.0, 35.0)
 
 
 @dataclass
@@ -72,7 +72,8 @@ def check_file(media: MediaTools, path: Path, report: Report) -> float | None:
 
     if report.add("audio stream", audio is not None, "present" if audio else "missing"):
         report.add("audio codec", audio["codec_name"] == "aac", audio["codec_name"])
-        samples = media.decode_audio(path)
+        # Each channel as stored: mixing them down would overstate the peaks.
+        samples = media.decode_audio(path, channels=int(audio["channels"]))
         rms = float(np.sqrt(np.mean(samples**2))) if len(samples) else 0
         level = 20 * np.log10(max(rms, 1e-9))
         report.add("audible", level > -45, f"{level:.1f} dB RMS")
@@ -107,7 +108,10 @@ def check_content(
     samples = media.decode_audio(path)
     last = spoken[-1]
     closing = samples[int(last["start"] * SAMPLE_RATE) : int((speech_end + 0.05) * SAMPLE_RATE)]
-    heard = len(closing) > 0 and float(np.abs(closing).max()) > 0.01
+    # Music plays here too, so the voice has to stand clearly above the music under this word.
+    music = manifest.get("music")
+    floor = max(0.01, 1.5 * 10 ** (music["last_word_peak_dbfs"] / 20)) if music else 0.01
+    heard = len(closing) > 0 and float(np.abs(closing).max()) > floor
     report.add("narration complete", heard, f"last word audible at {last['start']:.2f}s")
     if not manifest["narration"]["ends_quietly"]:
         report.warnings.append("The narration ends abruptly. Listen to the last word.")
@@ -123,16 +127,27 @@ def check_content(
     ]
     report.add("safe area", not outside, ", ".join(outside) or "all words inside")
 
-    try:
-        first = media.frame_at(path, 0, (WIDTH, HEIGHT)).astype(np.int16)
-        final = media.frame_at(path, duration - 0.2, (WIDTH, HEIGHT)).astype(np.int16)
-    except MediaError as error:
-        report.add("text visible", False, str(error))
-        return
-    changed = np.abs(final - first).max(axis=2) > 40
+    # Videos made before pages existed are a single page.
+    pages = manifest.get("pages") or [{"empty_at": 0, "full_at": duration - 0.2}]
     invisible = []
-    for word in words:
-        x0, y0, x1, y1 = (round(v) for v in word["box"])
-        if changed[y0:y1, x0:x1].mean() < 0.01:
-            invisible.append(word["text"])
-    report.add("text visible", not invisible, ", ".join(invisible) or "every word on final frame")
+    for number, page in enumerate(pages):
+        try:
+            empty, full = (
+                media.frame_at(path, page[at], (WIDTH, HEIGHT)).astype(np.int16)
+                for at in ("empty_at", "full_at")
+            )
+        except MediaError as error:
+            report.add("text visible", False, str(error))
+            return
+        changed = np.abs(full - empty).max(axis=2) > 40
+        for word in (w for w in words if w.get("page", 0) == number):
+            x0, y0, x1, y1 = (round(v) for v in word["box"])
+            if changed[y0:y1, x0:x1].mean() < 0.01:
+                invisible.append(word["text"])
+    report.add(
+        "text visible", not invisible, ", ".join(invisible) or "every word on its finished page"
+    )
+    for number, page in enumerate(pages[:-1]):
+        written = max(w["end"] for w in words if w["page"] == number)
+        seen = page["full_at"] - written
+        report.add("time to read the quote", seen >= 0.3, f"{seen:.2f}s before the page turns")

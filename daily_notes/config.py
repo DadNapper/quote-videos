@@ -57,6 +57,8 @@ class Pauses(Strict):
     sentence: float = Field(0.45, ge=0, le=3)
     line_break: float = Field(0.45, ge=0, le=3)
     paragraph: float = Field(0.85, ge=0, le=5)
+    # Between a quotation and its reflection: time to write the author and turn the page.
+    page: float = Field(2.8, ge=1.6, le=6)
 
 
 class Loudness(Strict):
@@ -81,6 +83,19 @@ class Narrator(Strict):
     loudness: Loudness = Loudness()
     pronunciations: dict[str, str] = {}
     audition: Audition = Audition(text="Sometimes, taking the next step is enough.")
+
+
+class Music(Strict):
+    file: str | None = None
+    start: float = Field(0.0, ge=0)
+    # Nearer the voice than this, music competes with the words.
+    below_voice: float = Field(10.0, ge=6, le=40)
+    fade_in: float = Field(0.5, ge=0, le=10)
+    fade_out: float = Field(2.0, ge=0, le=10)
+
+    @property
+    def path(self) -> Path | None:
+        return ROOT / self.file if self.file else None
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -109,6 +124,14 @@ def load_settings() -> Settings:
 
 def narrator_path() -> Path:
     return ROOT / "config" / "narrator.yaml"
+
+
+def load_music_settings(path: Path | None = None) -> Music:
+    path = path or ROOT / "config" / "music.yaml"
+    try:
+        return Music.model_validate(load_yaml(path))
+    except ValidationError as error:
+        raise ConfigError(describe_validation(path.name, error)) from None
 
 
 def load_narrator(settings: Settings, path: Path | None = None) -> Narrator:

@@ -29,7 +29,7 @@ def word_timings(spoken: SpokenText, timings: CharacterTimings) -> list[WordTimi
     starts, ends = _per_character(spoken.text, timings)
     result: list[WordTiming] = []
     floor = 0.0
-    for index, (a, b) in enumerate(spoken.spans):
+    for index, (a, b) in zip(spoken.words, spoken.spans, strict=True):
         # Time words by their letters: punctuation often carries the pause around them.
         known = [i for i in range(a, b) if starts[i] is not None]
         letters = [i for i in known if spoken.text[i].isalnum()] or known

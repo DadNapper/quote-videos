@@ -24,12 +24,13 @@ log = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class SpokenText:
-    """What the narrator reads: everything but the closing author line.
+    """What the narrator reads: everything but the author lines.
 
-    spans[i] locates message word i inside text.
+    spans[i] locates message word words[i] inside text.
     """
 
     text: str
+    words: tuple[int, ...]
     spans: tuple[tuple[int, int], ...]
 
 
@@ -47,22 +48,26 @@ class Narration:
 def spoken_text(message: Message, pronunciations: dict[str, str]) -> SpokenText:
     replacements = {k.casefold(): v for k, v in pronunciations.items()}
     parts: list[str] = []
+    indices: list[int] = []
     spans: list[tuple[int, int]] = []
     length = previous_end = 0
     for word in message.words:
         if word.attribution:
-            break  # always the last words of a message
+            continue
         gap = message.text[previous_end : word.start]
+        if indices and word.index > indices[-1] + 1:
+            gap = "\n\n"  # in place of the author line between two pages
         core = re.fullmatch(r"(\W*)(.*?)(\W*)", word.text, re.DOTALL)
         said = word.text
         if core and (new := replacements.get(core[2].casefold())):
             said = core[1] + new + core[3]
         parts += [gap, said]
+        indices.append(word.index)
         length += len(gap)
         spans.append((length, length + len(said)))
         length += len(said)
         previous_end = word.end
-    return SpokenText("".join(parts), tuple(spans))
+    return SpokenText("".join(parts), tuple(indices), tuple(spans))
 
 
 def make_provider(name: str, settings: Settings) -> SpeechProvider:
