@@ -1,9 +1,7 @@
 # January 2027 pilot: editorial summary
 
-> **Do not publish these scripts.** The January 1 message was rejected on January 1, 2027. The rule is now
-> that every message paraphrases a real author's passage, or is Bible text. The reflections, messages and
-> prayers below were written by AI without such a source, so all 31 entries need reworking. This summary
-> describes the draft before that rule.
+> **Not approved yet.** The first January 1 message was rejected and has been replaced. The other entries
+> still wait for review.
 
 Every script is in the [review document](calendar-2027.md), by date. Nothing has been published, and no
 other month has been started. All 31 entries are waiting for approval.
@@ -20,13 +18,13 @@ other month has been started. All 31 entries are waiting for approval.
    | Message | `2027-01-07-message.mp4` | 22.2 s |
    | Prayer | `2027-01-05-prayer.mp4` | 21.8 s |
 
-   The January 1 video is also made: `2027-01-01-message.mp4`, 21.4 s.
+   The January 1 video is also made: `2027-01-01-message.mp4`, 20.4 s.
 
 2. **Your own voice.** AI drafted the reflections, messages and prayers. Change anything you would not
    say yourself. YouTube asks for the creator's own insight, and your edits are the best evidence of it.
 3. **Length.** 23 entries have 51 to 57 words. That is above the preferred 50 and below the limit of 60.
    All are estimated to run under 30 seconds.
-4. **January 1.** Rejected: the message did not make sense. Do not upload its video.
+4. **January 1.** Rewritten, and the new wording was chosen by the owner. The new video waits for review.
 5. **January 10.** The reflection builds on the bed image already in Smith's sentence, so it is the least
    independent of the 31.
 6. **January 11.** Forgiveness can be misheard by someone in an abusive home. The description says it
@@ -46,9 +44,9 @@ other month has been started. All 31 entries are waiting for approval.
 | Original prayer | 3 | 3 |
 
 - **Order:** nine entries were moved because the first order repeated every four days late in the month.
-- **Words:** 44 to 57, average 52. The channel's own words are 79% of everything narrated.
-- **Length:** about 21 to 30 seconds, average 25. Five are measured and 26 estimated. The measured
-  videos were within 1.3 seconds of their estimates. January 12 is the shortest, at about 21 seconds.
+- **Words:** 44 to 57, average 52. The channel's own words are 80% of everything narrated.
+- **Length:** about 20 to 30 seconds, average 24. Five are measured and 26 estimated. The measured
+  videos were within 1.3 seconds of their estimates. January 1 is the shortest, at 20.4 seconds.
 
 ## Themes
 
@@ -104,6 +102,6 @@ with a different image.
 
 - Tell me which entries are approved and which to change. Each unchanged entry then needs its narration,
   228 to 317 characters. Five videos are already done, and the other 26 need about 6,800 of the
-  18,100 characters left this month.
+  17,900 characters left this month.
 - Publishing is not built yet. Uploading and the daily 10 AM Pacific schedule are Phases 2 and 4 of the
   [roadmap](../ROADMAP.md). Dates that pass before then are skipped.

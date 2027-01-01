@@ -8,7 +8,7 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 
 | Date | Title | Format | Theme | Words | Seconds | Approval |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fri 1 | Before You Make a Plan | Original message | New beginnings | 45 | 21 | pending |
+| Fri 1 | Harder Than You Let On | Original message | New beginnings | 47 | 20 | pending |
 | Sat 2 | You May Be Walking Past It | Bible verse (Isaiah 43:19) | Looking toward the future | 53 | 26 | pending |
 | Sun 3 | All Your Might, One Small Thing | Author (Jonathan Edwards) | Purpose | 51 | 25 | pending |
 | Mon 4 | Stay a Little Past the Clock | Bible verse (Psalm 46:10) | Finding peace | 49 | 24 | pending |
@@ -40,18 +40,18 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 | Sat 30 | Fifty Years and Still Finding Out | Author (Dwight L. Moody) | Spiritual closeness | 52 | 27 | pending |
 | Sun 31 | A Prayer Before Sleep | Original prayer | Counting blessings | 54 | 22 | pending |
 
-### Friday, January 1 (New Year's Day): Before You Make a Plan
+### Friday, January 1 (New Year's Day): Harder Than You Let On
 
-**Original message.** New beginnings; also God's presence. 45 words, 21 s (measured).
+**Original message.** New beginnings; also God's presence, Strength during hardship. 47 words, 20 s (measured).
 
-> The new year came in quietly, like snow overnight.
+> Last year was harder than you let on.
 >
-> Nothing has been asked of you yet. Before the lists and the promises, stand at the window for a minute. God was here before you woke, and he is glad to begin this one with you.
+> Nobody saw the nights you couldn't sleep, or the tears you wiped away before you opened the door. God saw. He carried you through every one of those days, and he won't put you down now. Happy New Year.
 
-- **YouTube:** Before You Make a Plan | My Daily Grace Notes
-- **Description:** A quiet word for the first morning of the year. Before you plan it, let it arrive.
+- **YouTube:** Harder Than You Let On | My Daily Grace Notes
+- **Description:** For everyone who got through last year without telling anyone how hard it was.
 - **Hashtags:** #NewBeginnings #ChristianEncouragement #DailyDevotional
-- **Note:** The only entry tied to one day of the year. The channel's own voice opens the year.
+- **Note:** God carrying his people is a Bible image (Isaiah 46:4), also used in the "Footprints" poem.
 - **Approval:** pending
 
 ### Saturday, January 2: You May Be Walking Past It

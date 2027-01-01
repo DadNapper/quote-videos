@@ -63,16 +63,17 @@ entries:
   - date: 2027-01-01
     occasion: New Year's Day
     type: message
-    title: Before You Make a Plan
-    text: The new year came in quietly, like snow overnight.
+    title: Harder Than You Let On
+    text: Last year was harder than you let on.
     reflection: >-
-      Nothing has been asked of you yet. Before the lists and the promises, stand at the window for a
-      minute. God was here before you woke, and he is glad to begin this one with you.
+      Nobody saw the nights you couldn't sleep, or the tears you wiped away before you opened the door.
+      God saw. He carried you through every one of those days, and he won't put you down now. Happy New
+      Year.
     theme: New beginnings
-    also: [God's presence]
-    measured_seconds: 21.4
-    about: A quiet word for the first morning of the year. Before you plan it, let it arrive.
-    note: The only entry tied to one day of the year. The channel's own voice opens the year.
+    also: [God's presence, Strength during hardship]
+    measured_seconds: 20.4
+    about: For everyone who got through last year without telling anyone how hard it was.
+    note: God carrying his people is a Bible image (Isaiah 46:4), also used in the "Footprints" poem.
 
   - date: 2027-01-02
     type: bible_verse
