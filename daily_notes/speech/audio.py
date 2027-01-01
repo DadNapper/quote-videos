@@ -168,7 +168,7 @@ def normalize_loudness(
             break
         gain = wanted
         done = media.run(
-            *_PCM_IN,
+            *_pcm_in(samples),
             "-i",
             "-",
             "-af",
@@ -192,12 +192,14 @@ def normalize_loudness(
     return result, lufs
 
 
-_PCM_IN = ("-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1")
+def _pcm_in(samples: np.ndarray) -> tuple[str, ...]:
+    channels = 1 if samples.ndim == 1 else samples.shape[1]
+    return ("-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", str(channels))
 
 
 def measure_lufs(media: MediaTools, samples: np.ndarray) -> float:
     done = media.run(
-        *_PCM_IN,
+        *_pcm_in(samples),
         "-i",
         "-",
         "-af",
@@ -209,15 +211,24 @@ def measure_lufs(media: MediaTools, samples: np.ndarray) -> float:
     )
     found = re.findall(r"\bI:\s+(-?[\d.]+) LUFS", done.stderr.decode(errors="replace"))
     if not found:
-        raise SpeechError("The narration loudness could not be measured.")
+        raise SpeechError("The loudness of the audio could not be measured.")
     return float(found[-1])
 
 
 def write_soundtrack(
-    media: MediaTools, samples: np.ndarray, path: Path, intro: float, duration: float
+    media: MediaTools,
+    samples: np.ndarray,
+    path: Path,
+    intro: float,
+    duration: float,
+    music: np.ndarray | None = None,
 ) -> None:
     track = np.zeros(round(duration * SAMPLE_RATE), dtype="<f4")
     at = round(intro * SAMPLE_RATE)
     size = min(len(samples), len(track) - at)
     track[at : at + size] = samples[:size]
-    media.run(*_PCM_IN, "-i", "-", "-c:a", "pcm_s16le", str(path), stdin=track.tobytes())
+    if music is not None:
+        # Each side gets the voice 3 dB down, as ffmpeg does when it makes mono stereo, so the
+        # narration is exactly as loud with music as without.
+        track = (track[:, None] * 0.5**0.5 + music).astype("<f4")
+    media.run(*_pcm_in(track), "-i", "-", "-c:a", "pcm_s16le", str(path), stdin=track.tobytes())

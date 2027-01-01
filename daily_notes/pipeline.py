@@ -17,10 +17,11 @@ import numpy as np
 from PIL import Image
 
 from .alignment.words import WordTiming, word_timings
-from .config import Narrator
+from .config import Music, Narrator
 from .content.message import Message, parse_message
 from .errors import AlignmentError
 from .media import SAMPLE_RATE, MediaTools
+from .music import load_music, make_bed
 from .renderer.animation import plan_reveals
 from .renderer.layout import compute_layout
 from .renderer.video import Scene, draw_safe_area, encode
@@ -80,10 +81,12 @@ def render_short(
     output_dir: Path,
     output: Path | None = None,
     show_safe_area: bool = False,
+    music: Music | None = None,
 ) -> RenderResult:
     # Everything that can fail for free happens before narration is paid for.
     message = parse_message(text)
     layout = compute_layout(message, template)
+    track = load_music(media, music) if music else None
 
     log.info("Generating narration")
     narration, voice = narrate_message(message, narrator, speech, media)
@@ -95,6 +98,8 @@ def render_short(
     frame_count = math.ceil((max(speech_end, words[-1].end) + hold) * FPS)
     duration = frame_count / FPS
     reveals = plan_reveals(message, layout, words, template.animation)
+
+    bed = None if track is None else make_bed(media, track, music, voice.lufs, duration)
 
     now = datetime.now(UTC)
     paid = speech.provider.paid
@@ -108,7 +113,9 @@ def render_short(
         frames = (draw_safe_area(f, template, layout) for f in frames)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".render-") as work:
         soundtrack, draft = Path(work) / "sound.wav", Path(work) / "draft.mp4"
-        write_soundtrack(media, voice.samples, soundtrack, intro, duration)
+        write_soundtrack(
+            media, voice.samples, soundtrack, intro, duration, bed.samples if bed else None
+        )
         encode(media, frames, soundtrack, draft, comment="My Daily Grace Notes")
 
         manifest = {
@@ -130,6 +137,16 @@ def render_short(
                 "peak_dbfs": round(voice.peak_db, 1),
                 "ends_quietly": voice.ends_quietly,
             },
+            "music": {
+                "file": music.path.name,
+                "start": music.start,
+                "loudness_lufs": round(bed.lufs, 1),
+                "last_word_peak_dbfs": round(
+                    bed.peak_db(intro + voice.words[-1].start, speech_end + 0.05), 1
+                ),
+            }
+            if bed
+            else None,
             "timeline": {
                 "fps": FPS,
                 "intro": intro,

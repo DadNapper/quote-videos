@@ -72,7 +72,8 @@ def check_file(media: MediaTools, path: Path, report: Report) -> float | None:
 
     if report.add("audio stream", audio is not None, "present" if audio else "missing"):
         report.add("audio codec", audio["codec_name"] == "aac", audio["codec_name"])
-        samples = media.decode_audio(path)
+        # Each channel as stored: mixing them down would overstate the peaks.
+        samples = media.decode_audio(path, channels=int(audio["channels"]))
         rms = float(np.sqrt(np.mean(samples**2))) if len(samples) else 0
         level = 20 * np.log10(max(rms, 1e-9))
         report.add("audible", level > -45, f"{level:.1f} dB RMS")
@@ -107,7 +108,10 @@ def check_content(
     samples = media.decode_audio(path)
     last = spoken[-1]
     closing = samples[int(last["start"] * SAMPLE_RATE) : int((speech_end + 0.05) * SAMPLE_RATE)]
-    heard = len(closing) > 0 and float(np.abs(closing).max()) > 0.01
+    # Music plays here too, so the voice has to stand clearly above the music under this word.
+    music = manifest.get("music")
+    floor = max(0.01, 1.5 * 10 ** (music["last_word_peak_dbfs"] / 20)) if music else 0.01
+    heard = len(closing) > 0 and float(np.abs(closing).max()) > floor
     report.add("narration complete", heard, f"last word audible at {last['start']:.2f}s")
     if not manifest["narration"]["ends_quietly"]:
         report.warnings.append("The narration ends abruptly. Listen to the last word.")

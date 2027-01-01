@@ -23,6 +23,12 @@ cap it is 7%, at -18 LUFS instead of -14. YouTube does not turn quiet videos up,
 volume for natural delivery. `narrator.yaml` sets 3 for the current Eleven v4 voice: 7% of its speech
 is lowered by more than 1 dB, against 27% at 6, for 1.4 LUFS less volume.
 
+**Music is levelled against the voice, not to a fixed volume.** Narrations differ in loudness, so the
+part of the track a video uses is measured and set `below_voice` (10) LUFS under that narration. At 18 the voice overpowered it. The
+voice itself is exactly as loud as without music. The track is checked before narration is paid for.
+Because music also plays under the last word, "narration complete" requires sound clearly above the
+music's own peak under that word; otherwise a video with its voice missing would pass.
+
 **An imported narrator comes only from the chosen generation.** Settings ElevenLabs did not record
 take its documented defaults, never the previous configuration. Anything recorded that the app cannot
 send is shown. `narrator.yaml` is edited line by line to keep its comments, then parsed again and

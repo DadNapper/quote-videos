@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import config
-from .config import Narrator, Settings, load_narrator, load_settings
+from .config import Narrator, Settings, load_music_settings, load_narrator, load_settings
 from .content.message import parse_message
 from .errors import ConfigError, DailyNotesError, SpeechError
 from .media import SAMPLE_RATE, MediaTools
@@ -185,6 +185,7 @@ def _render(args) -> int:
         output_dir=settings.output_dir,
         output=args.output,
         show_safe_area=args.safe_area,
+        music=load_music_settings(),
     )
     print(f"{result.video}  ({result.duration:.1f}s, {result.billed_characters} paid characters)")
     return _print_report(result.report, verbose=args.verbose)
