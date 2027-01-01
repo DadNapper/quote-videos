@@ -6,14 +6,29 @@ import argparse
 import html
 import json
 import logging
+import mimetypes
+import os
+import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
+from . import config
 from .config import Narrator, Settings, load_narrator, load_settings
-from .content.message import normalize
-from .errors import ConfigError, DailyNotesError
-from .media import MediaTools
-from .pipeline import manifest_path, render_short, render_still, validate_video
+from .content.message import normalize, parse_message
+from .errors import ConfigError, DailyNotesError, SpeechError
+from .media import SAMPLE_RATE, MediaTools
+from .pipeline import manifest_path, narrate_message, render_short, render_still, validate_video
+from .speech.audio import audible_words, write_soundtrack
+from .speech.elevenlabs import ElevenLabsProvider, HistoryItem
+from .speech.importer import (
+    NarratorImport,
+    disable_env_voice,
+    env_file_sets_voice,
+    import_narrator,
+    is_importable,
+    save_narrator,
+)
 from .speech.service import SpeechService, make_provider
 from .storage.usage import UsageLedger
 from .templates import AnimationMode, Template, load_template, template_names
@@ -89,11 +104,33 @@ def _parser() -> argparse.ArgumentParser:
     command(voice_commands, "list", _voices, "List your account's voices with free samples")
     audition = command(voice_commands, "audition", _audition, "Read one message in several voices")
     provider_option(audition)
-    audition.add_argument("voices", nargs="*", help="voice names or IDs")
+    audition.add_argument(
+        "voices", nargs="*", help="voice names or IDs; your configured narrator if none are given"
+    )
     audition.add_argument("--text", help="what to read; defaults to config/narrator.yaml")
     audition.add_argument("--model", help="compare using another speech model")
     audition.add_argument("--yes", action="store_true", help="do not ask before spending credits")
+    importer = command(
+        voice_commands,
+        "import",
+        _import,
+        "Make a generation from your ElevenLabs history the default narrator",
+    )
+    importer.add_argument("generation", nargs="?", help="history item ID, to skip the list")
+    importer.add_argument("--search", help="only list generations matching this")
+    importer.add_argument(
+        "--limit", type=int, default=10, choices=range(1, 101), metavar="1-100", help="list length"
+    )
+    importer.add_argument("--text", help="what an audition reads; defaults to config/narrator.yaml")
     return parser
+
+
+def _ask(question: str) -> str:
+    try:
+        return input(question).strip()
+    except EOFError:
+        print()
+        return ""
 
 
 def _message(args) -> str:
@@ -217,10 +254,14 @@ def _audition(args) -> int:
     service = _service(settings, args.provider or narrator.provider)
     wanted = args.voices or narrator.audition.voices
     if not wanted and service.provider.paid:
-        raise ConfigError(
-            "Name the voices to compare, e.g. `daily-notes voices audition Anna Ben`. "
-            "`daily-notes voices list` shows them with free samples."
-        )
+        if not narrator.voice_id:
+            raise ConfigError(
+                "Name the voices to compare, e.g. `daily-notes voices audition Anna Ben`. "
+                "`daily-notes voices list` shows them with free samples."
+            )
+        text = args.text or narrator.audition.text
+        _audition_narrator(settings, narrator, service, text, ask=not args.yes)
+        return 0
     available = service.provider.voices()
     chosen = [_find_voice(name, available) for name in wanted or ["mock"]]
     text = normalize(args.text or narrator.audition.text)
@@ -230,7 +271,7 @@ def _audition(args) -> int:
             f"This reads {len(text)} characters in {len(chosen)} voices: up to "
             f"{len(text) * len(chosen)} paid characters."
         )
-        if input("Continue? [y/N] ").strip().lower() not in ("y", "yes"):
+        if _ask("Continue? [y/N] ").lower() not in ("y", "yes"):
             print("Nothing was generated.")
             return 0
 
@@ -249,15 +290,197 @@ def _audition(args) -> int:
         )
         print(f"{voice.name}: {copy}")
     page = folder / "index.html"
-    page.write_text(
-        "<!doctype html><meta charset=utf-8><title>Voice audition</title>"
-        "<style>body{font:16px system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem}"
-        "audio{width:100%}</style><h1>Voice audition</h1>"
+    _write_page(
+        page,
+        "Voice audition",
         f"<p>{html.escape(text)}</p><p>Model: {html.escape(narrator.model)}</p>" + "".join(rows),
-        encoding="utf-8",
     )
     print(f"Compare them side by side: {page}")
     return 0
+
+
+def _audition_narrator(
+    settings: Settings, narrator: Narrator, service: SpeechService, text: str, *, ask: bool
+) -> None:
+    """One narrator, both as ElevenLabs delivers it and as it will sound in a video."""
+    message, media = parse_message(text), MediaTools.locate(settings)
+    if ask and service.provider.paid:
+        print(f"This reads {len(message.text)} characters with {narrator.model} (paid once).")
+        if _ask("Continue? [y/N] ").lower() not in ("y", "yes"):
+            print("Nothing was generated.")
+            return
+    narration, voice = narrate_message(message, narrator, service, media)
+    folder = settings.output_dir / "auditions"
+    folder.mkdir(parents=True, exist_ok=True)
+    stem = f"narrator-{narration.audio_path.stem[:8]}"
+    original = folder / f"{stem}-original{narration.audio_path.suffix}"
+    original.write_bytes(narration.audio_path.read_bytes())
+    finished = folder / f"{stem}-in-video.wav"
+    write_soundtrack(media, voice.samples, finished, 0, len(voice.samples) / SAMPLE_RATE)
+    print(f"  from ElevenLabs: {original}\n  in a video:      {finished}")
+    print(
+        f"  {narration.billed_characters} paid characters"
+        f"{' (already generated)' if narration.cached else ''}, {voice.lufs:.1f} LUFS"
+    )
+    heard, total = audible_words(voice.samples, voice.words), len(voice.words)
+    print(f"  word sync: {heard} of {total} words are timed over audible speech")
+    if heard < total:
+        print(
+            "  The timings do not fully fit the audio. Check a short render before relying on it."
+        )
+
+
+def _import(args) -> int:
+    settings = load_settings()
+    provider = make_provider("elevenlabs", settings)
+    if args.generation:
+        item = provider.history_item(args.generation)
+        print(f"Listen (free): {_history_audio(provider, item, settings) or 'audio unavailable'}")
+    else:
+        item = _choose_generation(provider, settings, args)
+    if item is None:
+        print("Nothing was changed.")
+        return 0
+
+    path = config.narrator_path()
+    base = load_narrator(settings.model_copy(update={"elevenlabs_voice_id": ""}), path)
+    imported = import_narrator(item, base)
+    _print_import(imported, load_narrator(settings, path))
+    service = SpeechService(provider, settings.data_dir / "cache" / "audio", _ledger(settings))
+    while True:
+        answer = _ask(
+            "\n[a] audition these settings (paid)  [y] make default  [n] cancel: "
+        ).lower()
+        if answer in ("a", "audition"):
+            text = args.text or imported.narrator.audition.text
+            try:
+                _audition_narrator(settings, imported.narrator, service, text, ask=True)
+            except DailyNotesError as error:
+                print(f"The audition failed: {error}")
+        elif answer in ("y", "yes"):
+            break
+        elif answer in ("", "n", "no", "q"):
+            print("Nothing was changed.")
+            return 0
+    save_narrator(imported, path)
+    print(f"Saved to {path}.")
+    _resolve_env_voice(settings, imported.narrator.voice_id)
+    return 0
+
+
+def _choose_generation(
+    provider: ElevenLabsProvider, settings: Settings, args
+) -> HistoryItem | None:
+    items: list[HistoryItem] = []
+    rows: list[str] = []
+    cursor = None
+    page = settings.output_dir / "auditions" / "history.html"
+    while True:
+        found = provider.history(limit=args.limit, search=args.search, after=cursor)
+        cursor = found.next_cursor
+        print("Fetching the existing audio (free)...")
+        for item in filter(is_importable, found.items):
+            items.append(item)
+            audio = _history_audio(provider, item, settings)
+            number, text = len(items), " ".join(item.text.split())
+            title = f"{number}. {item.voice_name or item.voice_id}"
+            about = f"{datetime.fromtimestamp(item.created):%Y-%m-%d %H:%M}  {item.model}"
+            values = ", ".join(f"{k} {v}" for k, v in item.settings.items())
+            print(f"{title}  {about}\n   {text[:90]}{'...' if len(text) > 90 else ''}")
+            player = (
+                f'<audio controls preload=none src="history/{html.escape(audio.name)}"></audio>'
+                if audio
+                else "<p>Audio unavailable.</p>"
+            )
+            rows.append(
+                f"<h2>{html.escape(title)}</h2><p>{html.escape(about)}<br>{html.escape(values)}"
+                f"</p><blockquote>{html.escape(text)}</blockquote>{player}"
+            )
+        if items:
+            _write_page(page, "ElevenLabs history", "".join(rows))
+            print(f"\nListen to them by number: {page}")
+        elif not cursor:
+            print("No importable Text to Speech generations were found.")
+            return None
+        while True:
+            more = ", m for more" if cursor else ""
+            answer = _ask(f"Number to import{more}, q to quit: ").lower()
+            if answer == "m" and cursor:
+                break
+            if answer in ("", "q"):
+                return None
+            if answer.isdecimal() and 1 <= int(answer) <= len(items):
+                return items[int(answer) - 1]
+            print("That is not one of the choices.")
+
+
+def _history_audio(
+    provider: ElevenLabsProvider, item: HistoryItem, settings: Settings
+) -> Path | None:
+    suffix = mimetypes.guess_extension(item.content_type.split(";")[0].strip()) or ".mp3"
+    safe = re.sub(r"[^A-Za-z0-9_-]", "-", item.item_id)
+    path = settings.output_dir / "auditions" / "history" / (safe + suffix)
+    if not path.exists():
+        try:
+            audio = provider.history_audio(item.item_id)
+        except SpeechError as error:
+            logging.getLogger(__name__).warning("No audio for %s: %s", item.item_id, error)
+            return None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(audio)
+    return path
+
+
+def _print_import(imported: NarratorImport, current: Narrator) -> None:
+    item = imported.item
+    print(f"\nVoice: {item.voice_name or '(unnamed)'}\n{'':15}{'now':24}imported")
+    for row in imported.changes(current):
+        mark = "*" if row.before != row.after else " "
+        note = f"  ({row.note})" if row.note else ""
+        print(f"{mark} {row.name:13}{_show(row.before):24}{_show(row.after)}{note}")
+    for name, value in imported.unknown.items():
+        print(f"  {name}: {_show(value)} was recorded, but this app cannot send it")
+    print(f"  seed stays {_show(current.delivery.seed)}; the history does not record one")
+    pauses = current.pauses
+    if max(pauses.sentence, pauses.line_break, pauses.paragraph) > 0:
+        print("  `pauses` in narrator.yaml will lengthen this voice's own pauses; 0 keeps them")
+
+
+def _show(value) -> str:
+    return "-" if value is None or value == "" else str(value)
+
+
+def _resolve_env_voice(settings: Settings, voice_id: str) -> None:
+    """ELEVENLABS_VOICE_ID outranks narrator.yaml, so it can silently undo an import."""
+    override = settings.elevenlabs_voice_id
+    if not override or override == voice_id:
+        print("Every video now uses this narrator.")
+        return
+    print(f"\nELEVENLABS_VOICE_ID is set to another voice ({override}) and outranks narrator.yaml.")
+    env = config.ROOT / ".env"
+    if env_file_sets_voice(env):
+        if _ask(f"Comment it out in {env}? [y/N] ").lower() not in ("y", "yes"):
+            print("Left as it is: videos use that voice with the imported delivery settings.")
+            return
+        disable_env_voice(env)
+        print("Commented out.")
+    if os.environ.get("ELEVENLABS_VOICE_ID"):
+        print(
+            "This terminal also has it set. Run `unset ELEVENLABS_VOICE_ID` or open a new "
+            "terminal; until then videos use the other voice."
+        )
+    else:
+        print("Every video now uses this narrator.")
+
+
+def _write_page(path: Path, title: str, body: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        f"<!doctype html><meta charset=utf-8><title>{title}</title>"
+        "<style>body{font:16px system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem}"
+        f"audio{{width:100%}}</style><h1>{title}</h1>{body}",
+        encoding="utf-8",
+    )
 
 
 def _find_voice(wanted: str, available):

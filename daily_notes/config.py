@@ -48,6 +48,8 @@ class Delivery(Strict):
     style: float = Field(0.0, ge=0, le=1)
     speaker_boost: bool = True
     speed: float = Field(1.0, ge=0.7, le=1.2)
+    # Only for professional voice clones on Eleven v4. None leaves it to ElevenLabs.
+    clone_strength: float | None = Field(None, ge=0, le=1)
     seed: int | None = Field(None, ge=0, le=4_294_967_295)
 
 
@@ -60,6 +62,8 @@ class Pauses(Strict):
 class Loudness(Strict):
     target_lufs: float = Field(-14.0, ge=-30, le=-9)
     peak_db: float = Field(-2.0, ge=-12, le=-0.5)
+    # How far peaks may be pushed down to reach target_lufs. Past this the narration stays quieter.
+    max_limiting_db: float = Field(6.0, ge=0, le=24)
 
 
 class Audition(Strict):
@@ -103,8 +107,12 @@ def load_settings() -> Settings:
         raise ConfigError(describe_validation(".env", error)) from None
 
 
+def narrator_path() -> Path:
+    return ROOT / "config" / "narrator.yaml"
+
+
 def load_narrator(settings: Settings, path: Path | None = None) -> Narrator:
-    path = path or ROOT / "config" / "narrator.yaml"
+    path = path or narrator_path()
     try:
         narrator = Narrator.model_validate(load_yaml(path))
     except ValidationError as error:

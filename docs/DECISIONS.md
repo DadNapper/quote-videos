@@ -15,8 +15,18 @@ all later timings move with it. This works with any provider and is free to retu
 **Words are timed by their letters.** Punctuation timings often include the surrounding pause.
 After a pause, the next word is pinned to the point where sound resumes.
 
-**Loudness is static gain plus a limiter** at -14 LUFS, rather than dynamic normalisation, which
-would flatten a gentle read.
+**Loudness is static gain plus a limiter** aiming for -14 LUFS, rather than dynamic normalisation,
+which would flatten a gentle read. The limiter may lower peaks by at most `max_limiting_db` (6).
+Without that cap the first real narration needed 11 dB of gain with its peaks already near full
+scale, and 34% of its speech was pressed down by more than 1 dB, which is heavy compression. With the
+cap it is 7%, at -18 LUFS instead of -14. YouTube does not turn quiet videos up, so this trades some
+volume for natural delivery. `narrator.yaml` sets 3 for the current Eleven v4 voice: 7% of its speech
+is lowered by more than 1 dB, against 27% at 6, for 1.4 LUFS less volume.
+
+**An imported narrator comes only from the chosen generation.** Settings ElevenLabs did not record
+take its documented defaults, never the previous configuration. Anything recorded that the app cannot
+send is shown. `narrator.yaml` is edited line by line to keep its comments, then parsed again and
+compared before it replaces the old file.
 
 **Text never moves.** The complete layout is computed first and each word is a pre-rendered mask
 that is uncovered in place. The same message always produces the same layout.
@@ -42,8 +52,10 @@ their manifest. Uploading (Phase 2) must honour that.
 - **Safe area** (top 288, right 192, bottom 480, left 48 px). Third-party guides quote 288/192/672/48
   from Google's *ads* diagram. The bottom is smaller here because ordinary Shorts have no
   call-to-action button. Check on a phone with a private upload in Phase 2.
-- **Timestamps with v3 and v4.** The documentation neither confirms nor rules this out. If timing is
-  missing, rendering stops with an error rather than guessing.
+- **Timestamps with v3.** The documentation neither confirms nor rules this out. Eleven v4 does return
+  them: checked with a real narration on 2026-12-31, word starts after a pause were within about 60 ms
+  of the sound. If timing is missing, rendering stops with an error rather than guessing. An audition during `voices import`
+  checks this for the chosen model before a video is made.
 
 ## Known limits
 

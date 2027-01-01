@@ -5,6 +5,7 @@ All of this is local and free, so it can be retuned without buying the narration
 
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -16,6 +17,8 @@ from ..config import Loudness, Pauses
 from ..content.message import Message
 from ..errors import SpeechError
 from ..media import SAMPLE_RATE, MediaTools
+
+log = logging.getLogger(__name__)
 
 _HOP = SAMPLE_RATE // 100  # 10 ms analysis frames
 
@@ -53,6 +56,15 @@ def finish(
     speech_end = max((audible[-1] + 1) * _HOP / SAMPLE_RATE, words[-1].end)
     peak = 20 * np.log10(max(float(np.abs(samples).max()), 1e-6))
     return FinishedNarration(samples, words, float(speech_end), lufs, float(peak), ends_quietly)
+
+
+def audible_words(samples: np.ndarray, words: list[WordTiming]) -> int:
+    """How many words are timed over actual sound: a check that timings fit their audio."""
+    heard = _levels(samples) > _threshold(samples)
+    return sum(
+        bool(heard[int(w.start * 100) : max(int(w.end * 100), int(w.start * 100) + 1)].any())
+        for w in words
+    )
 
 
 def extend_pauses(
@@ -141,14 +153,20 @@ def _quiet_run(
 def normalize_loudness(
     media: MediaTools, samples: np.ndarray, target: Loudness
 ) -> tuple[np.ndarray, float]:
-    """Static gain plus a peak limiter, so the performance keeps its natural dynamics."""
+    """Static gain plus a peak limiter that may only touch the highest peaks.
+
+    Driving the limiter as hard as the target asks would flatten the emphasis and softness of
+    the performance, so the gain stops once peaks are max_limiting_db over the ceiling.
+    """
     gain, result, lufs = 0.0, samples, measure_lufs(media, samples)
     limit = 10 ** (target.peak_db / 20)
+    peak = 20 * np.log10(max(float(np.abs(samples).max()), 1e-6))
+    most = target.peak_db - peak + target.max_limiting_db
     for _ in range(3):
-        error = target.target_lufs - lufs
-        if abs(error) < 0.4:
+        wanted = min(gain + target.target_lufs - lufs, most)
+        if abs(wanted - gain) < 0.4:
             break
-        gain += error
+        gain = wanted
         done = media.run(
             *_PCM_IN,
             "-i",
@@ -165,6 +183,12 @@ def normalize_loudness(
         size = min(len(out), len(samples))
         result[:size] = out[:size]
         lufs = measure_lufs(media, result)
+    if lufs < target.target_lufs - 1:
+        log.info(
+            "Narration kept at %.1f LUFS (target %.1f) to preserve its dynamics.",
+            lufs,
+            target.target_lufs,
+        )
     return result, lufs
 
 

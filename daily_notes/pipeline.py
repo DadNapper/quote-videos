@@ -18,14 +18,14 @@ from PIL import Image
 
 from .alignment.words import word_timings
 from .config import Narrator
-from .content.message import parse_message
+from .content.message import Message, parse_message
 from .errors import AlignmentError
-from .media import MediaTools
+from .media import SAMPLE_RATE, MediaTools
 from .renderer.animation import plan_reveals
 from .renderer.layout import compute_layout
 from .renderer.video import Scene, draw_safe_area, encode
-from .speech.audio import finish, write_soundtrack
-from .speech.service import SpeechService, spoken_text
+from .speech.audio import FinishedNarration, finish, write_soundtrack
+from .speech.service import Narration, SpeechService, spoken_text
 from .templates import FPS, Template
 from .validation.checks import Report, check_content, check_file
 
@@ -39,6 +39,23 @@ class RenderResult:
     report: Report
     duration: float
     billed_characters: int
+
+
+def narrate_message(
+    message: Message, narrator: Narrator, speech: SpeechService, media: MediaTools
+) -> tuple[Narration, FinishedNarration]:
+    """The narration exactly as a video uses it, with every word timed."""
+    spoken = spoken_text(message, narrator.pronunciations)
+    narration = speech.narrate(spoken.text, narrator)
+    if narration.timings is None:
+        raise AlignmentError(
+            f"{narration.provider} returned no timing data, and no separate aligner exists yet."
+        )
+    raw = media.decode_audio(narration.audio_path)
+    timed = word_timings(spoken, narration.timings)
+    if timed[-1].start > len(raw) / SAMPLE_RATE:
+        raise AlignmentError("The narration audio is shorter than its timing data.")
+    return narration, finish(media, raw, message, timed, narrator.pauses, narrator.loudness)
 
 
 def render_short(
@@ -57,17 +74,7 @@ def render_short(
     layout = compute_layout(message, template)
 
     log.info("Generating narration")
-    spoken = spoken_text(message, narrator.pronunciations)
-    narration = speech.narrate(spoken.text, narrator)
-    if narration.timings is None:
-        raise AlignmentError(
-            f"{narration.provider} returned no timing data, and no separate aligner exists yet."
-        )
-    raw = media.decode_audio(narration.audio_path)
-    timed = word_timings(spoken, narration.timings)
-    if timed[-1].start > len(raw) / 48_000:
-        raise AlignmentError("The narration audio is shorter than its timing data.")
-    voice = finish(media, raw, message, timed, narrator.pauses, narrator.loudness)
+    narration, voice = narrate_message(message, narrator, speech, media)
 
     intro, hold = template.timing.intro, template.timing.hold
     speech_end = intro + voice.speech_end

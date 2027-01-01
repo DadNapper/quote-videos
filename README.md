@@ -33,9 +33,38 @@ daily-notes preview --input examples/sample-note.txt --template journal    # sti
 
 ## Choose a narrator
 
+### Import one you perfected on the ElevenLabs website
+
+```bash
+daily-notes voices import                        # recent generations; --search TEXT to narrow
+daily-notes voices import HISTORY_ITEM_ID        # or go straight to one
+```
+
+1. Your recent Text to Speech generations are listed, and `output/auditions/history.html` plays
+   each one's existing audio by number. Listening is free: nothing is generated again.
+2. Pick a number. Its voice, model and voice settings are shown beside the current ones.
+3. Press `a` to audition those settings through the same steps a video uses. This is paid, shows
+   the character count first, and also checks that the word timings fit the audio.
+4. Press `y` to save them to `config/narrator.yaml`. Every later video uses them. Nothing is
+   written before this.
+
+The API key needs **History read access** (`speech_history_read`) in addition to Text to Speech
+and Voices read. Edit the key at <https://elevenlabs.io/app/developers/api-keys>.
+
+`ELEVENLABS_VOICE_ID` still outranks `narrator.yaml`. If it names a different voice, the import
+says so and offers to comment it out in `.env`.
+
+Settings the chosen model does not use (style, speed and speaker boost on Eleven v3 and v4) are
+saved but not sent. Pauses, loudness, seed and pronunciations are not part of the history and stay
+as they are. Generation is never exactly repeatable, so expect the same voice and manner, not an
+identical take.
+
+### Compare voices here
+
 ```bash
 daily-notes voices list                          # your voices, each with a free sample link
 daily-notes voices audition "First" "Second"     # same message in each; asks before spending
+daily-notes voices audition                      # your configured narrator, as a video will use it
 ```
 
 The audition writes `output/auditions/index.html` to compare them side by side. Put the winner's
@@ -59,6 +88,7 @@ timings, layout and validation result.
 | `preview` | Still of the finished note, no narration. `--safe-area` shows what Shorts covers |
 | `validate FILE` | Re-check a video |
 | `templates` | List visual templates |
+| `voices import` | Make a generation from your ElevenLabs history the default narrator |
 | `voices list`, `voices audition` | Find and compare narrators |
 | `usage` | Paid characters used this month |
 
@@ -71,7 +101,11 @@ Animation modes: `word` (default), `phrase`, `line`, `character`.
 - `config/narrator.yaml` holds the speech model, delivery, pauses, loudness and pronunciations.
   Pauses and loudness are applied locally, so changing them never costs credits.
 
-A blank line in a message starts a new paragraph and a longer pause. A single line break is kept.
+To keep the delivery as ElevenLabs made it, leave the three `pauses` at `0`: no silence is then
+added. `loudness.max_limiting_db` caps how hard peaks are pressed down to reach the target loudness.
+Lower it for more natural dynamics, raise it for a louder video.
+
+A blank line in a message starts a new paragraph. A single line break is kept.
 
 ## Cost
 
