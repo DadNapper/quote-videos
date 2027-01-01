@@ -1,0 +1,509 @@
+# The one place to edit the 2027 calendar. After a change, run: daily-notes calendar build
+#
+# type: bible_verse | author_quote | message | prayer
+# text: the quotation, or the opening of an original. reflection: the channel's own words after it.
+#   Both are narrated. A quotation gets its own page, then the note turns to the reflection.
+# about: the first lines of the YouTube description; credits, tagline and hashtags are added to it
+# theme, also: topics from docs/CONTENT-VISION.md
+# excerpt: true when only part of the cited verse is used
+# adapted: says what differs from the source's spelling or capitals; the words never differ
+# verified: set once `daily-notes calendar check --sources` finds the text in its source
+# measured_seconds: length of the finished video, for entries that have been made
+# approval: pending | approved | rejected
+
+year: 2027
+publish_time: "10:00"
+timezone: America/Los_Angeles
+
+# Measured on the finished videos that have measured_seconds. Measure again if the narrator changes.
+pace:
+  voice_id: UE9k1GQ6PHicyre6jVHo
+  characters_per_second: 13.7
+  page_pause: 2.9
+
+sources:
+  chesterton-heretics:
+    author: G. K. Chesterton
+    title: Heretics (1905)
+    url: https://www.gutenberg.org/ebooks/470
+    text_url: https://www.gutenberg.org/cache/epub/470/pg470.txt
+    rights: Public domain (published 1905; author died in 1936)
+  edwards-resolutions:
+    author: Jonathan Edwards
+    title: The Works of Jonathan Edwards, volume 1
+    url: https://www.ccel.org/ccel/edwards/works1.i.iii.html
+    text_url: https://www.ccel.org/ccel/edwards/works1.i.iii.html
+    rights: Public domain (author died in 1758)
+  macdonald-annals:
+    author: George MacDonald
+    title: Annals of a Quiet Neighbourhood
+    url: https://www.gutenberg.org/ebooks/5773
+    text_url: https://www.gutenberg.org/cache/epub/5773/pg5773.txt
+    rights: Public domain (author died in 1905)
+  miller-friendships:
+    author: J. R. Miller
+    title: Personal Friendships of Jesus (1897)
+    url: https://www.gutenberg.org/ebooks/27349
+    text_url: https://www.gutenberg.org/cache/epub/27349/pg27349.txt
+    rights: Public domain (published 1897; author died in 1912)
+  moody-way-to-god:
+    author: Dwight L. Moody
+    title: The Way to God and How to Find It (1884)
+    url: https://www.gutenberg.org/ebooks/30449
+    text_url: https://www.gutenberg.org/cache/epub/30449/pg30449.txt
+    rights: Public domain (published 1884; author died in 1899)
+  smith-secret:
+    author: Hannah Whitall Smith
+    title: The Christian's Secret of a Happy Life (1888)
+    url: https://archive.org/details/christianssecret00smitiala
+    text_url: https://archive.org/download/christianssecret00smitiala/christianssecret00smitiala_djvu.txt
+    rights: Public domain (published 1888; author died in 1911)
+
+entries:
+  - date: 2027-01-01
+    occasion: New Year's Day
+    type: message
+    title: Before You Make a Plan
+    text: The new year came in quietly, like snow overnight.
+    reflection: >-
+      Nothing has been asked of you yet. Before the lists and the promises, stand at the window for a
+      minute. God was here before you woke, and he is glad to begin this one with you.
+    theme: New beginnings
+    also: [God's presence]
+    about: A quiet word for the first morning of the year. Before you plan it, let it arrive.
+    note: The only entry tied to one day of the year. The channel's own voice opens the year.
+
+  - date: 2027-01-02
+    type: bible_verse
+    title: You May Be Walking Past It
+    text: Behold, I will do a new thing. It springs out now. Don't you know it?
+    attribution: Isaiah 43:19
+    excerpt: true
+    reflection: >-
+      God asks as though it would be easy to miss. New things often start low to the ground: a kinder
+      answer, a quieter morning, a little courage that wasn't there last week. You may be walking past
+      one.
+    theme: Looking toward the future
+    also: [New beginnings, Hope during difficult times]
+    verified: true
+    about: What small new thing have you noticed lately? It counts, even if nobody else has seen it.
+    note: Spoken to Israel in exile about a way home, so no particular outcome is promised to the viewer.
+
+  - date: 2027-01-03
+    type: author_quote
+    title: All Your Might, One Small Thing
+    text: Resolved, To live with all my might, while I do live.
+    attribution: Jonathan Edwards
+    source: edwards-resolutions
+    location: Memoirs, chapter III, Resolution 6
+    reflection: >-
+      He was still a young man when he wrote that. It sounds like mountains, but most of life is
+      smaller. All your might can go into one honest day's work, one overdue letter, one bowl of soup
+      carried next door.
+    theme: Purpose
+    also: [Not giving up, Serving others]
+    verified: true
+    about: A young preacher wrote this down as a promise to himself. Here is one way to keep it on an ordinary day.
+    note: His biographer says the resolutions were all written before he was twenty.
+
+  - date: 2027-01-04
+    type: bible_verse
+    title: Stay a Little Past the Clock
+    text: Be still, and know that I am God.
+    attribution: Psalm 46:10
+    excerpt: true
+    reflection: >-
+      A house doesn't go quiet all at once. First the voices stop. Then you notice the clock. Most of us get
+      up about then, and find something to do. Stay a little longer today. God is good company in the quiet.
+    theme: Finding peace
+    also: [Quiet reflection]
+    verified: true
+    about: One minute of quiet is enough to begin with. Save this for a day that won't settle down.
+    note: In the psalm this is said over nations at war, which makes the stillness stronger.
+
+  - date: 2027-01-05
+    type: prayer
+    title: A Prayer for a Mind That Won't Rest
+    text: Lord, my mind got up before I did this morning, and it's been running ever since.
+    reflection: >-
+      Take the things I keep turning over: the money, the phone call, the one I'm worried about. Hold
+      them while I do the next thing. And if I pick them up again, be patient with me. Amen.
+    theme: Releasing worry
+    also: [Surrender]
+    measured_seconds: 21.8
+    about: For the mornings when worry is awake first. Pray it along with us, or make it your own.
+
+  - date: 2027-01-06
+    occasion: Epiphany
+    type: bible_verse
+    title: Glad Before They Got There
+    text: When they saw the star, they rejoiced with exceedingly great joy.
+    attribution: Matthew 2:10
+    reflection: >-
+      They hadn't seen the child yet. They had only seen the light, resting over the place where he was,
+      and that was enough to make them glad. Yours may be a small light this morning. Be glad of it
+      anyway.
+    theme: Strengthening faith
+    also: [Celebrating life, Finding light in darkness]
+    verified: true
+    about: The wise men celebrated before they reached the door. What small light are you following?
+    note: Verse 9 puts the star over the house, and verse 11 is when they go in and see the child.
+
+  - date: 2027-01-07
+    type: message
+    title: Bread Can't Be Hurried
+    text: Bread can't be hurried.
+    reflection: >-
+      Somebody mixes it, covers it with a cloth, and walks away. For an hour it looks like nothing is
+      happening. If your life feels like that just now, covered and quiet, don't keep lifting the cloth.
+      God knows how long you need.
+    theme: Patience
+    also: [Trusting God's timing]
+    measured_seconds: 22.2
+    about: For anyone in a season where nothing seems to be happening.
+    note: Other devotionals also compare waiting with rising dough. The cloth, and not lifting it, is ours.
+
+  - date: 2027-01-08
+    type: bible_verse
+    title: When, Not If
+    text: When I am afraid, I will put my trust in you.
+    attribution: Psalm 56:3
+    reflection: >-
+      He wrote when, not if. This is the same David who once faced a giant, and he still knew what it was
+      to be afraid. Courage can be as plain as telling God the truth about your fear, and then opening
+      the door anyway.
+    theme: Courage
+    also: [Overcoming fear]
+    verified: true
+    about: If you're putting on a brave face today, this one is for you.
+    note: The psalm's heading places it when David was held by the Philistines in Gath.
+
+  - date: 2027-01-09
+    type: bible_verse
+    title: God Pulls Up a Chair
+    text: >-
+      The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.
+    attribution: Psalm 34:18
+    reflection: >-
+      When someone we love is hurting, we pull a chair close and don't say much. God is like that in the
+      hard nights. He doesn't stand in the doorway with advice. He comes in and sits down.
+    theme: Heartbreak
+    also: [Comfort during suffering, God's presence]
+    verified: true
+    measured_seconds: 26.9
+    about: For a heavy heart, or for someone you know who has one. You're welcome to send it to them.
+
+  - date: 2027-01-10
+    type: author_quote
+    title: Let the Bed Hold You
+    text: >-
+      Let your souls lie down upon the couch of His sweet will, as your bodies lie down in their beds at
+      night.
+    attribution: Hannah Whitall Smith
+    source: smith-secret
+    location: Chapter III, The Life Defined
+    reflection: >-
+      You don't hold yourself up in bed. You let go, and the mattress does the work. Tonight, when you feel
+      it take your weight, tell God he can have the rest of it too.
+    theme: Rest
+    also: [Surrender]
+    verified: true
+    about: Something to remember when your head touches the pillow tonight.
+    note: >-
+      The bed comparison begins in her text, so the reflection leans on the quotation more than most.
+      Its turn, handing God the rest of the weight, is ours.
+
+  - date: 2027-01-11
+    type: bible_verse
+    title: Leave the Grudge in the Drawer
+    text: >-
+      And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave
+      you.
+    attribution: Ephesians 4:32
+    reflection: >-
+      A grudge takes a lot of polishing. You have to get it out every day and look at it. If you're not
+      ready to give it away yet, start by leaving it in the drawer today.
+    theme: Forgiveness
+    also: [Kindness, Reconciliation]
+    verified: true
+    about: Forgiveness can be slow. This is a small place to start. It never means staying where you are being harmed.
+    note: The warning about harm is in the description because the narration has no room for it.
+
+  - date: 2027-01-12
+    type: message
+    title: Nobody Compliments the Roots
+    text: Nobody compliments the roots.
+    reflection: >-
+      They do their work in the dark, and the whole tree stands on it. If you've been doing good that no
+      one has noticed, the meals, the rides, the prayers you never mentioned, keep on. God sees down
+      there too.
+    theme: Humility
+    also: [Serving others]
+    about: To everyone who keeps a family, a church or a workplace standing without being thanked for it.
+
+  - date: 2027-01-13
+    type: bible_verse
+    title: Slow and No Are Different Words
+    text: Wait for the LORD. Be strong, and let your heart take courage. Yes, wait for the LORD.
+    attribution: Psalm 27:14
+    reflection: >-
+      David says it twice, the way you'd speak to someone already reaching for his coat. Sit back down.
+      The answer is slow in coming, but slow and no are different words. Give God one more day.
+    theme: Trusting God's timing
+    also: [Waiting on God, Patience]
+    verified: true
+    about: Are you waiting on an answer? You're in good company here.
+    note: Says the answer is slow, not that it will be the one the viewer wants.
+
+  - date: 2027-01-14
+    type: author_quote
+    title: Hope That Gets Up in the Dark
+    text: Hope means hoping when things are hopeless, or it is no virtue at all.
+    attribution: G. K. Chesterton
+    source: chesterton-heretics
+    location: Chapter XII, Paganism and Mr. Lowes Dickinson
+    reflection: >-
+      Anybody can hope on a sunny morning. The kind he means gets up in the dark and puts the kettle on.
+      It sets an extra place at the table. If that's the only hope you have today, it's the real kind.
+    theme: Hope during difficult times
+    also: [Not giving up]
+    verified: true
+    measured_seconds: 25.7
+    about: For the days when hope is mostly a matter of getting up and putting the kettle on.
+
+  - date: 2027-01-15
+    type: bible_verse
+    title: When You're Given Something Else
+    text: My grace is sufficient for you, for my power is made perfect in weakness.
+    attribution: 2 Corinthians 12:9
+    excerpt: true
+    reflection: >-
+      Paul had begged three times for his trouble to be taken away, and this is what he was given instead.
+      Not a way out. Enough for the day, and then enough for the next. He built a whole life on it.
+    theme: Unanswered prayers
+    also: [Strength during hardship, God's mercy]
+    verified: true
+    about: For anyone who has prayed the same prayer many times.
+    note: Verse 8 says Paul begged three times. The reflection does not promise that trouble will end.
+
+  - date: 2027-01-16
+    type: message
+    title: Grace Doesn't Need a Monday
+    text: You can start again on a Saturday afternoon.
+    reflection: >-
+      Grace has never needed a Monday, or a clean page, or the first of anything. If you've broken the
+      promise you made to yourself, sweep up the pieces, wash your face, and begin. God never tires
+      of watching you start.
+    theme: Second chances
+    also: [Forgiving yourself]
+    about: If January hasn't gone the way you planned, there is still plenty of grace in it.
+    note: Falls on a Saturday, and still makes sense on any other day.
+
+  - date: 2027-01-17
+    type: bible_verse
+    title: Somebody Is Singing Over You
+    text: He will calm you in his love. He will rejoice over you with singing.
+    attribution: Zephaniah 3:17
+    excerpt: true
+    reflection: >-
+      Think of someone rocking a tired child late at night, humming because words won't help. The child
+      doesn't have to be good to be sung to. She only has to be held. You are somebody's child, too.
+    theme: God's unconditional love
+    also: [Acceptance]
+    verified: true
+    about: You don't have to earn this one. Just listen.
+
+  - date: 2027-01-18
+    type: bible_verse
+    title: Love Gets Its Hands Wet
+    text: My little children, let's not love in word only, or with the tongue only, but in deed and truth.
+    attribution: 1 John 3:18
+    reflection: >-
+      Love gets its hands wet. It does the dishes, drives across town, sits in the waiting room. Somebody
+      may have come to mind just now. Go and see them, or call them tonight.
+    theme: Compassion
+    also: [Loving others, Serving others]
+    verified: true
+    about: Who came to mind? Go on, we'll wait.
+    note: Martin Luther King Jr. Day in the US. It suits a day of service without mentioning him or politics.
+
+  - date: 2027-01-19
+    type: prayer
+    title: A Prayer for the People Under This Roof
+    text: Father, bless the people under this roof.
+    reflection: >-
+      Some of us are tired, and some of us are hard to live with, and some days that's me. Help me speak
+      softer than I feel. Help me listen to the end. And let there be laughter in this kitchen before the
+      day is over.
+    theme: Marriage and family
+    also: [Patience, Kindness]
+    about: A prayer for real families, on real days. Add the names of your own people to it.
+
+  - date: 2027-01-20
+    type: author_quote
+    title: One Small Match Against the Wind
+    text: Our hope does not rest in our love for Jesus, but in his love for us.
+    attribution: J. R. Miller
+    source: miller-friendships
+    location: Chapter VI, Jesus and the Beloved Disciple
+    reflection: >-
+      Some days your faith is a bonfire. Other days you're cupping one small match against the wind. He
+      loves you the same on both. You were never the one keeping him warm.
+    theme: Acceptance
+    also: [God's unconditional love]
+    verified: true
+    about: For the days when your faith feels small.
+
+  - date: 2027-01-21
+    type: bible_verse
+    title: This River Has a Far Bank
+    text: >-
+      When you pass through the waters, I will be with you, and through the rivers, they will not overflow
+      you.
+    attribution: Isaiah 43:2
+    excerpt: true
+    reflection: >-
+      You've been in a river before, one you were sure would drown you. Somehow the ground came up under
+      your feet, and you weren't alone. This one has a far bank too.
+    theme: Strength during hardship
+    also: [God's presence, Resilience]
+    verified: true
+    about: If you're in the middle of something deep this week, keep your feet moving.
+
+  - date: 2027-01-22
+    type: message
+    title: One More Ordinary Friday
+    text: Someday you'd give anything for one more ordinary Friday.
+    reflection: >-
+      The cup on the counter. Somebody's shoes in the hall. The old chair by the window. We thank God for
+      the big days, and we should. But look around before you turn off the lamp. So much of his goodness is
+      just lying about.
+    theme: Appreciating ordinary moments
+    also: [Contentment, Everyday gratitude]
+    about: Look around the room you're in. What would you miss?
+
+  - date: 2027-01-23
+    type: bible_verse
+    title: Make Your Plans in Pencil
+    text: A man's heart plans his course, but the LORD directs his steps.
+    attribution: Proverbs 16:9
+    reflection: >-
+      Make your plans, and make them in pencil. Some of the best people in your life came in through a door
+      you never meant to open. You only see the steering when you look back.
+    theme: Trusting God's plan
+    also: [Surrender]
+    verified: true
+    about: Who is in your life today because something didn't go to plan?
+
+  - date: 2027-01-24
+    type: bible_verse
+    title: Something in You Is Still Growing
+    text: >-
+      Therefore we don't faint, but though our outward person is decaying, yet our inward person is renewed
+      day by day.
+    attribution: 2 Corinthians 4:16
+    reflection: >-
+      The knees complain, and the mirror tells the truth. But something in you is still growing. Every time
+      you forgive, or pray, or laugh at yourself, it gets a little more room. God isn't finished in there.
+    theme: Spiritual maturity
+    also: [Renewal]
+    verified: true
+    about: For anyone who has had words with their knees this morning.
+
+  - date: 2027-01-25
+    type: author_quote
+    title: Let Him Carry the Suitcase
+    text: He begs you to leave the future to Him, and mind the present.
+    attribution: George MacDonald
+    source: macdonald-annals
+    location: Chapter XI, Sermon on God and Mammon
+    reflection: >-
+      Begs is a tender word to use about God. Picture a father walking behind a child who's dragging a
+      suitcase far too big for her. Let him carry it. Today has its own small work, and you can manage that.
+    theme: Surrender
+    also: [Releasing worry]
+    verified: true
+    about: Tomorrow is heavier than it looks. You were never meant to carry it today.
+    note: >-
+      "He" is God in the sermon this comes from, and the reflection says so at once. The line is spoken by
+      the vicar who tells the novel's story.
+
+  - date: 2027-01-26
+    type: bible_verse
+    title: In Everything, Not for Everything
+    text: In everything give thanks, for this is the will of God in Christ Jesus toward you.
+    attribution: 1 Thessalonians 5:18
+    reflection: >-
+      It says in everything, and that's a mercy. Nobody is asking you to be thankful for the illness or the
+      empty chair. Only to look around, even there, for one thing still worth a thank-you.
+    theme: Everyday gratitude
+    also: [Comfort during suffering]
+    verified: true
+    about: Gratitude doesn't have to pretend. Name one thing, however small.
+    note: The difference between "in" and "for" is a familiar point in sermons. The wording is ours.
+
+  - date: 2027-01-27
+    type: message
+    title: The Tide Turns Without Telling Anyone
+    text: The tide turns without telling anyone.
+    reflection: >-
+      You can stand right at the edge and miss it. The water is as far out as it ever was, and a while later
+      it's at your feet. If this is the low hour, stay on the beach. God has never forgotten to bring the sea
+      back in.
+    theme: Overcoming discouragement
+    also: [Waiting on God, Not giving up]
+    about: For the low hours. Stay a little longer.
+
+  - date: 2027-01-28
+    type: bible_verse
+    title: Enough Light for One Step
+    text: Your word is a lamp to my feet, and a light for my path.
+    attribution: Psalm 119:105
+    reflection: >-
+      A little oil lamp never showed anyone the whole road. It lit a step or two, and you had to walk to see
+      the next. So if all you know is the next right thing, you know enough for now.
+    theme: Faith during uncertainty
+    also: [Wisdom]
+    verified: true
+    about: What is the next right thing for you? That may be all you need to know today.
+    note: The thought is a familiar one in sermons. The wording is ours.
+
+  - date: 2027-01-29
+    type: message
+    title: You've Never Said Good Morning to an Empty Room
+    text: You've never once said good morning to an empty room.
+    reflection: >-
+      Even in a house that's gone quiet, even with one plate on the table, someone hears you. Try it
+      tomorrow, out loud. Good morning, Lord. It may feel foolish at first. He's been waiting to say it
+      back.
+    theme: Loneliness
+    also: [God's presence, Grief and loss]
+    about: For anyone living in a quiet house. Good morning to you, too.
+
+  - date: 2027-01-30
+    type: author_quote
+    title: Fifty Years and Still Finding Out
+    text: >-
+      Many of us think we know something of God's love; but centuries hence we shall admit we have never found
+      out much about it.
+    attribution: Dwight L. Moody
+    source: moody-way-to-god
+    location: Chapter I, Love That Passeth Knowledge
+    reflection: >-
+      Ask any couple married fifty years. They're still being surprised over supper. If one person can go that
+      deep, think how much of God you haven't met yet.
+    theme: Spiritual closeness
+    also: [God's unconditional love]
+    verified: true
+    about: However long you've known God, there is more to find.
+
+  - date: 2027-01-31
+    type: prayer
+    title: A Prayer Before Sleep
+    text: Lord, thank you for the day I had, and not only the one I wanted.
+    reflection: >-
+      Thank you for the person who was kind, and for the one I found hard to love. I did some of it badly.
+      You knew I would, and you stayed. I'm going to sleep now. You keep watch. Amen.
+    theme: Counting blessings
+    also: [Surrender, Rest]
+    about: A short prayer for the end of any day. Save it for tonight.

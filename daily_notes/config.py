@@ -57,6 +57,8 @@ class Pauses(Strict):
     sentence: float = Field(0.45, ge=0, le=3)
     line_break: float = Field(0.45, ge=0, le=3)
     paragraph: float = Field(0.85, ge=0, le=5)
+    # Between a quotation and its reflection: time to write the author and turn the page.
+    page: float = Field(2.8, ge=1.6, le=6)
 
 
 class Loudness(Strict):

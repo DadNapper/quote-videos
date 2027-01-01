@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from bisect import bisect_right
 from dataclasses import dataclass, replace
-from itertools import pairwise
+from itertools import accumulate, pairwise
 
 from ..errors import MessageError
 
@@ -16,6 +17,8 @@ _QUOTE = re.compile("[\"']")
 _BEFORE_OPENING = " \n([{—–-/\"'“‘"
 # Words that start with an apostrophe rather than an opening quote.
 _ELISION = re.compile(r"'(?:tis|twas|til|cause|em|n|\d0s)\b", re.IGNORECASE)
+# A line of only dashes turns to a fresh page: a quotation first, then what is said about it.
+_PAGE_BREAK = re.compile(r"\s*^-{3,}$\s*", re.MULTILINE)
 _CLAUSE_END = re.compile(r"[,;:.!?…—–]+[\"'’”»)\]]*$")
 
 
@@ -28,7 +31,8 @@ class Word:
     line: int  # the author's own lines and paragraphs, not wrapped lines
     paragraph: int
     shown: str  # as drawn on the note, with curly quotes
-    attribution: bool = False  # part of a closing "— Author" line: shown, never narrated
+    attribution: bool = False  # part of a page's closing "— Author" line: shown, never narrated
+    page: int = 0
 
     @property
     def ends_sentence(self) -> bool:
@@ -52,11 +56,23 @@ class Message:
             lines[-1].append(word)
         return lines
 
-    def boundary_after(self, index: int) -> str | None:
-        """Kind of pause that follows a word: paragraph, line_break, sentence or None."""
-        if index + 1 >= len(self.words):
+    def pages(self) -> tuple[Message, ...]:
+        """Each page as a message of its own. Words keep their place in the whole message."""
+        last = self.words[-1].page
+        return tuple(
+            Message(self.text, tuple(w for w in self.words if w.page == page))
+            for page in range(last + 1)
+        )
+
+    def boundary_after(self, index: int, following: int | None = None) -> str | None:
+        """Kind of pause between a word and the next one: page, paragraph, line_break, sentence
+        or None. `following` skips words that are not spoken."""
+        following = index + 1 if following is None else following
+        if following >= len(self.words):
             return None
-        word, following = self.words[index], self.words[index + 1]
+        word, following = self.words[index], self.words[following]
+        if word.page != following.page:
+            return "page"
         if word.paragraph != following.paragraph:
             return "paragraph"
         if word.line != following.line:
@@ -98,6 +114,12 @@ def parse_message(raw: str) -> Message:
             f"The message is {len(text)} characters long; the limit is {MAX_CHARACTERS}."
         )
 
+    pages = _PAGE_BREAK.split(text)
+    if not all(any(c.isalnum() for c in page) for page in pages):
+        raise MessageError("There are no words on one side of a --- line.")
+    text = "\n\n".join(pages)
+    page_ends = list(accumulate(len(page) + 2 for page in pages))
+
     spans = [m.span() for m in re.finditer(r"\S+", text)]
     shown = curl_quotes(text)
     words: list[Word] = []
@@ -107,10 +129,18 @@ def parse_message(raw: str) -> Message:
             newlines = text.count("\n", spans[i - 1][1], start)
             line += newlines > 0
             paragraph += newlines > 1
-        words.append(Word(i, text[start:end], start, end, line, paragraph, shown[start:end]))
+        page = bisect_right(page_ends, start)
+        words.append(
+            Word(i, text[start:end], start, end, line, paragraph, shown[start:end], page=page)
+        )
     assert all(a.end <= b.start for a, b in pairwise(words))
-    closing = [w for w in words if w.line == line]
-    said, credit = text[: closing[0].start], text[closing[0].start :]
-    if credit[0] in "—–-" and all(any(c.isalnum() for c in part) for part in (said, credit)):
-        words[-len(closing) :] = [replace(w, attribution=True) for w in closing]
+    for page in range(len(pages)):
+        written = [w for w in words if w.page == page]
+        closing = [w for w in written if w.line == written[-1].line]
+        said = text[written[0].start : closing[0].start]
+        credit = text[closing[0].start : closing[-1].end]
+        if credit[0] in "—–-" and all(any(c.isalnum() for c in part) for part in (said, credit)):
+            words[closing[0].index : closing[-1].index + 1] = [
+                replace(w, attribution=True) for w in closing
+            ]
     return Message(text, tuple(words))

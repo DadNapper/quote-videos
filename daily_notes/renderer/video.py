@@ -20,19 +20,25 @@ from .layout import Layout
 
 
 class Scene:
-    """A note ready to be written on: the still artwork plus one sprite per word."""
+    """A page ready to be written on: the still artwork plus one sprite per word."""
 
-    def __init__(self, template: Template, layout: Layout):
+    def __init__(self, template: Template, layout: Layout, *, reflection: bool = False):
         self.template = template
         self.layout = layout
         self.blank = draw_scene(template, layout)
         style = template.text
-        self.sprites = [
-            WordSprite.build(w, layout.placement, style.font, style.axes) for w in layout.words
-        ]
-        self._color = rgb(style.color)
+        self.sprites = {
+            w.index: WordSprite.build(w, layout.placement, style.font, style.axes)
+            for w in layout.words
+        }
+        self._color = rgb((reflection and style.reflection_color) or style.color)
         faded = style.opacity * style.attribution.opacity
-        self._opacity = [faded if w.attribution else style.opacity for w in layout.words]
+        self._opacity = {w.index: faded if w.attribution else style.opacity for w in layout.words}
+        if layout.mark:
+            sprite = WordSprite.build(layout.mark, layout.placement, style.font, style.axes)
+            sprite.blend(
+                self.blank, rgb(style.quote_mark.color), sprite.mask * style.quote_mark.opacity
+            )
 
     def _write(self, canvas: np.ndarray, sprite: WordSprite, progress: float) -> None:
         animation = self.template.animation
@@ -42,15 +48,16 @@ class Scene:
 
     def complete(self) -> np.ndarray:
         canvas = self.blank.copy()
-        for sprite in self.sprites:
+        for sprite in self.sprites.values():
             self._write(canvas, sprite, 1)
         return canvas
 
-    def frames(self, reveals: list[Reveal], count: int) -> Iterator[np.ndarray]:
-        """Yields every frame. Finished words are kept in one buffer and never redrawn."""
+    def frames(self, reveals: list[Reveal], first: int, stop: int) -> Iterator[np.ndarray]:
+        """Yields frames first to stop. Finished words stay in one buffer and are never redrawn."""
         settled = self.blank.copy()
-        pending = sorted(reveals, key=lambda r: (r.start, r.index))
-        for n in range(count):
+        mine = [r for r in reveals if r.index in self.sprites]
+        pending = sorted(mine, key=lambda r: (r.start, r.index))
+        for n in range(first, stop):
             t = n / FPS
             waiting, active = [], []
             for reveal in pending:
@@ -69,6 +76,26 @@ class Scene:
             for reveal, progress in active:
                 self._write(frame, self.sprites[reveal.index], progress)
             yield frame
+
+
+def film(
+    scenes: list[Scene], reveals: list[Reveal], turns: list[tuple[float, float]], count: int
+) -> Iterator[np.ndarray]:
+    """Every frame of the video: each page as it is written, fading into the next clean one."""
+    shown = 0
+    for scene, (begin, end), following in zip(
+        scenes, [*turns, (count / FPS, 0)], [*scenes[1:], None], strict=True
+    ):
+        stop = round(begin * FPS)
+        yield from scene.frames(reveals, shown, stop)
+        if following is None:
+            return
+        shown = round(end * FPS)
+        before, after = (f.astype(np.float32) for f in (scene.complete(), following.blank))
+        for n in range(stop, shown):
+            x = (n - stop + 1) / (shown - stop + 1)
+            x = x * x * (3 - 2 * x)
+            yield (before * (1 - x) + after * x + 0.5).astype(np.uint8)
 
 
 def draw_safe_area(frame: np.ndarray, template: Template, layout: Layout) -> np.ndarray:

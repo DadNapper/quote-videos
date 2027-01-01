@@ -70,7 +70,7 @@ def audible_words(samples: np.ndarray, words: list[WordTiming]) -> int:
 def extend_pauses(
     samples: np.ndarray, message: Message, words: list[WordTiming], pauses: Pauses
 ) -> tuple[np.ndarray, list[WordTiming]]:
-    """Lengthen pauses at sentence, line and paragraph ends to at least the configured time.
+    """Lengthen pauses at sentence, line, paragraph and page ends to at least the configured time.
 
     The quiet stretch is located in the audio itself, because provider timings are vague
     about where a pause begins. The same measurement pins the next word to its real onset.
@@ -80,15 +80,18 @@ def extend_pauses(
     insertions: list[tuple[int, np.ndarray]] = []
 
     for i in range(len(words) - 1):
-        boundary = message.boundary_after(i)
+        here, following = words[i], words[i + 1]
+        boundary = message.boundary_after(here.index, following.index)
         if not boundary:
             continue
-        here, following = words[i], words[i + 1]
         run = _quiet_run(
             levels, quiet, (here.start + here.end) / 2, min(following.start + 0.25, following.end)
         )
         if run is None or run[0] > following.start + 0.05:
-            continue
+            if boundary != "page":
+                continue
+            # Turning a page needs a pause even when the narrator reads straight on.
+            run = (following.start, following.start)
         begin, end = run
         words[i] = replace(here, end=max(min(here.end, begin), here.start + 0.02))
         if begin <= following.start < end:

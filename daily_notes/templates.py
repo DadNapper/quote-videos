@@ -144,10 +144,20 @@ class Attribution(Strict):
     opacity: Unit = 0.75  # of the message's opacity
 
 
+class QuoteMark(Strict):
+    """A large opening mark above words that have an author, so they read as a quotation."""
+
+    size: int = Field(190, gt=0, le=600)
+    color: Color
+    opacity: Unit = 0.4
+    gap: float = 18  # between the mark and the first line
+
+
 class Text(Strict):
     font: Font
     axes: dict[str, float] = {}
     color: Color
+    reflection_color: Color | None = None  # for pages after the first; None keeps `color`
     opacity: Unit = 1.0
     size_max: int = Field(gt=0, le=300)
     size_min: int = Field(ge=40, le=300)  # anything smaller is hard to read on a phone
@@ -157,6 +167,7 @@ class Text(Strict):
     valign: Literal["top", "middle"] = "middle"
     jitter: Jitter = Jitter()
     attribution: Attribution = Attribution()
+    quote_mark: QuoteMark | None = None
 
     @model_validator(mode="after")
     def _sizes(self):
@@ -185,6 +196,7 @@ class Animation(Strict):
 
 class Timing(Strict):
     intro: float = Field(0.5, ge=0, le=5)
+    turn: float = Field(0.6, gt=0, le=1)  # fading from one page to the next
     hold: float = Field(2.0, ge=0, le=10)
 
 

@@ -85,12 +85,13 @@ timings, layout and validation result.
 | Command | Purpose |
 | --- | --- |
 | `render` | Message to finished, validated MP4 |
-| `preview` | Still of the finished note, no narration. `--safe-area` shows what Shorts covers |
+| `preview` | Still of each finished page, no narration. `--safe-area` shows what Shorts covers |
 | `validate FILE` | Re-check a video |
 | `templates` | List visual templates |
 | `voices import` | Make a generation from your ElevenLabs history the default narrator |
 | `voices list`, `voices audition` | Find and compare narrators |
 | `usage` | Paid characters used this month |
+| `calendar build`, `check`, `render DATE` | Plan the year, check it, make one day's video |
 
 Animation modes: `word` (default), `phrase`, `line`, `character`.
 
@@ -119,6 +120,32 @@ smaller and lighter (`text: attribution:` in each template) and appears silently
 narrator does not say it, so it costs nothing.
 
 A blank line in a message starts a new paragraph. A single line break is kept.
+
+A line with only `---` turns to a clean page on the same note. Use it between a quote with its credit and
+your own reflection:
+
+```text
+When I am afraid, I will put my trust in you.
+
+— Psalm 56:3
+
+---
+
+He wrote when, not if.
+```
+
+The reflection has its own ink (`text: reflection_color:`) and the quote a faint quotation mark
+(`text: quote_mark:`). `timing:` in each template sets the fade (`turn`) and how long the finished note
+stays at the end (`hold`). The pause between the pages is `pauses: page:` in `config/narrator.yaml`.
+
+## Content calendar
+
+`content/calendar-2027.yaml` plans one message a day. Edit that file only, then run
+`daily-notes calendar build` to update the review document and the JSON beside it.
+`daily-notes calendar check --sources` compares every verse and quote with its published source.
+`daily-notes calendar render 2027-01-09` makes one day's video in `output/calendar/`; add
+`--provider mock` for a free one with placeholder sound. Videos are not made or published automatically.
+See [docs/CONTENT-FRAMEWORK.md](docs/CONTENT-FRAMEWORK.md) for the rules.
 
 ## Cost
 

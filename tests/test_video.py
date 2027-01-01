@@ -124,3 +124,30 @@ def test_author_appears_silently_after_the_narration(media, mock_speech, narrato
     assert result.duration >= author[-1]["end"] + manifest["timeline"]["hold"]
     samples = media.decode_audio(result.video)
     assert np.abs(samples[int((speech_end + 0.1) * 48_000) :]).max() < 0.01
+
+
+def test_a_quotation_fades_into_its_reflection(media, mock_speech, narrator, tmp_path):
+    result = render_short(
+        "Be still.\n\n— Psalm 46:10\n\n---\n\nSit down for a minute.",
+        template=load_template("sticky-note"),
+        narrator=narrator,
+        speech=mock_speech,
+        media=media,
+        output_dir=tmp_path,
+    )
+    assert result.report.passed, result.report.failures
+    manifest = json.loads(result.manifest.read_text("utf-8"))
+    quote, reflection = manifest["pages"]
+    size = (WIDTH, HEIGHT)
+    written, turned, final = (
+        media.frame_at(result.video, at, size).astype(int)
+        for at in (quote["full_at"], reflection["empty_at"], reflection["full_at"])
+    )
+    x0, y0, x1, y1 = (round(v) for v in manifest["words"][1]["box"])
+    first = (slice(y0, y1), slice(x0, x1))
+    # The quotation has gone before the reflection starts, and the quotation is validated too.
+    assert (np.abs(written - turned)[first].max(axis=2) > 40).mean() > 0.05
+    assert np.abs(final - turned).max() > 40
+    lost = json.loads(json.dumps(manifest))
+    lost["words"][0]["box"] = [60, 1300, 200, 1400]
+    assert any("text visible" in f for f in validate_video(media, result.video, lost).failures)

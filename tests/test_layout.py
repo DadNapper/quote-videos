@@ -5,7 +5,12 @@ from conftest import SAMPLE
 from daily_notes.content.message import parse_message
 from daily_notes.errors import ConfigError, LayoutError
 from daily_notes.renderer.artwork import draw_scene
-from daily_notes.renderer.layout import MIN_ATTRIBUTION, compute_layout, find_problems
+from daily_notes.renderer.layout import (
+    MIN_ATTRIBUTION,
+    compute_layout,
+    compute_pages,
+    find_problems,
+)
 from daily_notes.templates import Template, load_template, template_names
 
 LONG = (
@@ -139,3 +144,25 @@ def test_the_author_is_smaller_than_the_message(name):
     assert set(message) == {layout.font_size}
     assert len(author) == 3 and len(set(author)) == 1
     assert MIN_ATTRIBUTION <= author[0] < layout.font_size * 0.75
+
+
+TWO_PAGES = "Be still, and know that I am God.\n— Psalm 46:10\n---\n" + LONG
+
+
+@pytest.mark.parametrize("name", template_names())
+def test_every_page_is_on_the_same_note(name):
+    template = load_template(name)
+    quote, reflection = compute_pages(parse_message(TWO_PAGES), template)
+    assert quote.note == pytest.approx(reflection.note)
+    assert quote.logo == pytest.approx(reflection.logo)
+    for page in (quote, reflection):
+        assert find_problems(page, template) == []
+
+
+def test_only_a_credited_page_has_a_quotation_mark():
+    template = load_template("sticky-note")
+    quote, reflection = compute_pages(parse_message(TWO_PAGES), template)
+    assert reflection.mark is None
+    assert quote.note[1] < quote.mark.ink[1]
+    assert quote.mark.ink[3] < min(w.ink[1] for w in quote.words)
+    assert compute_layout(parse_message(SAMPLE), template).mark is None

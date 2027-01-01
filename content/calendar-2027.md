@@ -1,0 +1,523 @@
+# My Daily Grace Notes: 2027 calendar
+
+Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes there, not here: this file is overwritten.
+
+31 entries, each planned for 10:00 America/Los_Angeles. Word counts cover everything the narrator says. Lengths are for the whole video, and are estimates unless marked as measured.
+
+## January
+
+| Date | Title | Format | Theme | Words | Seconds | Approval |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fri 1 | Before You Make a Plan | Original message | New beginnings | 45 | 20 | pending |
+| Sat 2 | You May Be Walking Past It | Bible verse (Isaiah 43:19) | Looking toward the future | 53 | 26 | pending |
+| Sun 3 | All Your Might, One Small Thing | Author (Jonathan Edwards) | Purpose | 51 | 25 | pending |
+| Mon 4 | Stay a Little Past the Clock | Bible verse (Psalm 46:10) | Finding peace | 49 | 24 | pending |
+| Tue 5 | A Prayer for a Mind That Won't Rest | Original prayer | Releasing worry | 53 | 22 | pending |
+| Wed 6 | Glad Before They Got There | Bible verse (Matthew 2:10) | Strengthening faith | 51 | 26 | pending |
+| Thu 7 | Bread Can't Be Hurried | Original message | Patience | 46 | 22 | pending |
+| Fri 8 | When, Not If | Bible verse (Psalm 56:3) | Courage | 55 | 25 | pending |
+| Sat 9 | God Pulls Up a Chair | Bible verse (Psalm 34:18) | Heartbreak | 56 | 27 | pending |
+| Sun 10 | Let the Bed Hold You | Author (Hannah Whitall Smith) | Rest | 56 | 26 | pending |
+| Mon 11 | Leave the Grudge in the Drawer | Bible verse (Ephesians 4:32) | Forgiveness | 55 | 26 | pending |
+| Tue 12 | Nobody Compliments the Roots | Original message | Humility | 44 | 21 | pending |
+| Wed 13 | Slow and No Are Different Words | Bible verse (Psalm 27:14) | Trusting God's timing | 53 | 26 | pending |
+| Thu 14 | Hope That Gets Up in the Dark | Author (G. K. Chesterton) | Hope during difficult times | 55 | 26 | pending |
+| Fri 15 | When You're Given Something Else | Bible verse (2 Corinthians 12:9) | Unanswered prayers | 55 | 26 | pending |
+| Sat 16 | Grace Doesn't Need a Monday | Original message | Second chances | 48 | 22 | pending |
+| Sun 17 | Somebody Is Singing Over You | Bible verse (Zephaniah 3:17) | God's unconditional love | 51 | 26 | pending |
+| Mon 18 | Love Gets Its Hands Wet | Bible verse (1 John 3:18) | Compassion | 52 | 26 | pending |
+| Tue 19 | A Prayer for the People Under This Roof | Original prayer | Marriage and family | 52 | 22 | pending |
+| Wed 20 | One Small Match Against the Wind | Author (J. R. Miller) | Acceptance | 48 | 24 | pending |
+| Thu 21 | This River Has a Far Bank | Bible verse (Isaiah 43:2) | Strength during hardship | 52 | 26 | pending |
+| Fri 22 | One More Ordinary Friday | Original message | Appreciating ordinary moments | 53 | 24 | pending |
+| Sat 23 | Make Your Plans in Pencil | Bible verse (Proverbs 16:9) | Trusting God's plan | 47 | 24 | pending |
+| Sun 24 | Something in You Is Still Growing | Bible verse (2 Corinthians 4:16) | Spiritual maturity | 57 | 30 | pending |
+| Mon 25 | Let Him Carry the Suitcase | Author (George MacDonald) | Surrender | 53 | 26 | pending |
+| Tue 26 | In Everything, Not for Everything | Bible verse (1 Thessalonians 5:18) | Everyday gratitude | 51 | 26 | pending |
+| Wed 27 | The Tide Turns Without Telling Anyone | Original message | Overcoming discouragement | 54 | 22 | pending |
+| Thu 28 | Enough Light for One Step | Bible verse (Psalm 119:105) | Faith during uncertainty | 54 | 24 | pending |
+| Fri 29 | You've Never Said Good Morning to an Empty Room | Original message | Loneliness | 48 | 22 | pending |
+| Sat 30 | Fifty Years and Still Finding Out | Author (Dwight L. Moody) | Spiritual closeness | 52 | 27 | pending |
+| Sun 31 | A Prayer Before Sleep | Original prayer | Counting blessings | 54 | 22 | pending |
+
+### Friday, January 1 (New Year's Day): Before You Make a Plan
+
+**Original message.** New beginnings; also God's presence. 45 words, 20 s (estimate).
+
+> The new year came in quietly, like snow overnight.
+>
+> Nothing has been asked of you yet. Before the lists and the promises, stand at the window for a minute. God was here before you woke, and he is glad to begin this one with you.
+
+- **YouTube:** Before You Make a Plan | My Daily Grace Notes
+- **Description:** A quiet word for the first morning of the year. Before you plan it, let it arrive.
+- **Hashtags:** #NewBeginnings #ChristianEncouragement #DailyDevotional
+- **Note:** The only entry tied to one day of the year. The channel's own voice opens the year.
+- **Approval:** pending
+
+### Saturday, January 2: You May Be Walking Past It
+
+**Bible verse and reflection.** Looking toward the future; also New beginnings, Hope during difficult times. 53 words, 26 s (estimate).
+
+> Behold, I will do a new thing. It springs out now. Don't you know it?
+>
+> — *Isaiah 43:19* (shown, not read aloud)
+>
+> God asks as though it would be easy to miss. New things often start low to the ground: a kinder answer, a quieter morning, a little courage that wasn't there last week. You may be walking past one.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/ISA43.htm) (part of the verse). Verified. Public domain.
+- **YouTube:** You May Be Walking Past It | Isaiah 43:19
+- **Description:** What small new thing have you noticed lately? It counts, even if nobody else has seen it.
+- **Hashtags:** #LookingTowardTheFuture #BibleVerse #DailyDevotional
+- **Note:** Spoken to Israel in exile about a way home, so no particular outcome is promised to the viewer.
+- **Approval:** pending
+
+### Sunday, January 3: All Your Might, One Small Thing
+
+**Author and reflection.** Purpose; also Not giving up, Serving others. 51 words, 25 s (estimate).
+
+> Resolved, To live with all my might, while I do live.
+>
+> — *Jonathan Edwards* (shown, not read aloud)
+>
+> He was still a young man when he wrote that. It sounds like mountains, but most of life is smaller. All your might can go into one honest day's work, one overdue letter, one bowl of soup carried next door.
+
+- **Source:** [The Works of Jonathan Edwards, volume 1](https://www.ccel.org/ccel/edwards/works1.i.iii.html), Memoirs, chapter III, Resolution 6. Verified. Public domain (author died in 1758).
+- **YouTube:** All Your Might, One Small Thing | Jonathan Edwards
+- **Description:** A young preacher wrote this down as a promise to himself. Here is one way to keep it on an ordinary day.
+- **Hashtags:** #Purpose #ChristianQuotes #DailyDevotional
+- **Note:** His biographer says the resolutions were all written before he was twenty.
+- **Approval:** pending
+
+### Monday, January 4: Stay a Little Past the Clock
+
+**Bible verse and reflection.** Finding peace; also Quiet reflection. 49 words, 24 s (estimate).
+
+> Be still, and know that I am God.
+>
+> — *Psalm 46:10* (shown, not read aloud)
+>
+> A house doesn't go quiet all at once. First the voices stop. Then you notice the clock. Most of us get up about then, and find something to do. Stay a little longer today. God is good company in the quiet.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA046.htm) (part of the verse). Verified. Public domain.
+- **YouTube:** Stay a Little Past the Clock | Psalm 46:10
+- **Description:** One minute of quiet is enough to begin with. Save this for a day that won't settle down.
+- **Hashtags:** #FindingPeace #BibleVerse #DailyDevotional
+- **Note:** In the psalm this is said over nations at war, which makes the stillness stronger.
+- **Approval:** pending
+
+### Tuesday, January 5: A Prayer for a Mind That Won't Rest
+
+**Original prayer.** Releasing worry; also Surrender. 53 words, 22 s (measured).
+
+> Lord, my mind got up before I did this morning, and it's been running ever since.
+>
+> Take the things I keep turning over: the money, the phone call, the one I'm worried about. Hold them while I do the next thing. And if I pick them up again, be patient with me. Amen.
+
+- **YouTube:** A Prayer for a Mind That Won't Rest | My Daily Grace Notes
+- **Description:** For the mornings when worry is awake first. Pray it along with us, or make it your own.
+- **Hashtags:** #ReleasingWorry #Prayer #DailyDevotional
+- **Approval:** pending
+
+### Wednesday, January 6 (Epiphany): Glad Before They Got There
+
+**Bible verse and reflection.** Strengthening faith; also Celebrating life, Finding light in darkness. 51 words, 26 s (estimate).
+
+> When they saw the star, they rejoiced with exceedingly great joy.
+>
+> — *Matthew 2:10* (shown, not read aloud)
+>
+> They hadn't seen the child yet. They had only seen the light, resting over the place where he was, and that was enough to make them glad. Yours may be a small light this morning. Be glad of it anyway.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/MAT02.htm). Verified. Public domain.
+- **YouTube:** Glad Before They Got There | Matthew 2:10
+- **Description:** The wise men celebrated before they reached the door. What small light are you following?
+- **Hashtags:** #StrengtheningFaith #BibleVerse #DailyDevotional
+- **Note:** Verse 9 puts the star over the house, and verse 11 is when they go in and see the child.
+- **Approval:** pending
+
+### Thursday, January 7: Bread Can't Be Hurried
+
+**Original message.** Patience; also Trusting God's timing. 46 words, 22 s (measured).
+
+> Bread can't be hurried.
+>
+> Somebody mixes it, covers it with a cloth, and walks away. For an hour it looks like nothing is happening. If your life feels like that just now, covered and quiet, don't keep lifting the cloth. God knows how long you need.
+
+- **YouTube:** Bread Can't Be Hurried | My Daily Grace Notes
+- **Description:** For anyone in a season where nothing seems to be happening.
+- **Hashtags:** #Patience #ChristianEncouragement #DailyDevotional
+- **Note:** Other devotionals also compare waiting with rising dough. The cloth, and not lifting it, is ours.
+- **Approval:** pending
+
+### Friday, January 8: When, Not If
+
+**Bible verse and reflection.** Courage; also Overcoming fear. 55 words, 25 s (estimate).
+
+> When I am afraid, I will put my trust in you.
+>
+> — *Psalm 56:3* (shown, not read aloud)
+>
+> He wrote when, not if. This is the same David who once faced a giant, and he still knew what it was to be afraid. Courage can be as plain as telling God the truth about your fear, and then opening the door anyway.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA056.htm). Verified. Public domain.
+- **YouTube:** When, Not If | Psalm 56:3
+- **Description:** If you're putting on a brave face today, this one is for you.
+- **Hashtags:** #Courage #BibleVerse #DailyDevotional
+- **Note:** The psalm's heading places it when David was held by the Philistines in Gath.
+- **Approval:** pending
+
+### Saturday, January 9: God Pulls Up a Chair
+
+**Bible verse and reflection.** Heartbreak; also Comfort during suffering, God's presence. 56 words, 27 s (measured).
+
+> The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.
+>
+> — *Psalm 34:18* (shown, not read aloud)
+>
+> When someone we love is hurting, we pull a chair close and don't say much. God is like that in the hard nights. He doesn't stand in the doorway with advice. He comes in and sits down.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA034.htm). Verified. Public domain.
+- **YouTube:** God Pulls Up a Chair | Psalm 34:18
+- **Description:** For a heavy heart, or for someone you know who has one. You're welcome to send it to them.
+- **Hashtags:** #Heartbreak #BibleVerse #DailyDevotional
+- **Approval:** pending
+
+### Sunday, January 10: Let the Bed Hold You
+
+**Author and reflection.** Rest; also Surrender. 56 words, 26 s (estimate).
+
+> Let your souls lie down upon the couch of His sweet will, as your bodies lie down in their beds at night.
+>
+> — *Hannah Whitall Smith* (shown, not read aloud)
+>
+> You don't hold yourself up in bed. You let go, and the mattress does the work. Tonight, when you feel it take your weight, tell God he can have the rest of it too.
+
+- **Source:** [The Christian's Secret of a Happy Life (1888)](https://archive.org/details/christianssecret00smitiala), Chapter III, The Life Defined. Verified. Public domain (published 1888; author died in 1911).
+- **YouTube:** Let the Bed Hold You | Hannah Whitall Smith
+- **Description:** Something to remember when your head touches the pillow tonight.
+- **Hashtags:** #Rest #ChristianQuotes #DailyDevotional
+- **Note:** The bed comparison begins in her text, so the reflection leans on the quotation more than most. Its turn, handing God the rest of the weight, is ours.
+- **Approval:** pending
+
+### Monday, January 11: Leave the Grudge in the Drawer
+
+**Bible verse and reflection.** Forgiveness; also Kindness, Reconciliation. 55 words, 26 s (estimate).
+
+> And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.
+>
+> — *Ephesians 4:32* (shown, not read aloud)
+>
+> A grudge takes a lot of polishing. You have to get it out every day and look at it. If you're not ready to give it away yet, start by leaving it in the drawer today.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/EPH04.htm). Verified. Public domain.
+- **YouTube:** Leave the Grudge in the Drawer | Ephesians 4:32
+- **Description:** Forgiveness can be slow. This is a small place to start. It never means staying where you are being harmed.
+- **Hashtags:** #Forgiveness #BibleVerse #DailyDevotional
+- **Note:** The warning about harm is in the description because the narration has no room for it.
+- **Approval:** pending
+
+### Tuesday, January 12: Nobody Compliments the Roots
+
+**Original message.** Humility; also Serving others. 44 words, 21 s (estimate).
+
+> Nobody compliments the roots.
+>
+> They do their work in the dark, and the whole tree stands on it. If you've been doing good that no one has noticed, the meals, the rides, the prayers you never mentioned, keep on. God sees down there too.
+
+- **YouTube:** Nobody Compliments the Roots | My Daily Grace Notes
+- **Description:** To everyone who keeps a family, a church or a workplace standing without being thanked for it.
+- **Hashtags:** #Humility #ChristianEncouragement #DailyDevotional
+- **Approval:** pending
+
+### Wednesday, January 13: Slow and No Are Different Words
+
+**Bible verse and reflection.** Trusting God's timing; also Waiting on God, Patience. 53 words, 26 s (estimate).
+
+> Wait for the LORD. Be strong, and let your heart take courage. Yes, wait for the LORD.
+>
+> — *Psalm 27:14* (shown, not read aloud)
+>
+> David says it twice, the way you'd speak to someone already reaching for his coat. Sit back down. The answer is slow in coming, but slow and no are different words. Give God one more day.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA027.htm). Verified. Public domain.
+- **YouTube:** Slow and No Are Different Words | Psalm 27:14
+- **Description:** Are you waiting on an answer? You're in good company here.
+- **Hashtags:** #TrustingGodsTiming #BibleVerse #DailyDevotional
+- **Note:** Says the answer is slow, not that it will be the one the viewer wants.
+- **Approval:** pending
+
+### Thursday, January 14: Hope That Gets Up in the Dark
+
+**Author and reflection.** Hope during difficult times; also Not giving up. 55 words, 26 s (measured).
+
+> Hope means hoping when things are hopeless, or it is no virtue at all.
+>
+> — *G. K. Chesterton* (shown, not read aloud)
+>
+> Anybody can hope on a sunny morning. The kind he means gets up in the dark and puts the kettle on. It sets an extra place at the table. If that's the only hope you have today, it's the real kind.
+
+- **Source:** [Heretics (1905)](https://www.gutenberg.org/ebooks/470), Chapter XII, Paganism and Mr. Lowes Dickinson. Verified. Public domain (published 1905; author died in 1936).
+- **YouTube:** Hope That Gets Up in the Dark | G. K. Chesterton
+- **Description:** For the days when hope is mostly a matter of getting up and putting the kettle on.
+- **Hashtags:** #HopeDuringDifficultTimes #ChristianQuotes #DailyDevotional
+- **Approval:** pending
+
+### Friday, January 15: When You're Given Something Else
+
+**Bible verse and reflection.** Unanswered prayers; also Strength during hardship, God's mercy. 55 words, 26 s (estimate).
+
+> My grace is sufficient for you, for my power is made perfect in weakness.
+>
+> — *2 Corinthians 12:9* (shown, not read aloud)
+>
+> Paul had begged three times for his trouble to be taken away, and this is what he was given instead. Not a way out. Enough for the day, and then enough for the next. He built a whole life on it.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/2CO12.htm) (part of the verse). Verified. Public domain.
+- **YouTube:** When You're Given Something Else | 2 Corinthians 12:9
+- **Description:** For anyone who has prayed the same prayer many times.
+- **Hashtags:** #UnansweredPrayers #BibleVerse #DailyDevotional
+- **Note:** Verse 8 says Paul begged three times. The reflection does not promise that trouble will end.
+- **Approval:** pending
+
+### Saturday, January 16: Grace Doesn't Need a Monday
+
+**Original message.** Second chances; also Forgiving yourself. 48 words, 22 s (estimate).
+
+> You can start again on a Saturday afternoon.
+>
+> Grace has never needed a Monday, or a clean page, or the first of anything. If you've broken the promise you made to yourself, sweep up the pieces, wash your face, and begin. God never tires of watching you start.
+
+- **YouTube:** Grace Doesn't Need a Monday | My Daily Grace Notes
+- **Description:** If January hasn't gone the way you planned, there is still plenty of grace in it.
+- **Hashtags:** #SecondChances #ChristianEncouragement #DailyDevotional
+- **Note:** Falls on a Saturday, and still makes sense on any other day.
+- **Approval:** pending
+
+### Sunday, January 17: Somebody Is Singing Over You
+
+**Bible verse and reflection.** God's unconditional love; also Acceptance. 51 words, 26 s (estimate).
+
+> He will calm you in his love. He will rejoice over you with singing.
+>
+> — *Zephaniah 3:17* (shown, not read aloud)
+>
+> Think of someone rocking a tired child late at night, humming because words won't help. The child doesn't have to be good to be sung to. She only has to be held. You are somebody's child, too.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/ZEP03.htm) (part of the verse). Verified. Public domain.
+- **YouTube:** Somebody Is Singing Over You | Zephaniah 3:17
+- **Description:** You don't have to earn this one. Just listen.
+- **Hashtags:** #GodsUnconditionalLove #BibleVerse #DailyDevotional
+- **Approval:** pending
+
+### Monday, January 18: Love Gets Its Hands Wet
+
+**Bible verse and reflection.** Compassion; also Loving others, Serving others. 52 words, 26 s (estimate).
+
+> My little children, let's not love in word only, or with the tongue only, but in deed and truth.
+>
+> — *1 John 3:18* (shown, not read aloud)
+>
+> Love gets its hands wet. It does the dishes, drives across town, sits in the waiting room. Somebody may have come to mind just now. Go and see them, or call them tonight.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/1JN03.htm). Verified. Public domain.
+- **YouTube:** Love Gets Its Hands Wet | 1 John 3:18
+- **Description:** Who came to mind? Go on, we'll wait.
+- **Hashtags:** #Compassion #BibleVerse #DailyDevotional
+- **Note:** Martin Luther King Jr. Day in the US. It suits a day of service without mentioning him or politics.
+- **Approval:** pending
+
+### Tuesday, January 19: A Prayer for the People Under This Roof
+
+**Original prayer.** Marriage and family; also Patience, Kindness. 52 words, 22 s (estimate).
+
+> Father, bless the people under this roof.
+>
+> Some of us are tired, and some of us are hard to live with, and some days that's me. Help me speak softer than I feel. Help me listen to the end. And let there be laughter in this kitchen before the day is over.
+
+- **YouTube:** A Prayer for the People Under This Roof | My Daily Grace Notes
+- **Description:** A prayer for real families, on real days. Add the names of your own people to it.
+- **Hashtags:** #MarriageAndFamily #Prayer #DailyDevotional
+- **Approval:** pending
+
+### Wednesday, January 20: One Small Match Against the Wind
+
+**Author and reflection.** Acceptance; also God's unconditional love. 48 words, 24 s (estimate).
+
+> Our hope does not rest in our love for Jesus, but in his love for us.
+>
+> — *J. R. Miller* (shown, not read aloud)
+>
+> Some days your faith is a bonfire. Other days you're cupping one small match against the wind. He loves you the same on both. You were never the one keeping him warm.
+
+- **Source:** [Personal Friendships of Jesus (1897)](https://www.gutenberg.org/ebooks/27349), Chapter VI, Jesus and the Beloved Disciple. Verified. Public domain (published 1897; author died in 1912).
+- **YouTube:** One Small Match Against the Wind | J. R. Miller
+- **Description:** For the days when your faith feels small.
+- **Hashtags:** #Acceptance #ChristianQuotes #DailyDevotional
+- **Approval:** pending
+
+### Thursday, January 21: This River Has a Far Bank
+
+**Bible verse and reflection.** Strength during hardship; also God's presence, Resilience. 52 words, 26 s (estimate).
+
+> When you pass through the waters, I will be with you, and through the rivers, they will not overflow you.
+>
+> — *Isaiah 43:2* (shown, not read aloud)
+>
+> You've been in a river before, one you were sure would drown you. Somehow the ground came up under your feet, and you weren't alone. This one has a far bank too.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/ISA43.htm) (part of the verse). Verified. Public domain.
+- **YouTube:** This River Has a Far Bank | Isaiah 43:2
+- **Description:** If you're in the middle of something deep this week, keep your feet moving.
+- **Hashtags:** #StrengthDuringHardship #BibleVerse #DailyDevotional
+- **Approval:** pending
+
+### Friday, January 22: One More Ordinary Friday
+
+**Original message.** Appreciating ordinary moments; also Contentment, Everyday gratitude. 53 words, 24 s (estimate).
+
+> Someday you'd give anything for one more ordinary Friday.
+>
+> The cup on the counter. Somebody's shoes in the hall. The old chair by the window. We thank God for the big days, and we should. But look around before you turn off the lamp. So much of his goodness is just lying about.
+
+- **YouTube:** One More Ordinary Friday | My Daily Grace Notes
+- **Description:** Look around the room you're in. What would you miss?
+- **Hashtags:** #AppreciatingOrdinaryMoments #ChristianEncouragement #DailyDevotional
+- **Approval:** pending
+
+### Saturday, January 23: Make Your Plans in Pencil
+
+**Bible verse and reflection.** Trusting God's plan; also Surrender. 47 words, 24 s (estimate).
+
+> A man's heart plans his course, but the LORD directs his steps.
+>
+> — *Proverbs 16:9* (shown, not read aloud)
+>
+> Make your plans, and make them in pencil. Some of the best people in your life came in through a door you never meant to open. You only see the steering when you look back.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PRO16.htm). Verified. Public domain.
+- **YouTube:** Make Your Plans in Pencil | Proverbs 16:9
+- **Description:** Who is in your life today because something didn't go to plan?
+- **Hashtags:** #TrustingGodsPlan #BibleVerse #DailyDevotional
+- **Approval:** pending
+
+### Sunday, January 24: Something in You Is Still Growing
+
+**Bible verse and reflection.** Spiritual maturity; also Renewal. 57 words, 30 s (estimate).
+
+> Therefore we don't faint, but though our outward person is decaying, yet our inward person is renewed day by day.
+>
+> — *2 Corinthians 4:16* (shown, not read aloud)
+>
+> The knees complain, and the mirror tells the truth. But something in you is still growing. Every time you forgive, or pray, or laugh at yourself, it gets a little more room. God isn't finished in there.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/2CO04.htm). Verified. Public domain.
+- **YouTube:** Something in You Is Still Growing | 2 Corinthians 4:16
+- **Description:** For anyone who has had words with their knees this morning.
+- **Hashtags:** #SpiritualMaturity #BibleVerse #DailyDevotional
+- **Approval:** pending
+
+### Monday, January 25: Let Him Carry the Suitcase
+
+**Author and reflection.** Surrender; also Releasing worry. 53 words, 26 s (estimate).
+
+> He begs you to leave the future to Him, and mind the present.
+>
+> — *George MacDonald* (shown, not read aloud)
+>
+> Begs is a tender word to use about God. Picture a father walking behind a child who's dragging a suitcase far too big for her. Let him carry it. Today has its own small work, and you can manage that.
+
+- **Source:** [Annals of a Quiet Neighbourhood](https://www.gutenberg.org/ebooks/5773), Chapter XI, Sermon on God and Mammon. Verified. Public domain (author died in 1905).
+- **YouTube:** Let Him Carry the Suitcase | George MacDonald
+- **Description:** Tomorrow is heavier than it looks. You were never meant to carry it today.
+- **Hashtags:** #Surrender #ChristianQuotes #DailyDevotional
+- **Note:** "He" is God in the sermon this comes from, and the reflection says so at once. The line is spoken by the vicar who tells the novel's story.
+- **Approval:** pending
+
+### Tuesday, January 26: In Everything, Not for Everything
+
+**Bible verse and reflection.** Everyday gratitude; also Comfort during suffering. 51 words, 26 s (estimate).
+
+> In everything give thanks, for this is the will of God in Christ Jesus toward you.
+>
+> — *1 Thessalonians 5:18* (shown, not read aloud)
+>
+> It says in everything, and that's a mercy. Nobody is asking you to be thankful for the illness or the empty chair. Only to look around, even there, for one thing still worth a thank-you.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/1TH05.htm). Verified. Public domain.
+- **YouTube:** In Everything, Not for Everything | 1 Thessalonians 5:18
+- **Description:** Gratitude doesn't have to pretend. Name one thing, however small.
+- **Hashtags:** #EverydayGratitude #BibleVerse #DailyDevotional
+- **Note:** The difference between "in" and "for" is a familiar point in sermons. The wording is ours.
+- **Approval:** pending
+
+### Wednesday, January 27: The Tide Turns Without Telling Anyone
+
+**Original message.** Overcoming discouragement; also Waiting on God, Not giving up. 54 words, 22 s (estimate).
+
+> The tide turns without telling anyone.
+>
+> You can stand right at the edge and miss it. The water is as far out as it ever was, and a while later it's at your feet. If this is the low hour, stay on the beach. God has never forgotten to bring the sea back in.
+
+- **YouTube:** The Tide Turns Without Telling Anyone | My Daily Grace Notes
+- **Description:** For the low hours. Stay a little longer.
+- **Hashtags:** #OvercomingDiscouragement #ChristianEncouragement #DailyDevotional
+- **Approval:** pending
+
+### Thursday, January 28: Enough Light for One Step
+
+**Bible verse and reflection.** Faith during uncertainty; also Wisdom. 54 words, 24 s (estimate).
+
+> Your word is a lamp to my feet, and a light for my path.
+>
+> — *Psalm 119:105* (shown, not read aloud)
+>
+> A little oil lamp never showed anyone the whole road. It lit a step or two, and you had to walk to see the next. So if all you know is the next right thing, you know enough for now.
+
+- **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA119.htm). Verified. Public domain.
+- **YouTube:** Enough Light for One Step | Psalm 119:105
+- **Description:** What is the next right thing for you? That may be all you need to know today.
+- **Hashtags:** #FaithDuringUncertainty #BibleVerse #DailyDevotional
+- **Note:** The thought is a familiar one in sermons. The wording is ours.
+- **Approval:** pending
+
+### Friday, January 29: You've Never Said Good Morning to an Empty Room
+
+**Original message.** Loneliness; also God's presence, Grief and loss. 48 words, 22 s (estimate).
+
+> You've never once said good morning to an empty room.
+>
+> Even in a house that's gone quiet, even with one plate on the table, someone hears you. Try it tomorrow, out loud. Good morning, Lord. It may feel foolish at first. He's been waiting to say it back.
+
+- **YouTube:** You've Never Said Good Morning to an Empty Room | My Daily Grace Notes
+- **Description:** For anyone living in a quiet house. Good morning to you, too.
+- **Hashtags:** #Loneliness #ChristianEncouragement #DailyDevotional
+- **Approval:** pending
+
+### Saturday, January 30: Fifty Years and Still Finding Out
+
+**Author and reflection.** Spiritual closeness; also God's unconditional love. 52 words, 27 s (estimate).
+
+> Many of us think we know something of God's love; but centuries hence we shall admit we have never found out much about it.
+>
+> — *Dwight L. Moody* (shown, not read aloud)
+>
+> Ask any couple married fifty years. They're still being surprised over supper. If one person can go that deep, think how much of God you haven't met yet.
+
+- **Source:** [The Way to God and How to Find It (1884)](https://www.gutenberg.org/ebooks/30449), Chapter I, Love That Passeth Knowledge. Verified. Public domain (published 1884; author died in 1899).
+- **YouTube:** Fifty Years and Still Finding Out | Dwight L. Moody
+- **Description:** However long you've known God, there is more to find.
+- **Hashtags:** #SpiritualCloseness #ChristianQuotes #DailyDevotional
+- **Approval:** pending
+
+### Sunday, January 31: A Prayer Before Sleep
+
+**Original prayer.** Counting blessings; also Surrender, Rest. 54 words, 22 s (estimate).
+
+> Lord, thank you for the day I had, and not only the one I wanted.
+>
+> Thank you for the person who was kind, and for the one I found hard to love. I did some of it badly. You knew I would, and you stayed. I'm going to sleep now. You keep watch. Amen.
+
+- **YouTube:** A Prayer Before Sleep | My Daily Grace Notes
+- **Description:** A short prayer for the end of any day. Save it for tonight.
+- **Hashtags:** #CountingBlessings #Prayer #DailyDevotional
+- **Approval:** pending

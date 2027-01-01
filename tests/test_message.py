@@ -75,3 +75,27 @@ def test_curly_quotes_are_drawn_but_never_narrated():
     assert [w.text for w in message.words] == ["\"Don't", 'stop."']
     assert [w.shown for w in message.words] == ["“Don’t", "stop.”"]
     assert spoken_text(message, {}).text == message.text
+
+
+def test_a_line_of_dashes_turns_the_page():
+    message = parse_message("Be still.\n— Psalm 46:10\n---\nSit down.\nStay.")
+    assert message.text == "Be still.\n— Psalm 46:10\n\nSit down.\nStay."
+    assert [w.page for w in message.words] == [0] * 5 + [1] * 3
+    assert [w.text for w in message.words if w.attribution] == ["—", "Psalm", "46:10"]
+    first, second = message.pages()
+    assert [w.text for w in second.words] == ["Sit", "down.", "Stay."]
+    assert second.words[0].index == 5
+    assert message.boundary_after(1, 5) == "page"
+
+
+@pytest.mark.parametrize("bad", ["---\nWords", "Words\n---", "One\n---\n---\nTwo"])
+def test_a_page_needs_words(bad):
+    with pytest.raises(MessageError, match="---"):
+        parse_message(bad)
+
+
+def test_the_credit_between_two_pages_is_not_narrated():
+    spoken = spoken_text(parse_message("Be still.\n\n— Psalm 46:10\n\n---\n\nSit down."), {})
+    assert spoken.text == "Be still.\n\nSit down."
+    assert spoken.words == (0, 1, 5, 6)
+    assert [spoken.text[a:b] for a, b in spoken.spans] == ["Be", "still.", "Sit", "down."]

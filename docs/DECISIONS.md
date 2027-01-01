@@ -44,8 +44,13 @@ text: inside the safe area, on the note, and never touching the message.
 **Curly quotes are for drawing only.** The narrator, timings and manifest keep the message as typed,
 so the change cannot alter a reading or make cached narration be paid for again.
 
-**The author line is shown, not read.** A last line starting with a dash is left out of the narration
-request and written 0.4 s after the speech ends. The closing hold starts after that.
+**The author line is shown, not read.** A line starting with a dash at the end of a page is left out of
+the narration request and written 0.4 s after the speech ends, or sooner if the page is about to turn.
+The closing hold starts after that.
+
+**A quote and its reflection are two pages of one note.** Both on one page would make the letters too
+small. The note keeps its size and place, so only the words change. Both pages are narrated in one
+request, so the voice stays the same. A quote is checked to be complete and readable before it fades.
 
 **Text is never shrunk below the template's minimum size.** The message is refused, with an
 estimate of how many words fit.
@@ -75,7 +80,7 @@ their manifest. Uploading (Phase 2) must honour that.
 
 ## Known limits
 
-- One note per video; about 50-60 words on the sticky note.
+- One note per video; about 50-60 words on each page of the sticky note.
 - No emoji, and only scripts the template's font covers. Anything else is reported by character.
 - Right-to-left scripts are not supported.
 - "Text visible" compares the first and last frames of the video; it does not read the words.

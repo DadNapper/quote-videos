@@ -10,15 +10,17 @@ import mimetypes
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from . import config
 from .config import Narrator, Settings, load_music_settings, load_narrator, load_settings
+from .content.calendar import CALENDAR, find_problems, load_calendar, outputs, summary
 from .content.message import parse_message
+from .content.sources import SourceLibrary, check_sources
 from .errors import ConfigError, DailyNotesError, SpeechError
 from .media import SAMPLE_RATE, MediaTools
-from .pipeline import manifest_path, narrate_message, render_short, render_still, validate_video
+from .pipeline import manifest_path, narrate_message, render_short, render_stills, validate_video
 from .speech.audio import audible_words, write_soundtrack
 from .speech.elevenlabs import ElevenLabsProvider, HistoryItem
 from .speech.importer import (
@@ -98,6 +100,23 @@ def _parser() -> argparse.ArgumentParser:
 
     command(commands, "templates", _templates, "List the visual templates")
     command(commands, "usage", _usage, "Show paid characters used this month")
+
+    calendar = commands.add_parser("calendar", help="Check and build the content calendar")
+    calendar_commands = calendar.add_subparsers(required=True, metavar="command")
+    checker = command(calendar_commands, "check", _calendar_check, "Check the calendar's rules")
+    checker.add_argument(
+        "--sources", action="store_true", help="also compare every text with its published source"
+    )
+    builder = command(
+        calendar_commands, "build", _calendar_build, "Write the review document and the JSON file"
+    )
+    renderer = command(
+        calendar_commands, "render", _calendar_render, "Make the video for one day (not published)"
+    )
+    renderer.add_argument("date", type=date.fromisoformat, help="such as 2027-01-05")
+    provider_option(renderer)
+    for sub in (checker, builder, renderer):
+        sub.add_argument("--calendar", type=Path, default=CALENDAR, help="the YAML file")
 
     voices = commands.add_parser("voices", help="Find and compare narrators")
     voice_commands = voices.add_subparsers(required=True, metavar="command")
@@ -192,10 +211,12 @@ def _render(args) -> int:
 
 
 def _preview(args) -> None:
-    image = render_still(_message(args), _template(args), show_safe_area=args.safe_area)
+    images = render_stills(_message(args), _template(args), show_safe_area=args.safe_area)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    image.save(args.output)
-    print(args.output)
+    for number, image in enumerate(images, 1):
+        path = args.output if number == 1 else args.output.with_stem(f"{args.output.stem}-{number}")
+        image.save(path)
+        print(path)
 
 
 def _validate(args) -> int:
@@ -228,6 +249,68 @@ def _print_report(report, *, verbose: bool) -> int:
 def _templates(args) -> None:
     for name in template_names():
         print(f"{name:14} {load_template(name).description}")
+
+
+def _print_problems(problems: list[str]) -> int:
+    for problem in problems:
+        print(f"  FAIL {problem}")
+    return 1 if problems else 0
+
+
+def _calendar_build(args) -> int:
+    calendar, template = load_calendar(args.calendar), load_template(DEFAULT_TEMPLATE)
+    if _print_problems(find_problems(calendar, template)):
+        print("Nothing was written.")
+        return 1
+    for path, content in outputs(args.calendar, calendar, template).items():
+        path.write_text(content, encoding="utf-8")
+        print(path)
+    return 0
+
+
+def _calendar_check(args) -> int:
+    calendar, template = load_calendar(args.calendar), load_template(DEFAULT_TEMPLATE)
+    print("\n".join(summary(calendar, template)))
+    failed = _print_problems(find_problems(calendar, template))
+    if not failed:
+        # Building needs valid entries, so this comparison waits until they are.
+        for path, content in outputs(args.calendar, calendar, template).items():
+            if not path.is_file() or path.read_text("utf-8") != content:
+                failed |= _print_problems([f"{path.name} is out of date; run `calendar build`."])
+    settings = load_settings()
+    if load_narrator(settings).voice_id != calendar.pace.voice_id:
+        print("  note: the narrator has changed since `pace` was measured; lengths may be wrong.")
+    if args.sources:
+        library = SourceLibrary(settings.data_dir / "cache" / "sources")
+        failed |= _print_problems(check_sources(calendar, library))
+    else:
+        print("Sources were not compared; add --sources to do that.")
+    print("Calendar check FAILED." if failed else "Calendar check passed.")
+    return failed
+
+
+def _calendar_render(args) -> int:
+    calendar, settings = load_calendar(args.calendar), load_settings()
+    entry = next((e for e in calendar.entries if e.date == args.date), None)
+    if entry is None:
+        raise ConfigError(f"The calendar has no entry for {args.date}.")
+    template, narrator = load_template(DEFAULT_TEMPLATE), load_narrator(settings)
+    if problems := find_problems(calendar, template):
+        return _print_problems(problems)
+    provider = args.provider or narrator.provider
+    suffix = "" if provider != "mock" else "-placeholder-sound"
+    result = render_short(
+        entry.message,
+        template=template,
+        narrator=narrator,
+        speech=_service(settings, provider),
+        media=MediaTools.locate(settings),
+        output_dir=settings.output_dir,
+        output=settings.output_dir / "calendar" / f"{entry.date}-{entry.type}{suffix}.mp4",
+        music=load_music_settings(),
+    )
+    print(f"{result.video}  ({result.duration:.1f}s, {result.billed_characters} paid characters)")
+    return _print_report(result.report, verbose=args.verbose)
 
 
 def _usage(args) -> None:

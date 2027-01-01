@@ -36,6 +36,7 @@ shadow:
 text:
   font: marcellus/Marcellus.ttf
   color: "#2b2733"
+  reflection_color: "#4f3212"   # the channel's own words after a quotation
   opacity: 0.94
   size_max: 72
   size_min: 56
@@ -44,6 +45,7 @@ text:
   align: center
   valign: middle
   attribution: {scale: 0.64, opacity: 0.75}   # a closing "— Author" line
+  quote_mark: {size: 250, color: "#8a6a1f", opacity: 0.45, gap: 30}   # above words with an author
 
 animation:
   mode: word              # word | phrase | line | character
@@ -53,7 +55,7 @@ animation:
   max_reveal: 0.5
   softness: 0.22
 
-timing: {intro: 0.5, hold: 2.0}
+timing: {intro: 0.5, turn: 0.6, hold: 3.0}
 
 branding:
   text: My Daily Grace Notes

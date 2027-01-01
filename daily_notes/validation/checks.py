@@ -14,7 +14,7 @@ from ..media import SAMPLE_RATE, MediaTools
 from ..templates import FPS, HEIGHT, WIDTH
 
 SHORTS_LIMIT = 180.0
-TARGET = (10.0, 30.0)
+TARGET = (20.0, 35.0)
 
 
 @dataclass
@@ -127,16 +127,27 @@ def check_content(
     ]
     report.add("safe area", not outside, ", ".join(outside) or "all words inside")
 
-    try:
-        first = media.frame_at(path, 0, (WIDTH, HEIGHT)).astype(np.int16)
-        final = media.frame_at(path, duration - 0.2, (WIDTH, HEIGHT)).astype(np.int16)
-    except MediaError as error:
-        report.add("text visible", False, str(error))
-        return
-    changed = np.abs(final - first).max(axis=2) > 40
+    # Videos made before pages existed are a single page.
+    pages = manifest.get("pages") or [{"empty_at": 0, "full_at": duration - 0.2}]
     invisible = []
-    for word in words:
-        x0, y0, x1, y1 = (round(v) for v in word["box"])
-        if changed[y0:y1, x0:x1].mean() < 0.01:
-            invisible.append(word["text"])
-    report.add("text visible", not invisible, ", ".join(invisible) or "every word on final frame")
+    for number, page in enumerate(pages):
+        try:
+            empty, full = (
+                media.frame_at(path, page[at], (WIDTH, HEIGHT)).astype(np.int16)
+                for at in ("empty_at", "full_at")
+            )
+        except MediaError as error:
+            report.add("text visible", False, str(error))
+            return
+        changed = np.abs(full - empty).max(axis=2) > 40
+        for word in (w for w in words if w.get("page", 0) == number):
+            x0, y0, x1, y1 = (round(v) for v in word["box"])
+            if changed[y0:y1, x0:x1].mean() < 0.01:
+                invisible.append(word["text"])
+    report.add(
+        "text visible", not invisible, ", ".join(invisible) or "every word on its finished page"
+    )
+    for number, page in enumerate(pages[:-1]):
+        written = max(w["end"] for w in words if w["page"] == number)
+        seen = page["full_at"] - written
+        report.add("time to read the quote", seen >= 0.3, f"{seen:.2f}s before the page turns")
