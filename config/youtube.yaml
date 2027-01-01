@@ -1,0 +1,12 @@
+# How videos are declared on YouTube. Titles, descriptions and tags come from the calendar.
+
+category_id: "22"        # People & Blogs. 27 is Education, 24 is Entertainment
+language: en             # of the title, description and narration
+
+# A legal declaration (COPPA). The notes are written for adults.
+made_for_kids: false
+
+# YouTube's "AI use" question. Its examples of what to disclose include AI-generated music, and the
+# background track was made with Suno. YouTube says disclosure does not limit reach or earnings.
+# https://support.google.com/youtube/answer/14328491
+ai_disclosure: true

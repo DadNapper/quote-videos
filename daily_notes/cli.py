@@ -12,10 +12,19 @@ import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import config
 from .config import Narrator, Settings, load_music_settings, load_narrator, load_settings
-from .content.calendar import CALENDAR, find_problems, load_calendar, outputs, summary
+from .content.calendar import (
+    CALENDAR,
+    Calendar,
+    Entry,
+    find_problems,
+    load_calendar,
+    outputs,
+    summary,
+)
 from .content.message import parse_message
 from .content.sources import SourceLibrary, check_sources
 from .errors import ConfigError, DailyNotesError, SpeechError
@@ -32,8 +41,12 @@ from .speech.importer import (
     save_narrator,
 )
 from .speech.service import SpeechService, make_provider, spoken_text
+from .storage.uploads import UploadLedger
 from .storage.usage import UsageLedger
 from .templates import AnimationMode, Template, load_template, template_names
+from .youtube.auth import GoogleSignIn
+from .youtube.client import YouTube
+from .youtube.publish import add_thumbnail, as_planned, load_youtube_options, make_plan, publish
 
 DEFAULT_TEMPLATE = "sticky-note"
 
@@ -117,6 +130,24 @@ def _parser() -> argparse.ArgumentParser:
     provider_option(renderer)
     for sub in (checker, builder, renderer):
         sub.add_argument("--calendar", type=Path, default=CALENDAR, help="the YAML file")
+
+    youtube = commands.add_parser("youtube", help="Publish finished videos")
+    youtube_commands = youtube.add_subparsers(required=True, metavar="command")
+    command(youtube_commands, "login", _youtube_login, "Connect your YouTube channel")
+    publisher = command(
+        youtube_commands, "publish", _youtube_publish, "Upload one day's video; asks first"
+    )
+    publisher.add_argument(
+        "date", nargs="?", type=date.fromisoformat, help="such as 2027-01-05; today if left out"
+    )
+    publisher.add_argument("--private", action="store_true", help="upload for your eyes only")
+    publisher.add_argument(
+        "--dry-run", action="store_true", help="show what would be published, then stop"
+    )
+    publisher.add_argument(
+        "--again", action="store_true", help="upload a day that the records say is already up"
+    )
+    publisher.add_argument("--calendar", type=Path, default=CALENDAR, help="the YAML file")
 
     voices = commands.add_parser("voices", help="Find and compare narrators")
     voice_commands = voices.add_subparsers(required=True, metavar="command")
@@ -289,16 +320,27 @@ def _calendar_check(args) -> int:
     return failed
 
 
+def _entry(calendar: Calendar, day: date) -> Entry:
+    entry = next((e for e in calendar.entries if e.date == day), None)
+    if entry is None:
+        raise ConfigError(f"The calendar has no entry for {day}.")
+    return entry
+
+
+def _calendar_video(settings: Settings, entry: Entry) -> Path:
+    return settings.output_dir / "calendar" / f"{entry.date}-{entry.type}.mp4"
+
+
 def _calendar_render(args) -> int:
     calendar, settings = load_calendar(args.calendar), load_settings()
-    entry = next((e for e in calendar.entries if e.date == args.date), None)
-    if entry is None:
-        raise ConfigError(f"The calendar has no entry for {args.date}.")
+    entry = _entry(calendar, args.date)
     template, narrator = load_template(DEFAULT_TEMPLATE), load_narrator(settings)
     if problems := find_problems(calendar, template):
         return _print_problems(problems)
     provider = args.provider or narrator.provider
-    suffix = "" if provider != "mock" else "-placeholder-sound"
+    video = _calendar_video(settings, entry)
+    if provider == "mock":
+        video = video.with_stem(f"{video.stem}-placeholder-sound")
     result = render_short(
         entry.message,
         template=template,
@@ -306,11 +348,83 @@ def _calendar_render(args) -> int:
         speech=_service(settings, provider),
         media=MediaTools.locate(settings),
         output_dir=settings.output_dir,
-        output=settings.output_dir / "calendar" / f"{entry.date}-{entry.type}{suffix}.mp4",
+        output=video,
         music=load_music_settings(),
     )
     print(f"{result.video}  ({result.duration:.1f}s, {result.billed_characters} paid characters)")
     return _print_report(result.report, verbose=args.verbose)
+
+
+def _youtube_login(args) -> None:
+    google = GoogleSignIn(config.ROOT / "secrets")
+    google.sign_in(
+        lambda link: print(
+            f"Open this link, and choose the account or channel to publish to:\n\n{link}\n\n"
+            "Waiting for you to finish in the browser..."
+        )
+    )
+    print(f"Connected to the channel: {YouTube(google.access_token()).channel()}")
+    print("If that is the wrong channel, run `daily-notes youtube login` again.")
+
+
+def _youtube_publish(args) -> int:
+    calendar, settings = load_calendar(args.calendar), load_settings()
+    entry = _entry(calendar, args.date or datetime.now(ZoneInfo(calendar.timezone)).date())
+    if problems := find_problems(calendar, load_template(DEFAULT_TEMPLATE)):
+        return _print_problems(problems)
+    ledger = UploadLedger(settings.data_dir / "daily-notes.db")
+    options, video = load_youtube_options(), _calendar_video(settings, entry)
+    plan = make_plan(
+        entry, calendar, options, MediaTools.locate(settings), video, private=args.private
+    )
+    done = None if args.again else ledger.get(entry.date)
+    if done and done.video_id:
+        print(f"{entry.date} is already on YouTube: https://youtube.com/shorts/{done.video_id}")
+        if not done.thumbnail and not args.dry_run:
+            youtube = YouTube(GoogleSignIn(config.ROOT / "secrets").access_token())
+            _add_thumbnail(plan, done.video_id, youtube, ledger)
+        return 0
+
+    snippet = plan.body["snippet"]
+    print(f"Video:  {video}\nTitle:  {snippet['title']}\n")
+    print("\n".join(f"  {line}".rstrip() for line in snippet["description"].splitlines()))
+    print(f"\nTags:   {', '.join(snippet['tags'])}")
+    print(f"Made for kids: {'yes' if options.made_for_kids else 'no'}")
+    print(f"AI use declared: {'yes' if options.ai_disclosure else 'no'}")
+    if args.dry_run:
+        print(f"{plan.when}\n\nDry run: nothing was uploaded.")
+        return 0
+    youtube = YouTube(GoogleSignIn(config.ROOT / "secrets").access_token())
+    channel = youtube.channel()
+    print(f"Channel: {channel}\n{plan.when}\n")
+    if _ask(f"Upload it to the channel '{channel}'? [y/N] ").lower() not in ("y", "yes"):
+        print("Nothing was uploaded.")
+        return 0
+
+    result = publish(plan, youtube, ledger, again=args.again)
+    status = result.get("status", {})
+    print(f"Uploaded: https://youtube.com/shorts/{result['id']}")
+    if not as_planned(plan, result):
+        print(
+            f"  note: YouTube set it to '{status.get('privacyStatus')}', publishing at "
+            f"{status.get('publishAt') or 'no set time'}. Check it in YouTube Studio."
+        )
+    _add_thumbnail(plan, result["id"], youtube, ledger)
+    return 0
+
+
+def _add_thumbnail(plan, video_id: str, youtube: YouTube, ledger: UploadLedger) -> None:
+    """The video is already up, so a missing thumbnail is worth a note and not a failure."""
+    print("Waiting for YouTube to process the video, then adding the thumbnail...")
+    try:
+        add_thumbnail(plan, video_id, youtube, ledger)
+        print("Thumbnail added.")
+    except DailyNotesError as error:
+        print(
+            f"  note: the video is up, but has no thumbnail yet. {error}\n"
+            "  Custom thumbnails need a phone-verified channel: https://www.youtube.com/verify\n"
+            f"  To retry: daily-notes youtube publish {plan.entry.date}"
+        )
 
 
 def _usage(args) -> None:

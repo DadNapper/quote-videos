@@ -8,7 +8,7 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 
 | Date | Title | Format | Theme | Words | Seconds | Approval |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fri 1 | Harder Than You Let On | Original message | New beginnings | 47 | 20 | pending |
+| Fri 1 | Harder Than You Let On | Original message | New beginnings | 50 | 22 | pending |
 | Sat 2 | You May Be Walking Past It | Bible verse (Isaiah 43:19) | Looking toward the future | 53 | 26 | pending |
 | Sun 3 | All Your Might, One Small Thing | Author (Jonathan Edwards) | Purpose | 51 | 25 | pending |
 | Mon 4 | Stay a Little Past the Clock | Bible verse (Psalm 46:10) | Finding peace | 49 | 24 | pending |
@@ -42,15 +42,16 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 
 ### Friday, January 1 (New Year's Day): Harder Than You Let On
 
-**Original message.** New beginnings; also God's presence, Strength during hardship. 47 words, 20 s (measured).
+**Original message.** New beginnings; also God's presence, Strength during hardship. 50 words, 22 s (measured).
 
 > Last year was harder than you let on.
 >
-> Nobody saw the nights you couldn't sleep, or the tears you wiped away before you opened the door. God saw. He carried you through every one of those days, and he won't put you down now. Happy New Year.
+> God saw the nights you couldn't sleep, and the tears you wiped away. He carried you through all of it. And look, you made it. This is a new year, and he's going with you. There is still so much good ahead.
 
-- **YouTube:** Harder Than You Let On | My Daily Grace Notes
+- **YouTube:** Harder Than You Let On | New Year Encouragement After a Hard Year
 - **Description:** For everyone who got through last year without telling anyone how hard it was.
-- **Hashtags:** #NewBeginnings #ChristianEncouragement #DailyDevotional
+- **Hashtags:** #NewYearEncouragement #ChristianEncouragement #DailyDevotional
+- **Tags:** new year encouragement, new year message, hard year, God sees you, new beginnings, Christian message, daily devotional, My Daily Grace Notes
 - **Note:** God carrying his people is a Bible image (Isaiah 46:4), also used in the "Footprints" poem.
 - **Approval:** pending
 
@@ -65,9 +66,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > God asks as though it would be easy to miss. New things often start low to the ground: a kinder answer, a quieter morning, a little courage that wasn't there last week. You may be walking past one.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/ISA43.htm) (part of the verse). Verified. Public domain.
-- **YouTube:** You May Be Walking Past It | Isaiah 43:19
+- **YouTube:** You May Be Walking Past It | Isaiah 43:19 on New Beginnings
 - **Description:** What small new thing have you noticed lately? It counts, even if nobody else has seen it.
-- **Hashtags:** #LookingTowardTheFuture #BibleVerse #DailyDevotional
+- **Hashtags:** #NewBeginnings #BibleVerse #DailyDevotional
+- **Tags:** new beginnings, Isaiah 43:19, God is doing a new thing, hope for the future, bible verse for a new year, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** Spoken to Israel in exile about a way home, so no particular outcome is promised to the viewer.
 - **Approval:** pending
 
@@ -82,9 +84,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > He was still a young man when he wrote that. It sounds like mountains, but most of life is smaller. All your might can go into one honest day's work, one overdue letter, one bowl of soup carried next door.
 
 - **Source:** [The Works of Jonathan Edwards, volume 1](https://www.ccel.org/ccel/edwards/works1.i.iii.html), Memoirs, chapter III, Resolution 6. Verified. Public domain (author died in 1758).
-- **YouTube:** All Your Might, One Small Thing | Jonathan Edwards
+- **YouTube:** All Your Might, One Small Thing | Jonathan Edwards on Living with Purpose
 - **Description:** A young preacher wrote this down as a promise to himself. Here is one way to keep it on an ordinary day.
-- **Hashtags:** #Purpose #ChristianQuotes #DailyDevotional
+- **Hashtags:** #LivingWithPurpose #ChristianQuotes #DailyDevotional
+- **Tags:** living with purpose, Jonathan Edwards, Jonathan Edwards resolutions, Christian purpose, faith in everyday life, Christian quotes, daily devotional, My Daily Grace Notes
 - **Note:** His biographer says the resolutions were all written before he was twenty.
 - **Approval:** pending
 
@@ -99,9 +102,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > A house doesn't go quiet all at once. First the voices stop. Then you notice the clock. Most of us get up about then, and find something to do. Stay a little longer today. God is good company in the quiet.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA046.htm) (part of the verse). Verified. Public domain.
-- **YouTube:** Stay a Little Past the Clock | Psalm 46:10
+- **YouTube:** Stay a Little Past the Clock | Psalm 46:10, Be Still and Know
 - **Description:** One minute of quiet is enough to begin with. Save this for a day that won't settle down.
-- **Hashtags:** #FindingPeace #BibleVerse #DailyDevotional
+- **Hashtags:** #BeStill #BibleVerse #DailyDevotional
+- **Tags:** be still, Psalm 46:10, be still and know that I am God, bible verse for peace, quiet time with God, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** In the psalm this is said over nations at war, which makes the stillness stronger.
 - **Approval:** pending
 
@@ -113,9 +117,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > Take the things I keep turning over: the money, the phone call, the one I'm worried about. Hold them while I do the next thing. And if I pick them up again, be patient with me. Amen.
 
-- **YouTube:** A Prayer for a Mind That Won't Rest | My Daily Grace Notes
+- **YouTube:** A Prayer for a Mind That Won't Rest | Prayer for Worry and Overthinking
 - **Description:** For the mornings when worry is awake first. Pray it along with us, or make it your own.
-- **Hashtags:** #ReleasingWorry #Prayer #DailyDevotional
+- **Hashtags:** #PrayerForWorry #Prayer #DailyDevotional
+- **Tags:** prayer for worry, prayer for anxiety, prayer for overthinking, morning prayer, giving worry to God, daily prayer, Christian prayer, My Daily Grace Notes
 - **Approval:** pending
 
 ### Wednesday, January 6 (Epiphany): Glad Before They Got There
@@ -129,9 +134,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > They hadn't seen the child yet. They had only seen the light, resting over the place where he was, and that was enough to make them glad. Yours may be a small light this morning. Be glad of it anyway.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/MAT02.htm). Verified. Public domain.
-- **YouTube:** Glad Before They Got There | Matthew 2:10
+- **YouTube:** Glad Before They Got There | Matthew 2:10 for Epiphany
 - **Description:** The wise men celebrated before they reached the door. What small light are you following?
-- **Hashtags:** #StrengtheningFaith #BibleVerse #DailyDevotional
+- **Hashtags:** #Epiphany #BibleVerse #DailyDevotional
+- **Tags:** Epiphany, Matthew 2:10, wise men, star of Bethlehem, bible verse about joy, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** Verse 9 puts the star over the house, and verse 11 is when they go in and see the child.
 - **Approval:** pending
 
@@ -143,9 +149,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > Somebody mixes it, covers it with a cloth, and walks away. For an hour it looks like nothing is happening. If your life feels like that just now, covered and quiet, don't keep lifting the cloth. God knows how long you need.
 
-- **YouTube:** Bread Can't Be Hurried | My Daily Grace Notes
+- **YouTube:** Bread Can't Be Hurried | Encouragement for Seasons of Waiting
 - **Description:** For anyone in a season where nothing seems to be happening.
 - **Hashtags:** #Patience #ChristianEncouragement #DailyDevotional
+- **Tags:** patience, waiting on God, God's timing, Christian encouragement, when nothing is happening, Christian message, daily devotional, My Daily Grace Notes
 - **Note:** Other devotionals also compare waiting with rising dough. The cloth, and not lifting it, is ours.
 - **Approval:** pending
 
@@ -160,9 +167,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > He wrote when, not if. This is the same David who once faced a giant, and he still knew what it was to be afraid. Courage can be as plain as telling God the truth about your fear, and then opening the door anyway.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA056.htm). Verified. Public domain.
-- **YouTube:** When, Not If | Psalm 56:3
+- **YouTube:** When, Not If | Psalm 56:3, a Bible Verse for Fear
 - **Description:** If you're putting on a brave face today, this one is for you.
-- **Hashtags:** #Courage #BibleVerse #DailyDevotional
+- **Hashtags:** #OvercomingFear #BibleVerse #DailyDevotional
+- **Tags:** overcoming fear, Psalm 56:3, when I am afraid, bible verse for fear, trusting God, courage, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** The psalm's heading places it when David was held by the Philistines in Gath.
 - **Approval:** pending
 
@@ -177,9 +185,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > When someone we love is hurting, we pull a chair close and don't say much. God is like that in the hard nights. He doesn't stand in the doorway with advice. He comes in and sits down.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA034.htm). Verified. Public domain.
-- **YouTube:** God Pulls Up a Chair | Psalm 34:18
+- **YouTube:** God Pulls Up a Chair | Psalm 34:18 for a Broken Heart
 - **Description:** For a heavy heart, or for someone you know who has one. You're welcome to send it to them.
-- **Hashtags:** #Heartbreak #BibleVerse #DailyDevotional
+- **Hashtags:** #BrokenHeart #BibleVerse #DailyDevotional
+- **Tags:** broken heart, Psalm 34:18, God is near the brokenhearted, bible verse for heartbreak, comfort for grief, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Sunday, January 10: Let the Bed Hold You
@@ -193,9 +202,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > You don't hold yourself up in bed. You let go, and the mattress does the work. Tonight, when you feel it take your weight, tell God he can have the rest of it too.
 
 - **Source:** [The Christian's Secret of a Happy Life (1888)](https://archive.org/details/christianssecret00smitiala), Chapter III, The Life Defined. Verified. Public domain (published 1888; author died in 1911).
-- **YouTube:** Let the Bed Hold You | Hannah Whitall Smith
+- **YouTube:** Let the Bed Hold You | Hannah Whitall Smith on Rest in God
 - **Description:** Something to remember when your head touches the pillow tonight.
-- **Hashtags:** #Rest #ChristianQuotes #DailyDevotional
+- **Hashtags:** #RestInGod #ChristianQuotes #DailyDevotional
+- **Tags:** rest in God, Hannah Whitall Smith, Christian's Secret of a Happy Life, bedtime devotional, surrender to God, Christian quotes, daily devotional, My Daily Grace Notes
 - **Note:** The bed comparison begins in her text, so the reflection leans on the quotation more than most. Its turn, handing God the rest of the weight, is ours.
 - **Approval:** pending
 
@@ -210,9 +220,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > A grudge takes a lot of polishing. You have to get it out every day and look at it. If you're not ready to give it away yet, start by leaving it in the drawer today.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/EPH04.htm). Verified. Public domain.
-- **YouTube:** Leave the Grudge in the Drawer | Ephesians 4:32
+- **YouTube:** Leave the Grudge in the Drawer | Ephesians 4:32 on Forgiveness
 - **Description:** Forgiveness can be slow. This is a small place to start. It never means staying where you are being harmed.
 - **Hashtags:** #Forgiveness #BibleVerse #DailyDevotional
+- **Tags:** forgiveness, Ephesians 4:32, how to forgive, bible verse about forgiveness, be kind to one another, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** The warning about harm is in the description because the narration has no room for it.
 - **Approval:** pending
 
@@ -224,9 +235,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > They do their work in the dark, and the whole tree stands on it. If you've been doing good that no one has noticed, the meals, the rides, the prayers you never mentioned, keep on. God sees down there too.
 
-- **YouTube:** Nobody Compliments the Roots | My Daily Grace Notes
+- **YouTube:** Nobody Compliments the Roots | Encouragement When You Feel Unappreciated
 - **Description:** To everyone who keeps a family, a church or a workplace standing without being thanked for it.
-- **Hashtags:** #Humility #ChristianEncouragement #DailyDevotional
+- **Hashtags:** #FeelingUnappreciated #ChristianEncouragement #DailyDevotional
+- **Tags:** feeling unappreciated, humility, serving others, unseen work, Christian encouragement, Christian message, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Wednesday, January 13: Slow and No Are Different Words
@@ -240,9 +252,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > David says it twice, the way you'd speak to someone already reaching for his coat. Sit back down. The answer is slow in coming, but slow and no are different words. Give God one more day.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA027.htm). Verified. Public domain.
-- **YouTube:** Slow and No Are Different Words | Psalm 27:14
+- **YouTube:** Slow and No Are Different Words | Psalm 27:14 on Waiting for God
 - **Description:** Are you waiting on an answer? You're in good company here.
-- **Hashtags:** #TrustingGodsTiming #BibleVerse #DailyDevotional
+- **Hashtags:** #WaitingOnGod #BibleVerse #DailyDevotional
+- **Tags:** waiting on God, Psalm 27:14, God's timing, wait for the Lord, bible verse about patience, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** Says the answer is slow, not that it will be the one the viewer wants.
 - **Approval:** pending
 
@@ -257,9 +270,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Anybody can hope on a sunny morning. The kind he means gets up in the dark and puts the kettle on. It sets an extra place at the table. If that's the only hope you have today, it's the real kind.
 
 - **Source:** [Heretics (1905)](https://www.gutenberg.org/ebooks/470), Chapter XII, Paganism and Mr. Lowes Dickinson. Verified. Public domain (published 1905; author died in 1936).
-- **YouTube:** Hope That Gets Up in the Dark | G. K. Chesterton
+- **YouTube:** Hope That Gets Up in the Dark | G. K. Chesterton on Hope
 - **Description:** For the days when hope is mostly a matter of getting up and putting the kettle on.
-- **Hashtags:** #HopeDuringDifficultTimes #ChristianQuotes #DailyDevotional
+- **Hashtags:** #Hope #ChristianQuotes #DailyDevotional
+- **Tags:** hope, G. K. Chesterton, Chesterton quotes, hope in hard times, Christian hope, Christian quotes, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Friday, January 15: When You're Given Something Else
@@ -273,9 +287,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Paul had begged three times for his trouble to be taken away, and this is what he was given instead. Not a way out. Enough for the day, and then enough for the next. He built a whole life on it.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/2CO12.htm) (part of the verse). Verified. Public domain.
-- **YouTube:** When You're Given Something Else | 2 Corinthians 12:9
+- **YouTube:** When You're Given Something Else | 2 Corinthians 12:9 on Unanswered Prayer
 - **Description:** For anyone who has prayed the same prayer many times.
-- **Hashtags:** #UnansweredPrayers #BibleVerse #DailyDevotional
+- **Hashtags:** #UnansweredPrayer #BibleVerse #DailyDevotional
+- **Tags:** unanswered prayer, 2 Corinthians 12:9, my grace is sufficient, strength in weakness, bible verse about grace, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** Verse 8 says Paul begged three times. The reflection does not promise that trouble will end.
 - **Approval:** pending
 
@@ -287,9 +302,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > Grace has never needed a Monday, or a clean page, or the first of anything. If you've broken the promise you made to yourself, sweep up the pieces, wash your face, and begin. God never tires of watching you start.
 
-- **YouTube:** Grace Doesn't Need a Monday | My Daily Grace Notes
+- **YouTube:** Grace Doesn't Need a Monday | God's Grace and Second Chances
 - **Description:** If January hasn't gone the way you planned, there is still plenty of grace in it.
 - **Hashtags:** #SecondChances #ChristianEncouragement #DailyDevotional
+- **Tags:** second chances, God's grace, starting over, forgiving yourself, Christian encouragement, Christian message, daily devotional, My Daily Grace Notes
 - **Note:** Falls on a Saturday, and still makes sense on any other day.
 - **Approval:** pending
 
@@ -304,9 +320,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Think of someone rocking a tired child late at night, humming because words won't help. The child doesn't have to be good to be sung to. She only has to be held. You are somebody's child, too.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/ZEP03.htm) (part of the verse). Verified. Public domain.
-- **YouTube:** Somebody Is Singing Over You | Zephaniah 3:17
+- **YouTube:** Somebody Is Singing Over You | Zephaniah 3:17 on God's Love
 - **Description:** You don't have to earn this one. Just listen.
-- **Hashtags:** #GodsUnconditionalLove #BibleVerse #DailyDevotional
+- **Hashtags:** #GodLovesYou #BibleVerse #DailyDevotional
+- **Tags:** God loves you, Zephaniah 3:17, God sings over you, bible verse about God's love, unconditional love, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Monday, January 18: Love Gets Its Hands Wet
@@ -320,9 +337,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Love gets its hands wet. It does the dishes, drives across town, sits in the waiting room. Somebody may have come to mind just now. Go and see them, or call them tonight.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/1JN03.htm). Verified. Public domain.
-- **YouTube:** Love Gets Its Hands Wet | 1 John 3:18
+- **YouTube:** Love Gets Its Hands Wet | 1 John 3:18 on Love in Action
 - **Description:** Who came to mind? Go on, we'll wait.
-- **Hashtags:** #Compassion #BibleVerse #DailyDevotional
+- **Hashtags:** #LoveInAction #BibleVerse #DailyDevotional
+- **Tags:** love in action, 1 John 3:18, bible verse about love, compassion, serving others, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** Martin Luther King Jr. Day in the US. It suits a day of service without mentioning him or politics.
 - **Approval:** pending
 
@@ -334,9 +352,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > Some of us are tired, and some of us are hard to live with, and some days that's me. Help me speak softer than I feel. Help me listen to the end. And let there be laughter in this kitchen before the day is over.
 
-- **YouTube:** A Prayer for the People Under This Roof | My Daily Grace Notes
+- **YouTube:** A Prayer for the People Under This Roof | Prayer for Family and Home
 - **Description:** A prayer for real families, on real days. Add the names of your own people to it.
-- **Hashtags:** #MarriageAndFamily #Prayer #DailyDevotional
+- **Hashtags:** #PrayerForFamily #Prayer #DailyDevotional
+- **Tags:** prayer for family, prayer for my home, family prayer, prayer for my children, Christian family, daily prayer, Christian prayer, My Daily Grace Notes
 - **Approval:** pending
 
 ### Wednesday, January 20: One Small Match Against the Wind
@@ -350,9 +369,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Some days your faith is a bonfire. Other days you're cupping one small match against the wind. He loves you the same on both. You were never the one keeping him warm.
 
 - **Source:** [Personal Friendships of Jesus (1897)](https://www.gutenberg.org/ebooks/27349), Chapter VI, Jesus and the Beloved Disciple. Verified. Public domain (published 1897; author died in 1912).
-- **YouTube:** One Small Match Against the Wind | J. R. Miller
+- **YouTube:** One Small Match Against the Wind | J. R. Miller on the Love of Jesus
 - **Description:** For the days when your faith feels small.
-- **Hashtags:** #Acceptance #ChristianQuotes #DailyDevotional
+- **Hashtags:** #LoveOfJesus #ChristianQuotes #DailyDevotional
+- **Tags:** love of Jesus, J. R. Miller, when faith feels weak, Jesus loves you, Christian hope, Christian quotes, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Thursday, January 21: This River Has a Far Bank
@@ -366,9 +386,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > You've been in a river before, one you were sure would drown you. Somehow the ground came up under your feet, and you weren't alone. This one has a far bank too.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/ISA43.htm) (part of the verse). Verified. Public domain.
-- **YouTube:** This River Has a Far Bank | Isaiah 43:2
+- **YouTube:** This River Has a Far Bank | Isaiah 43:2 for Hard Times
 - **Description:** If you're in the middle of something deep this week, keep your feet moving.
-- **Hashtags:** #StrengthDuringHardship #BibleVerse #DailyDevotional
+- **Hashtags:** #HardTimes #BibleVerse #DailyDevotional
+- **Tags:** hard times, Isaiah 43:2, when you pass through the waters, bible verse for strength, God is with you, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Friday, January 22: One More Ordinary Friday
@@ -379,9 +400,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > The cup on the counter. Somebody's shoes in the hall. The old chair by the window. We thank God for the big days, and we should. But look around before you turn off the lamp. So much of his goodness is just lying about.
 
-- **YouTube:** One More Ordinary Friday | My Daily Grace Notes
+- **YouTube:** One More Ordinary Friday | Gratitude for Ordinary Days
 - **Description:** Look around the room you're in. What would you miss?
-- **Hashtags:** #AppreciatingOrdinaryMoments #ChristianEncouragement #DailyDevotional
+- **Hashtags:** #Gratitude #ChristianEncouragement #DailyDevotional
+- **Tags:** gratitude, ordinary days, appreciating the little things, thankfulness, Christian encouragement, Christian message, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Saturday, January 23: Make Your Plans in Pencil
@@ -395,9 +417,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Make your plans, and make them in pencil. Some of the best people in your life came in through a door you never meant to open. You only see the steering when you look back.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PRO16.htm). Verified. Public domain.
-- **YouTube:** Make Your Plans in Pencil | Proverbs 16:9
+- **YouTube:** Make Your Plans in Pencil | Proverbs 16:9 on God's Plan
 - **Description:** Who is in your life today because something didn't go to plan?
-- **Hashtags:** #TrustingGodsPlan #BibleVerse #DailyDevotional
+- **Hashtags:** #GodsPlan #BibleVerse #DailyDevotional
+- **Tags:** God's plan, Proverbs 16:9, trusting God's plan, when plans change, the Lord directs his steps, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Sunday, January 24: Something in You Is Still Growing
@@ -411,9 +434,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > The knees complain, and the mirror tells the truth. But something in you is still growing. Every time you forgive, or pray, or laugh at yourself, it gets a little more room. God isn't finished in there.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/2CO04.htm). Verified. Public domain.
-- **YouTube:** Something in You Is Still Growing | 2 Corinthians 4:16
+- **YouTube:** Something in You Is Still Growing | 2 Corinthians 4:16 on Inner Renewal
 - **Description:** For anyone who has had words with their knees this morning.
-- **Hashtags:** #SpiritualMaturity #BibleVerse #DailyDevotional
+- **Hashtags:** #RenewedDayByDay #BibleVerse #DailyDevotional
+- **Tags:** renewed day by day, 2 Corinthians 4:16, do not lose heart, bible verse about aging, spiritual growth, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Monday, January 25: Let Him Carry the Suitcase
@@ -427,9 +451,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Begs is a tender word to use about God. Picture a father walking behind a child who's dragging a suitcase far too big for her. Let him carry it. Today has its own small work, and you can manage that.
 
 - **Source:** [Annals of a Quiet Neighbourhood](https://www.gutenberg.org/ebooks/5773), Chapter XI, Sermon on God and Mammon. Verified. Public domain (author died in 1905).
-- **YouTube:** Let Him Carry the Suitcase | George MacDonald
+- **YouTube:** Let Him Carry the Suitcase | George MacDonald on Worry About Tomorrow
 - **Description:** Tomorrow is heavier than it looks. You were never meant to carry it today.
-- **Hashtags:** #Surrender #ChristianQuotes #DailyDevotional
+- **Hashtags:** #WorryAboutTomorrow #ChristianQuotes #DailyDevotional
+- **Tags:** worry about tomorrow, George MacDonald, George MacDonald quotes, trusting God with the future, surrender to God, Christian quotes, daily devotional, My Daily Grace Notes
 - **Note:** "He" is God in the sermon this comes from, and the reflection says so at once. The line is spoken by the vicar who tells the novel's story.
 - **Approval:** pending
 
@@ -444,9 +469,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > It says in everything, and that's a mercy. Nobody is asking you to be thankful for the illness or the empty chair. Only to look around, even there, for one thing still worth a thank-you.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/1TH05.htm). Verified. Public domain.
-- **YouTube:** In Everything, Not for Everything | 1 Thessalonians 5:18
+- **YouTube:** In Everything, Not for Everything | 1 Thessalonians 5:18 on Gratitude
 - **Description:** Gratitude doesn't have to pretend. Name one thing, however small.
-- **Hashtags:** #EverydayGratitude #BibleVerse #DailyDevotional
+- **Hashtags:** #GiveThanks #BibleVerse #DailyDevotional
+- **Tags:** give thanks, 1 Thessalonians 5:18, gratitude in hard times, bible verse about gratitude, thankfulness, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** The difference between "in" and "for" is a familiar point in sermons. The wording is ours.
 - **Approval:** pending
 
@@ -458,9 +484,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > You can stand right at the edge and miss it. The water is as far out as it ever was, and a while later it's at your feet. If this is the low hour, stay on the beach. God has never forgotten to bring the sea back in.
 
-- **YouTube:** The Tide Turns Without Telling Anyone | My Daily Grace Notes
+- **YouTube:** The Tide Turns Without Telling Anyone | Encouragement to Keep Going
 - **Description:** For the low hours. Stay a little longer.
-- **Hashtags:** #OvercomingDiscouragement #ChristianEncouragement #DailyDevotional
+- **Hashtags:** #KeepGoing #ChristianEncouragement #DailyDevotional
+- **Tags:** keep going, do not give up, feeling discouraged, Christian encouragement, hope in hard times, Christian message, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Thursday, January 28: Enough Light for One Step
@@ -474,9 +501,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > A little oil lamp never showed anyone the whole road. It lit a step or two, and you had to walk to see the next. So if all you know is the next right thing, you know enough for now.
 
 - **Source:** [World English Bible (WEB)](https://ebible.org/engwebp/PSA119.htm). Verified. Public domain.
-- **YouTube:** Enough Light for One Step | Psalm 119:105
+- **YouTube:** Enough Light for One Step | Psalm 119:105 on God's Guidance
 - **Description:** What is the next right thing for you? That may be all you need to know today.
-- **Hashtags:** #FaithDuringUncertainty #BibleVerse #DailyDevotional
+- **Hashtags:** #GodsGuidance #BibleVerse #DailyDevotional
+- **Tags:** God's guidance, Psalm 119:105, your word is a lamp to my feet, bible verse for guidance, faith in uncertainty, bible verse of the day, daily devotional, My Daily Grace Notes
 - **Note:** The thought is a familiar one in sermons. The wording is ours.
 - **Approval:** pending
 
@@ -488,9 +516,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > Even in a house that's gone quiet, even with one plate on the table, someone hears you. Try it tomorrow, out loud. Good morning, Lord. It may feel foolish at first. He's been waiting to say it back.
 
-- **YouTube:** You've Never Said Good Morning to an Empty Room | My Daily Grace Notes
+- **YouTube:** You've Never Said Good Morning to an Empty Room | Encouragement for Lonely Mornings
 - **Description:** For anyone living in a quiet house. Good morning to you, too.
 - **Hashtags:** #Loneliness #ChristianEncouragement #DailyDevotional
+- **Tags:** loneliness, living alone, God is with you, comfort for loneliness, Christian encouragement, Christian message, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Saturday, January 30: Fifty Years and Still Finding Out
@@ -504,9 +533,10 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 > Ask any couple married fifty years. They're still being surprised over supper. If one person can go that deep, think how much of God you haven't met yet.
 
 - **Source:** [The Way to God and How to Find It (1884)](https://www.gutenberg.org/ebooks/30449), Chapter I, Love That Passeth Knowledge. Verified. Public domain (published 1884; author died in 1899).
-- **YouTube:** Fifty Years and Still Finding Out | Dwight L. Moody
+- **YouTube:** Fifty Years and Still Finding Out | Dwight L. Moody on God's Love
 - **Description:** However long you've known God, there is more to find.
-- **Hashtags:** #SpiritualCloseness #ChristianQuotes #DailyDevotional
+- **Hashtags:** #GodsLove #ChristianQuotes #DailyDevotional
+- **Tags:** God's love, Dwight L. Moody, D. L. Moody quotes, closer to God, unconditional love, Christian quotes, daily devotional, My Daily Grace Notes
 - **Approval:** pending
 
 ### Sunday, January 31: A Prayer Before Sleep
@@ -517,7 +547,8 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 >
 > Thank you for the person who was kind, and for the one I found hard to love. I did some of it badly. You knew I would, and you stayed. I'm going to sleep now. You keep watch. Amen.
 
-- **YouTube:** A Prayer Before Sleep | My Daily Grace Notes
+- **YouTube:** A Prayer Before Sleep | Short Bedtime Prayer of Thanks
 - **Description:** A short prayer for the end of any day. Save it for tonight.
-- **Hashtags:** #CountingBlessings #Prayer #DailyDevotional
+- **Hashtags:** #BedtimePrayer #Prayer #DailyDevotional
+- **Tags:** bedtime prayer, night prayer, prayer before sleep, prayer of thanks, counting blessings, daily prayer, Christian prayer, My Daily Grace Notes
 - **Approval:** pending

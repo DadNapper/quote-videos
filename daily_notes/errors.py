@@ -33,3 +33,7 @@ class AlignmentError(DailyNotesError):
 
 class MediaError(DailyNotesError):
     """ffmpeg or ffprobe failed."""
+
+
+class YouTubeError(DailyNotesError):
+    """Sign-in, upload or another YouTube request failed."""

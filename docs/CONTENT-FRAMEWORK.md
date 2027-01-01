@@ -18,7 +18,12 @@ daily-notes calendar check --sources   # also compare every text with its publis
 ```
 
 Word counts, lengths, titles, descriptions, hashtags and links are worked out from the entry, so they
-cannot be wrong in one file and right in another. Nothing here uploads or schedules anything.
+cannot be wrong in one file and right in another. Uploading is a separate step, described in the
+[README](../README.md#publish-to-youtube).
+
+Each entry has two lines for search. `search` ends the YouTube title: a plain phrase someone would type,
+with the verse or author. `keywords` are 3 to 8 tags, and the first becomes a hashtag. They must
+describe what is really in the video.
 
 ```bash
 daily-notes calendar render 2027-01-09                   # make that day's video (paid narration)

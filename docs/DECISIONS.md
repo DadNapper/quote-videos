@@ -66,7 +66,22 @@ Compare with `voices audition --model eleven_v4`.
 have been billed.
 
 **Videos made with placeholder audio or the safe-area overlay are marked `publishable: false`** in
-their manifest. Uploading (Phase 2) must honour that.
+their manifest. `youtube publish` refuses them, and any video whose text differs from the calendar.
+
+**YouTube does the timing.** A video is uploaded early as private with a publish time. The clock that
+matters is then YouTube's, not this computer's. API uploads from projects Google has not audited may be
+public since 2 November 2026; older guides say they are locked as private.
+
+**An upload is written down before the file is sent.** If the connection or the computer fails, the next
+run asks YouTube whether that upload finished, and sends only what is missing. If YouTube no longer
+knows, the owner is asked to look rather than risk publishing twice.
+
+**The app asks for two permissions: upload and read.** Playlists and caption files would need one that
+also allows deleting videos, so they are left out.
+
+**Search wording is written for each day, not made from its theme.** Every title ends with what someone
+would type, and the description repeats it and includes the message, so each one is unique. YouTube
+says tags matter little and that piles of them are spam, so there are at most eight of our own.
 
 ## Assumptions to confirm
 

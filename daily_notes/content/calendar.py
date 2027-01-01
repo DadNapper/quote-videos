@@ -30,7 +30,8 @@ TRANSLATION = "World English Bible (WEB)"
 # Narrated words: the quotation and the reflection, never the credit.
 MAX_WORDS, PREFERRED_WORDS = 60, (30, 50)
 MAX_SECONDS, TARGET_SECONDS = 40, (20, 35)  # the whole video
-MAX_TITLE, MAX_DESCRIPTION = 100, 5_000  # YouTube's own limits
+MAX_TITLE, MAX_DESCRIPTION, MAX_TAGS = 100, 5_000, 500  # YouTube's own limits, in characters
+KEYWORDS = (3, 8)  # enough to be specific; YouTube treats piles of tags as spam
 TOO_SIMILAR = 0.3  # share of meaningful words two entries may have in common
 
 Kind = Literal["bible_verse", "author_quote", "message", "prayer"]
@@ -46,6 +47,20 @@ TAGS = {
     "author_quote": "#ChristianQuotes",
     "message": "#ChristianEncouragement",
     "prayer": "#Prayer",
+}
+# What the description says the video is, and the tags every video of that kind shares.
+PITCH = {
+    "bible_verse": "A Bible verse and a short reflection for today.",
+    "author_quote": "A Christian quote and a short reflection for today.",
+    "message": "A short Christian message for today.",
+    "prayer": "A short Christian prayer for today.",
+}
+INVITATION = "Share this with someone who needs it today, and subscribe for a new note every day."
+SHARED_TAGS = {
+    "bible_verse": ("bible verse of the day", "daily devotional"),
+    "author_quote": ("Christian quotes", "daily devotional"),
+    "message": ("Christian message", "daily devotional"),
+    "prayer": ("daily prayer", "Christian prayer"),
 }
 TARGET_MIX = {"bible_verse": 15, "author_quote": 6, "message": 7, "prayer": 3}  # a month of 31
 
@@ -198,6 +213,8 @@ class Entry(Strict):
     excerpt: bool = False  # only part of the cited verses
     adapted: str | None = None  # any change of spelling or capitals from the source
     verified: bool = False  # compared with the source by `calendar check --sources`
+    search: str  # ends the YouTube title: what people would type to find this message
+    keywords: tuple[str, ...]  # YouTube tags; the first is also a hashtag
     about: str  # opens the YouTube description
     approval: Literal["pending", "approved", "rejected"] = "pending"
     measured_seconds: float | None = None  # a real video's length, with the voice in `pace`
@@ -312,6 +329,11 @@ def _entry_problems(entry: Entry, calendar: Calendar, template: Template) -> lis
         found.append(f"does not fit the note: {error}")
     if len(youtube_title(entry)) > MAX_TITLE:
         found.append(f"the YouTube title is over {MAX_TITLE} characters.")
+    if len(youtube_description(entry, calendar)) > MAX_DESCRIPTION:
+        found.append(f"the YouTube description is over {MAX_DESCRIPTION} characters.")
+    if re.search("[<>]", youtube_title(entry) + youtube_description(entry, calendar)):
+        found.append("YouTube does not allow < or > in a title or description.")
+    found += _keyword_problems(entry)
 
     if not entry.sourced:
         if entry.attribution != CHANNEL:
@@ -341,29 +363,61 @@ def _entry_problems(entry: Entry, calendar: Calendar, template: Template) -> lis
     return found
 
 
+def _keyword_problems(entry: Entry) -> list[str]:
+    found = []
+    low, high = KEYWORDS
+    if not low <= len(entry.keywords) <= high:
+        found.append(f"{len(entry.keywords)} keywords; use {low} to {high}.")
+    elif not re.fullmatch(r"[A-Za-z][A-Za-z' ]*", entry.keywords[0]):
+        found.append(f"the first keyword, '{entry.keywords[0]}', does not make a hashtag.")
+    # YouTube counts a comma between tags, and quotation marks around those with spaces.
+    if sum(len(tag) + 3 for tag in youtube_tags(entry)) > MAX_TAGS:
+        found.append(f"the keywords are over YouTube's {MAX_TAGS} characters.")
+    if entry.sourced and entry.attribution not in entry.search:
+        found.append(f"`search` does not name {entry.attribution}.")
+    return found
+
+
 def similarity(a: str, b: str) -> float:
     first, second = (set(re.findall(r"[a-z]{4,}", t.lower())) for t in (a, b))
     return len(first & second) / max(len(first | second), 1)
 
 
 def youtube_title(entry: Entry) -> str:
-    return f"{entry.title} | {entry.attribution}"
+    return f"{entry.title} | {entry.search}"
 
 
 def hashtags(entry: Entry) -> list[str]:
-    topic = "".join(word.capitalize() for word in re.sub(r"[^\w\s]", "", entry.theme).split())
+    """Three, because YouTube shows at most three beside the title."""
+    words = re.sub(r"[^\w\s]", "", entry.keywords[0]).split() if entry.keywords else []
+    topic = "".join(word[0].upper() + word[1:] for word in words)
     return [f"#{topic}", TAGS[entry.type], "#DailyDevotional"]
 
 
+def youtube_tags(entry: Entry) -> list[str]:
+    return list(dict.fromkeys((*entry.keywords, *SHARED_TAGS[entry.type], CHANNEL)))
+
+
 def youtube_description(entry: Entry, calendar: Calendar) -> str:
+    """Viewers see the first lines; search reads all of it, so the message itself is included."""
     if entry.type == "bible_verse":
         credit = f"{entry.attribution}, {TRANSLATION}.\nReflection by {CHANNEL}."
-    elif entry.type == "author_quote":
+    elif entry.type == "author_quote" and entry.source in calendar.sources:
         source = calendar.sources[entry.source]
         credit = f"{source.author}, {source.title}.\nReflection by {CHANNEL}."
     else:
         credit = f"Written for {CHANNEL}."
-    return "\n\n".join((entry.about, credit, TAGLINE, " ".join(hashtags(entry))))
+    message = f"“{entry.text}”\n\n{entry.reflection}" if entry.sourced else entry.script
+    return "\n\n".join(
+        (
+            entry.about,
+            f"{entry.search}. {PITCH[entry.type]}",
+            message,
+            credit,
+            f"{INVITATION}\n{TAGLINE}",
+            " ".join(hashtags(entry)),
+        )
+    )
 
 
 def to_records(calendar: Calendar, template: Template) -> list[dict]:
@@ -409,6 +463,7 @@ def to_records(calendar: Calendar, template: Template) -> list[dict]:
                 "verification_status": entry.verification,
                 "youtube_title": youtube_title(entry),
                 "youtube_description": youtube_description(entry, calendar),
+                "youtube_tags": youtube_tags(entry),
                 "hashtags": hashtags(entry),
                 "approval_status": entry.approval,
                 "editorial_note": entry.note,
@@ -489,6 +544,7 @@ def _card(entry: Entry, record: dict) -> list[str]:
         f"- **YouTube:** {record['youtube_title']}",
         f"- **Description:** {entry.about}",
         f"- **Hashtags:** {' '.join(record['hashtags'])}",
+        f"- **Tags:** {', '.join(record['youtube_tags'])}",
     ]
     if entry.note:
         lines.append(f"- **Note:** {entry.note}")

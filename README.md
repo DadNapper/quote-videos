@@ -3,7 +3,7 @@
 Write a short message; get a narrated YouTube Short in which the words appear on a note
 as they are spoken.
 
-**Status: Phase 1**, the local production engine. Nothing in this version can upload or publish.
+**Status: Phase 2**, publishing to YouTube by hand. Nothing is uploaded unless you answer yes.
 See [ROADMAP.md](ROADMAP.md) for what comes next and [docs/DECISIONS.md](docs/DECISIONS.md) for
 why it works the way it does.
 
@@ -92,6 +92,7 @@ timings, layout and validation result.
 | `voices list`, `voices audition` | Find and compare narrators |
 | `usage` | Paid characters used this month |
 | `calendar build`, `check`, `render DATE` | Plan the year, check it, make one day's video |
+| `youtube login`, `youtube publish [DATE]` | Connect the channel, upload one day's video |
 
 Animation modes: `word` (default), `phrase`, `line`, `character`.
 
@@ -146,6 +147,42 @@ stays at the end (`hold`). The pause between the pages is `pauses: page:` in `co
 `daily-notes calendar render 2027-01-09` makes one day's video in `output/calendar/`; add
 `--provider mock` for a free one with placeholder sound. Videos are not made or published automatically.
 See [docs/CONTENT-FRAMEWORK.md](docs/CONTENT-FRAMEWORK.md) for the rules.
+
+## Publish to YouTube
+
+Once, to connect the channel:
+
+1. Create a [Google Cloud project](https://console.cloud.google.com/projectcreate) with the account that
+   manages the channel, and enable the
+   [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) in it.
+2. Set up the [Google Auth Platform](https://console.cloud.google.com/auth/overview) with the audience
+   **External**. Under **Audience**, add your own Google address as a test user. The sign-in then works,
+   but expires every 7 days. To make it last, click **Publish app**. Google enables that button only
+   after the **Branding** page has public links to a homepage and a privacy policy (and perhaps terms
+   of service), on a domain you have verified. Then run `login` once more.
+3. Under **Clients**, create a **Desktop app** client and download its JSON file. Save it as
+   `secrets/youtube-client.json`. Git ignores that folder; never share its contents.
+4. Run `daily-notes youtube login`, open the link it prints, and choose the channel. Google warns that
+   the app is unverified, which is expected for your own app: choose **Advanced**, then continue.
+
+Google's "Personal" mode is quicker, but it refuses a channel that is a Brand Account, with the error
+`client_user_mismatch`. A Personal project cannot be changed to External; make a new one.
+
+Then, for each video:
+
+```bash
+daily-notes youtube publish --dry-run     # today's title, description and tags; uploads nothing
+daily-notes youtube publish               # today's video; shows everything and asks first
+daily-notes youtube publish 2027-01-05    # another day
+daily-notes youtube publish --private     # only you can see it, to check it on a phone
+```
+
+Before the day's `publish_time` the video is uploaded as private and YouTube makes it public at that
+time, with this computer on or off. After that time it is public at once. The question says which.
+
+Running the command again never uploads a day twice, and continues an upload that was interrupted.
+Custom thumbnails need a [phone-verified channel](https://www.youtube.com/verify).
+`config/youtube.yaml` holds the category and the "made for kids" and "AI use" answers.
 
 ## Cost
 

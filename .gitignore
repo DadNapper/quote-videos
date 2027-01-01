@@ -21,3 +21,6 @@ __pycache__/
 
 # editor settings
 .vscode/
+
+# Windows download markers
+*:Zone.Identifier

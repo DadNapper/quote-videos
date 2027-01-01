@@ -48,6 +48,8 @@ def verse(**changes):
         "reflection": "One match is enough to find the stairs, and by then your eyes are "
         "learning the room.",
         "about": "For dark evenings.",
+        "search": "John 1:5 and A. Writer on Light",
+        "keywords": ("light in darkness", "John 1:5", "hope"),
         "attribution": "John 1:5",
         "theme": "Finding light in darkness",
         "verified": True,
@@ -140,6 +142,11 @@ def test_unknown_reference_is_refused():
         (quote(location=None), "needs a location"),
         (original(attribution="John 1:5"), "credited to"),
         (original(verified=True), "no source to verify"),
+        (original(keywords=("hope",)), "1 keywords"),
+        (original(keywords=("John 1:5", "hope", "light")), "does not make a hashtag"),
+        (original(keywords=("hope", "a" * 300, "b" * 200)), "over YouTube's 500"),
+        (original(about="Hope > fear"), "does not allow <"),
+        (verse(search="A Verse About Light"), "does not name John 1:5"),
     ],
 )
 def test_rule_breaks_are_reported(entry, complaint):
@@ -220,7 +227,9 @@ def test_the_credit_is_shown_but_never_in_the_script():
     assert "A. Writer" in record["display_text"]
     assert "A. Writer" not in record["narration_script"]
     assert "A. Writer, Book." in record["youtube_description"]
-    assert record["hashtags"][0] == "#FindingLightInDarkness"
+    assert record["hashtags"] == ["#LightInDarkness", "#ChristianQuotes", "#DailyDevotional"]
+    assert "Trust GOD with the whole of it." in record["youtube_description"]
+    assert record["youtube_tags"][:3] == ["light in darkness", "John 1:5", "hope"]
 
 
 def test_a_measured_length_replaces_the_estimate():

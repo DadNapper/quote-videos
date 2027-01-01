@@ -18,21 +18,24 @@ other month has been started. All 31 entries are waiting for approval.
    | Message | `2027-01-07-message.mp4` | 22.2 s |
    | Prayer | `2027-01-05-prayer.mp4` | 21.8 s |
 
-   The January 1 video is also made: `2027-01-01-message.mp4`, 20.4 s.
+   The January 1 video is also made: `2027-01-01-message.mp4`, 22.0 s.
 
 2. **Your own voice.** AI drafted the reflections, messages and prayers. Change anything you would not
    say yourself. YouTube asks for the creator's own insight, and your edits are the best evidence of it.
 3. **Length.** 23 entries have 51 to 57 words. That is above the preferred 50 and below the limit of 60.
    All are estimated to run under 30 seconds.
-4. **January 1.** Rewritten, and the new wording was chosen by the owner. The new video waits for review.
+4. **January 1.** Rewritten twice: the first version was unclear, and the second ended on "Happy New Year".
+   The new video waits for review.
 5. **January 10.** The reflection builds on the bed image already in Smith's sentence, so it is the least
    independent of the 31.
 6. **January 11.** Forgiveness can be misheard by someone in an abusive home. The description says it
    never means staying where you are being harmed; the narration has no room for it.
 7. **January 18.** This is Martin Luther King Jr. Day. The entry is about serving others and does not
    mention him.
-8. **AI disclosure.** The narrator is a synthetic voice. Decide how to answer YouTube's "AI use" question
-   before the first upload.
+8. **AI disclosure.** `config/youtube.yaml` answers YouTube's "AI use" question with yes, because its
+   examples include AI-generated music. Change it there if you disagree.
+9. **Search wording.** AI drafted the `search` phrase and `keywords` of every entry. They are visible to
+   viewers in the title and description, so read them as you would the script.
 
 ## Distribution
 
@@ -45,8 +48,8 @@ other month has been started. All 31 entries are waiting for approval.
 
 - **Order:** nine entries were moved because the first order repeated every four days late in the month.
 - **Words:** 44 to 57, average 52. The channel's own words are 80% of everything narrated.
-- **Length:** about 20 to 30 seconds, average 24. Five are measured and 26 estimated. The measured
-  videos were within 1.3 seconds of their estimates. January 1 is the shortest, at 20.4 seconds.
+- **Length:** about 21 to 30 seconds, average 25. Five are measured and 26 estimated. The measured
+  videos were within 1.3 seconds of their estimates. January 12 is the shortest, at about 21 seconds.
 
 ## Themes
 
@@ -102,6 +105,6 @@ with a different image.
 
 - Tell me which entries are approved and which to change. Each unchanged entry then needs its narration,
   228 to 317 characters. Five videos are already done, and the other 26 need about 6,800 of the
-  17,900 characters left this month.
+  17,600 characters left this month.
 - Publishing is not built yet. Uploading and the daily 10 AM Pacific schedule are Phases 2 and 4 of the
   [roadmap](../ROADMAP.md). Dates that pass before then are skipped.
