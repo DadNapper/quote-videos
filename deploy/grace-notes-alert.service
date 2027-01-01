@@ -1,0 +1,7 @@
+# Copied to ~/.config/systemd/user. See "Publish automatically" in README.md.
+[Unit]
+Description=Tell the owner that the YouTube job needs attention
+
+[Service]
+Type=oneshot
+ExecStart=%h/Dev/quote-videos/deploy/alert.sh

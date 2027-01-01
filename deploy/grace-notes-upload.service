@@ -1,0 +1,10 @@
+# Copied to ~/.config/systemd/user. See "Publish automatically" in README.md.
+[Unit]
+Description=Schedule approved My Daily Grace Notes videos on YouTube
+OnFailure=grace-notes-alert.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Dev/quote-videos
+ExecStart=%h/Dev/quote-videos/.venv/bin/daily-notes youtube auto
+TimeoutStartSec=2h

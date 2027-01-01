@@ -11,7 +11,7 @@
   - [x] Sign-in, channel confirmation, resumable uploads, duplicate protection, YouTube's own scheduling
   - [x] Titles, descriptions, tags and thumbnails made for search
   - [x] First real upload (January 1, 2027)
-  - [ ] Timer on the server that keeps a week of approved videos scheduled on YouTube
+  - [x] Daily timer that schedules approved videos on YouTube
 - [ ] **Phase 3: Telegram.** Submissions, video previews, approval buttons, notifications
 - [ ] **Phase 4: persistent scheduling.** Content queue in SQLite, job states, retry and recovery, duplicate protection
 - [ ] **Phase 5: dashboard.** FastAPI, calendar, templates, diagnostics

@@ -1,31 +1,21 @@
 # January 2027 pilot: editorial summary
 
-> **Not approved yet.** The first January 1 message was rejected and has been replaced. The other entries
-> still wait for review.
+> **January 1 is published. The other 30 entries wait for approval,** and nothing else is published until then.
 
-Every script is in the [review document](calendar-2027.md), by date. Nothing has been published, and no
-other month has been started. All 31 entries are waiting for approval.
+Every script is in the [review document](calendar-2027.md), by date. No other month has been started.
 
 ## Please look at these first
 
-1. **The four samples**, in `output/calendar/`. The picture, timing and sound level were checked by
-   software, but nobody has listened to them yet.
-
-   | Format | Video | Length |
-   | --- | --- | --- |
-   | Bible verse | `2027-01-09-bible_verse.mp4` | 26.9 s |
-   | Author | `2027-01-14-author_quote.mp4` | 25.7 s |
-   | Message | `2027-01-07-message.mp4` | 22.2 s |
-   | Prayer | `2027-01-05-prayer.mp4` | 21.8 s |
-
-   The January 1 video is also made: `2027-01-01-message.mp4`, 22.0 s.
-
+1. **The videos.** 28 of 31 are made; January 29, 30 and 31 wait for ElevenLabs credits. Open
+   `output/calendar/index.html` to watch them (`daily-notes calendar review` makes that page). Software
+   checked the picture, timing and sound, and speech recognition heard every script as written. No person
+   has judged the tone yet.
 2. **Your own voice.** AI drafted the reflections, messages and prayers. Change anything you would not
    say yourself. YouTube asks for the creator's own insight, and your edits are the best evidence of it.
 3. **Length.** 23 entries have 51 to 57 words. That is above the preferred 50 and below the limit of 60.
-   All are estimated to run under 30 seconds.
+   The longest video is January 24, at 30.6 seconds.
 4. **January 1.** Rewritten twice: the first version was unclear, and the second ended on "Happy New Year".
-   The new video waits for review.
+   The third is published.
 5. **January 10.** The reflection builds on the bed image already in Smith's sentence, so it is the least
    independent of the 31.
 6. **January 11.** Forgiveness can be misheard by someone in an abusive home. The description says it
@@ -48,7 +38,7 @@ other month has been started. All 31 entries are waiting for approval.
 
 - **Order:** nine entries were moved because the first order repeated every four days late in the month.
 - **Words:** 44 to 57, average 52. The channel's own words are 80% of everything narrated.
-- **Length:** about 21 to 30 seconds, average 25. Five are measured and 26 estimated. The measured
+- **Length:** about 21 to 30 seconds, average 25. 28 are measured and 3 estimated. The measured
   videos were within 1.3 seconds of their estimates. January 12 is the shortest, at about 21 seconds.
 
 ## Themes
@@ -98,13 +88,13 @@ with a different image.
   also clears most other countries. This is a working rule, not legal advice.
 - **Left out:** Brother Lawrence, because his English translator is not named, and every modern author on
   the permission list.
+- **Narration:** made on ElevenLabs' free plan, which is non-commercial and requires "elevenlabs.io" in the
+  title. `title_credit` in the calendar adds it. This audio can never be used commercially, even after
+  upgrading, so a monetized channel would need these videos narrated again.
 - **Music:** the background track was made with Suno, according to its own file information. Check that
   the plan it was made on allows commercial use.
 
 ## After approval
 
-- Tell me which entries are approved and which to change. Each unchanged entry then needs its narration,
-  228 to 317 characters. Five videos are already done, and the other 26 need about 6,800 of the
-  17,600 characters left this month.
-- Publishing is not built yet. Uploading and the daily 10 AM Pacific schedule are Phases 2 and 4 of the
-  [roadmap](../ROADMAP.md). Dates that pass before then are skipped.
+`daily-notes calendar approve` marks the days, and the timer puts them on YouTube. See
+[Publish automatically](../README.md#publish-automatically). Dates that pass before approval are skipped.

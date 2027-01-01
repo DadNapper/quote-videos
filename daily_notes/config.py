@@ -26,7 +26,7 @@ class Settings(BaseSettings):
 
     elevenlabs_api_key: SecretStr | None = None
     elevenlabs_voice_id: str = ""
-    elevenlabs_monthly_character_limit: int = Field(20_000, ge=0)
+    elevenlabs_monthly_character_limit: int = Field(10_000, ge=0)
     ffmpeg_dir: Path | None = None
 
     @property

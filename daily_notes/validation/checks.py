@@ -107,7 +107,12 @@ def check_content(
 
     samples = media.decode_audio(path)
     last = spoken[-1]
-    closing = samples[int(last["start"] * SAMPLE_RATE) : int((speech_end + 0.05) * SAMPLE_RATE)]
+    # A soft last word can be timed up to a quarter second late. Look back that far, but never
+    # into the word before it, which would hide a last word that is missing.
+    since = last["start"]
+    if len(spoken) > 1:
+        since = min(since, max(since - 0.25, spoken[-2]["end"]))
+    closing = samples[int(since * SAMPLE_RATE) : int((speech_end + 0.05) * SAMPLE_RATE)]
     # Music plays here too, so the voice has to stand clearly above the music under this word.
     music = manifest.get("music")
     floor = max(0.01, 1.5 * 10 ** (music["last_word_peak_dbfs"] / 20)) if music else 0.01

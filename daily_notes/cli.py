@@ -24,6 +24,9 @@ from .content.calendar import (
     load_calendar,
     outputs,
     summary,
+    with_approval,
+    youtube_description,
+    youtube_title,
 )
 from .content.message import parse_message
 from .content.sources import SourceLibrary, check_sources
@@ -44,9 +47,19 @@ from .speech.service import SpeechService, make_provider, spoken_text
 from .storage.uploads import UploadLedger
 from .storage.usage import UsageLedger
 from .templates import AnimationMode, Template, load_template, template_names
+from .youtube import automatic
 from .youtube.auth import GoogleSignIn
 from .youtube.client import YouTube
-from .youtube.publish import add_thumbnail, as_planned, load_youtube_options, make_plan, publish
+from .youtube.publish import (
+    add_thumbnail,
+    as_planned,
+    check_finished,
+    due,
+    load_youtube_options,
+    make_plan,
+    publish,
+    right_channel,
+)
 
 DEFAULT_TEMPLATE = "sticky-note"
 
@@ -128,7 +141,18 @@ def _parser() -> argparse.ArgumentParser:
     )
     renderer.add_argument("date", type=date.fromisoformat, help="such as 2027-01-05")
     provider_option(renderer)
-    for sub in (checker, builder, renderer):
+    reviewer = command(
+        calendar_commands, "review", _calendar_review, "Make a page to watch the finished videos on"
+    )
+    approver = command(
+        calendar_commands, "approve", _calendar_approve, "Allow days to be published by the timer"
+    )
+    approver.add_argument("dates", nargs="*", type=date.fromisoformat, help="such as 2027-01-05")
+    approver.add_argument("--all", action="store_true", help="every day that has a finished video")
+    approver.add_argument(
+        "--except", dest="skip", nargs="+", type=date.fromisoformat, default=[], metavar="DATE"
+    )
+    for sub in (checker, builder, renderer, reviewer, approver):
         sub.add_argument("--calendar", type=Path, default=CALENDAR, help="the YAML file")
 
     youtube = commands.add_parser("youtube", help="Publish finished videos")
@@ -147,7 +171,12 @@ def _parser() -> argparse.ArgumentParser:
     publisher.add_argument(
         "--again", action="store_true", help="upload a day that the records say is already up"
     )
-    publisher.add_argument("--calendar", type=Path, default=CALENDAR, help="the YAML file")
+    auto = command(
+        youtube_commands, "auto", _youtube_auto, "Schedule approved videos; the timer runs this"
+    )
+    status = command(youtube_commands, "status", _youtube_status, "Show where each day stands")
+    for sub in (publisher, auto, status):
+        sub.add_argument("--calendar", type=Path, default=CALENDAR, help="the YAML file")
 
     voices = commands.add_parser("voices", help="Find and compare narrators")
     voice_commands = voices.add_subparsers(required=True, metavar="command")
@@ -355,6 +384,53 @@ def _calendar_render(args) -> int:
     return _print_report(result.report, verbose=args.verbose)
 
 
+def _calendar_review(args) -> None:
+    calendar, settings = load_calendar(args.calendar), load_settings()
+    cards = []
+    for entry in calendar.entries:
+        video = _calendar_video(settings, entry)
+        try:
+            check_finished(entry, video)
+            player = f'<video controls preload=metadata width=270 src="{video.name}"></video>'
+        except DailyNotesError as error:
+            player = f"<p><b>{html.escape(str(error))}</b></p>"
+        title = html.escape(youtube_title(entry, calendar))
+        cards.append(
+            f"<h2>{entry.date:%A, %B} {entry.date.day}: {title}</h2>"
+            f"<p>{entry.date} &middot; {entry.approval}</p>{player}"
+            f"<details><summary>YouTube description</summary><pre style='white-space:pre-wrap'>"
+            f"{html.escape(youtube_description(entry, calendar))}</pre></details>"
+        )
+    page = settings.output_dir / "calendar" / "index.html"
+    _write_page(page, "Review the videos", "".join(cards))
+    print(page)
+
+
+def _calendar_approve(args) -> int:
+    calendar, settings = load_calendar(args.calendar), load_settings()
+    if bool(args.dates) == args.all:
+        raise ConfigError("Name the days to approve, or use --all.")
+    chosen = [_entry(calendar, day) for day in args.dates] if args.all is False else []
+    if args.all:
+        chosen = [entry for entry in calendar.entries if entry.approval == "pending"]
+    approved = []
+    for entry in chosen:
+        if entry.date in args.skip:
+            continue
+        try:
+            check_finished(entry, _calendar_video(settings, entry))
+            approved.append(entry.date)
+        except DailyNotesError as error:
+            print(f"  not approved: {error}")
+    old = args.calendar.read_text("utf-8")
+    args.calendar.write_text(with_approval(old, approved), encoding="utf-8")
+    if _calendar_build(args):
+        args.calendar.write_text(old, encoding="utf-8")
+        return 1
+    print(f"Approved {len(approved)}: {', '.join(map(str, approved)) or 'none'}")
+    return 0
+
+
 def _youtube_login(args) -> None:
     google = GoogleSignIn(config.ROOT / "secrets")
     google.sign_in(
@@ -363,16 +439,68 @@ def _youtube_login(args) -> None:
             "Waiting for you to finish in the browser..."
         )
     )
-    print(f"Connected to the channel: {YouTube(google.access_token()).channel()}")
-    print("If that is the wrong channel, run `daily-notes youtube login` again.")
+    channel = right_channel(YouTube(google.access_token()), load_youtube_options())
+    print(f"Connected to the channel: {channel.title}")
+
+
+def _connect() -> YouTube:
+    youtube = YouTube(GoogleSignIn(config.ROOT / "secrets").access_token())
+    right_channel(youtube, load_youtube_options())
+    return youtube
+
+
+def _youtube_auto(args) -> int:
+    calendar, settings = load_calendar(args.calendar), load_settings()
+    if problems := find_problems(calendar, load_template(DEFAULT_TEMPLATE)):
+        return _print_problems(problems)
+    ledger = UploadLedger(settings.data_dir / "daily-notes.db")
+    options, media = load_youtube_options(), MediaTools.locate(settings)
+    with ledger.exclusive():
+        problems = automatic.run(
+            calendar,
+            ledger,
+            lambda entry: make_plan(
+                entry, calendar, options, media, _calendar_video(settings, entry)
+            ),
+            _connect,
+            lambda line: print(line, flush=True),
+        )
+    if problems:
+        print("Needs your attention:")
+        return _print_problems(problems)
+    print("All is well: the next days are on YouTube.")
+    return 0
+
+
+def _youtube_status(args) -> None:
+    calendar, settings = load_calendar(args.calendar), load_settings()
+    ledger = UploadLedger(settings.data_dir / "daily-notes.db")
+    for entry in calendar.entries:
+        at, known = due(entry, calendar), ledger.get(entry.date)
+        if known and known.video_id:
+            state = f"on YouTube  https://youtube.com/shorts/{known.video_id}"
+        elif at <= datetime.now(at.tzinfo):
+            state = "missed; the timer skips it"
+        else:
+            try:
+                check_finished(entry, _calendar_video(settings, entry))
+                state = f"{entry.approval}, video ready"
+            except DailyNotesError:
+                state = f"{entry.approval}, needs `calendar render {entry.date}`"
+        print(f"{at:%a %Y-%m-%d %H:%M}  {state}")
 
 
 def _youtube_publish(args) -> int:
     calendar, settings = load_calendar(args.calendar), load_settings()
+    ledger = UploadLedger(settings.data_dir / "daily-notes.db")
+    with ledger.exclusive():
+        return _publish_day(args, calendar, settings, ledger)
+
+
+def _publish_day(args, calendar: Calendar, settings: Settings, ledger: UploadLedger) -> int:
     entry = _entry(calendar, args.date or datetime.now(ZoneInfo(calendar.timezone)).date())
     if problems := find_problems(calendar, load_template(DEFAULT_TEMPLATE)):
         return _print_problems(problems)
-    ledger = UploadLedger(settings.data_dir / "daily-notes.db")
     options, video = load_youtube_options(), _calendar_video(settings, entry)
     plan = make_plan(
         entry, calendar, options, MediaTools.locate(settings), video, private=args.private
@@ -381,8 +509,7 @@ def _youtube_publish(args) -> int:
     if done and done.video_id:
         print(f"{entry.date} is already on YouTube: https://youtube.com/shorts/{done.video_id}")
         if not done.thumbnail and not args.dry_run:
-            youtube = YouTube(GoogleSignIn(config.ROOT / "secrets").access_token())
-            _add_thumbnail(plan, done.video_id, youtube, ledger)
+            _add_thumbnail(plan, done.video_id, _connect(), ledger)
         return 0
 
     snippet = plan.body["snippet"]
@@ -395,7 +522,7 @@ def _youtube_publish(args) -> int:
         print(f"{plan.when}\n\nDry run: nothing was uploaded.")
         return 0
     youtube = YouTube(GoogleSignIn(config.ROOT / "secrets").access_token())
-    channel = youtube.channel()
+    channel = right_channel(youtube, options).title
     print(f"Channel: {channel}\n{plan.when}\n")
     if _ask(f"Upload it to the channel '{channel}'? [y/N] ").lower() not in ("y", "yes"):
         print("Nothing was uploaded.")

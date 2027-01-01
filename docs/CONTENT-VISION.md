@@ -181,7 +181,7 @@ Frederick Buechner.
 
 ## Publishing and approval
 
-- Intended time: every day at 10:00 AM, `America/Los_Angeles`.
+- Intended time: every day at 4:00 PM, `America/Los_Angeles` (first planned for 10:00 AM).
 - The calendar has a version for people to review and a CSV or JSON version for the software. Both
   come from one source and must never disagree.
 - Upload and publishing state is kept apart from the editorial calendar.

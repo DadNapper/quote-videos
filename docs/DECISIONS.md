@@ -72,6 +72,17 @@ their manifest. `youtube publish` refuses them, and any video whose text differs
 matters is then YouTube's, not this computer's. API uploads from projects Google has not audited may be
 public since 2 November 2026; older guides say they are locked as private.
 
+**Videos go out at 4 PM Pacific, 7 PM Eastern.** The studies disagree, so this is a slot that does well in
+both time zones. [Buffer](https://buffer.com/resources/best-time-to-post-on-youtube/) (1.8 million videos)
+has 7 PM among its three best times for Shorts on every day but Monday, and Friday 4 PM as the best of all.
+[PostEverywhere](https://posteverywhere.ai/blog/best-time-to-schedule-youtube-shorts) (6,500 Shorts) finds
+evenings weaker, and 3-6 PM average or better on five days. None covers devotional channels, and Buffer adds
+that Shorts keep being shown for weeks, so the time matters less than the video. After a month, compare with
+the channel's own audience times in YouTube Studio. The time is `publish_time` in the calendar.
+
+**The timer uploads everything approved, not one video a day.** The Google app stays in "Testing", where a
+sign-in lasts 7 days. Uploading early means that one sign-in covers a month.
+
 **An upload is written down before the file is sent.** If the connection or the computer fails, the next
 run asks YouTube whether that upload finished, and sends only what is missing. If YouTube no longer
 knows, the owner is asked to look rather than risk publishing twice.
@@ -85,9 +96,11 @@ says tags matter little and that piles of them are spam, so there are at most ei
 
 ## Assumptions to confirm
 
-- **Safe area** (top 288, right 192, bottom 480, left 48 px). Third-party guides quote 288/192/672/48
-  from Google's *ads* diagram. The bottom is smaller here because ordinary Shorts have no
-  call-to-action button. Check on a phone with a private upload in Phase 2.
+- **Safe area** (top 288, right 192, bottom 480, left 48 px; bottom 370 for the sticky note). Third-party
+  guides quote 288/192/672/48 from Google's *ads* diagram. The bottom is smaller here because ordinary
+  Shorts have no call-to-action button. Measured on the owner's iPhone on 2027-01-01: the icons end at
+  about y=223 and the channel's name starts at about y=1660. The sticky note is centered between them, at
+  y=941; at 839 it looked too high and touched the icons. Other phones have not been checked.
 - **Timestamps with v3.** The documentation neither confirms nor rules this out. Eleven v4 does return
   them: checked with a real narration on 2026-12-31, word starts after a pause were within about 60 ms
   of the sound. If timing is missing, rendering stops with an error rather than guessing. An audition during `voices import`
