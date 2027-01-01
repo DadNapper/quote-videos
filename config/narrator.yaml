@@ -3,7 +3,7 @@ provider: elevenlabs
 
 # Voice: Wise & Elderly
 # ELEVENLABS_VOICE_ID in .env overrides this when it is set.
-voice_id: "FjwpeI1iBI2nu8KHydjq"
+voice_id: "UE9k1GQ6PHicyre6jVHo"
 
 model: eleven_v4
 output_format: mp3_44100_128
