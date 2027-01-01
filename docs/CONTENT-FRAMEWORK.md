@@ -60,9 +60,9 @@ God* is a 2002 edition under copyright; #13871 is free to use.
 **Checked by judgement:** context, tone, similar ideas in different words, order, and balance through
 the month.
 
-**Length:** `pace` in the YAML holds the narrator's speed, measured on the four January samples. Those
-four came within 1 second of the estimate. If the narrator changes, `calendar check` says so: make a few
-videos again and update `pace`.
+**Length:** `pace` in the YAML holds the narrator's speed, measured on the four January samples. The
+five videos made so far came within 1.3 seconds of the estimate. If the narrator changes, `calendar check`
+says so: make a few videos again and update `pace`.
 
 ## Copyright test
 

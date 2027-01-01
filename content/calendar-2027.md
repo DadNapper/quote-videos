@@ -8,7 +8,7 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 
 | Date | Title | Format | Theme | Words | Seconds | Approval |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fri 1 | Before You Make a Plan | Original message | New beginnings | 45 | 20 | pending |
+| Fri 1 | Before You Make a Plan | Original message | New beginnings | 45 | 21 | pending |
 | Sat 2 | You May Be Walking Past It | Bible verse (Isaiah 43:19) | Looking toward the future | 53 | 26 | pending |
 | Sun 3 | All Your Might, One Small Thing | Author (Jonathan Edwards) | Purpose | 51 | 25 | pending |
 | Mon 4 | Stay a Little Past the Clock | Bible verse (Psalm 46:10) | Finding peace | 49 | 24 | pending |
@@ -42,7 +42,7 @@ Made from `calendar-2027.yaml` by `daily-notes calendar build`. Make changes the
 
 ### Friday, January 1 (New Year's Day): Before You Make a Plan
 
-**Original message.** New beginnings; also God's presence. 45 words, 20 s (estimate).
+**Original message.** New beginnings; also God's presence. 45 words, 21 s (measured).
 
 > The new year came in quietly, like snow overnight.
 >
