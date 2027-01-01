@@ -137,6 +137,13 @@ class Jitter(Strict):
     rotation: float = Field(0, ge=0, le=5)
 
 
+class Attribution(Strict):
+    """A closing line that starts with a dash, such as "— Isaiah 41:10"."""
+
+    scale: float = Field(0.64, gt=0, le=1)  # of the message's font size
+    opacity: Unit = 0.75  # of the message's opacity
+
+
 class Text(Strict):
     font: Font
     axes: dict[str, float] = {}
@@ -149,6 +156,7 @@ class Text(Strict):
     align: Literal["left", "center", "right"] = "center"
     valign: Literal["top", "middle"] = "middle"
     jitter: Jitter = Jitter()
+    attribution: Attribution = Attribution()
 
     @model_validator(mode="after")
     def _sizes(self):

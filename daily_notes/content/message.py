@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import pairwise
 
 from ..errors import MessageError
@@ -28,6 +28,7 @@ class Word:
     line: int  # the author's own lines and paragraphs, not wrapped lines
     paragraph: int
     shown: str  # as drawn on the note, with curly quotes
+    attribution: bool = False  # part of a closing "— Author" line: shown, never narrated
 
     @property
     def ends_sentence(self) -> bool:
@@ -108,4 +109,8 @@ def parse_message(raw: str) -> Message:
             paragraph += newlines > 1
         words.append(Word(i, text[start:end], start, end, line, paragraph, shown[start:end]))
     assert all(a.end <= b.start for a, b in pairwise(words))
+    closing = [w for w in words if w.line == line]
+    said, credit = text[: closing[0].start], text[closing[0].start :]
+    if credit[0] in "—–-" and all(any(c.isalnum() for c in part) for part in (said, credit)):
+        words[-len(closing) :] = [replace(w, attribution=True) for w in closing]
     return Message(text, tuple(words))

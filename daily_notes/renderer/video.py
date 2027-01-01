@@ -28,16 +28,17 @@ class Scene:
         self.blank = draw_scene(template, layout)
         style = template.text
         self.sprites = [
-            WordSprite.build(w, layout.placement, style.font, style.axes, layout.font_size)
-            for w in layout.words
+            WordSprite.build(w, layout.placement, style.font, style.axes) for w in layout.words
         ]
         self._color = rgb(style.color)
+        faded = style.opacity * style.attribution.opacity
+        self._opacity = [faded if w.attribution else style.opacity for w in layout.words]
 
     def _write(self, canvas: np.ndarray, sprite: WordSprite, progress: float) -> None:
         animation = self.template.animation
         softness = 0.04 if animation.mode == "character" else animation.softness
         alpha = sprite.coverage(progress, softness, animation.style)
-        sprite.blend(canvas, self._color, alpha * self.template.text.opacity)
+        sprite.blend(canvas, self._color, alpha * self._opacity[sprite.index])
 
     def complete(self) -> np.ndarray:
         canvas = self.blank.copy()

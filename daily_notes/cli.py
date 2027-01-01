@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import config
 from .config import Narrator, Settings, load_narrator, load_settings
-from .content.message import normalize, parse_message
+from .content.message import parse_message
 from .errors import ConfigError, DailyNotesError, SpeechError
 from .media import SAMPLE_RATE, MediaTools
 from .pipeline import manifest_path, narrate_message, render_short, render_still, validate_video
@@ -29,7 +29,7 @@ from .speech.importer import (
     is_importable,
     save_narrator,
 )
-from .speech.service import SpeechService, make_provider
+from .speech.service import SpeechService, make_provider, spoken_text
 from .storage.usage import UsageLedger
 from .templates import AnimationMode, Template, load_template, template_names
 
@@ -264,7 +264,7 @@ def _audition(args) -> int:
         return 0
     available = service.provider.voices()
     chosen = [_find_voice(name, available) for name in wanted or ["mock"]]
-    text = normalize(args.text or narrator.audition.text)
+    text = spoken_text(parse_message(args.text or narrator.audition.text), {}).text
 
     if service.provider.paid and not args.yes:
         print(
@@ -305,7 +305,8 @@ def _audition_narrator(
     """One narrator, both as ElevenLabs delivers it and as it will sound in a video."""
     message, media = parse_message(text), MediaTools.locate(settings)
     if ask and service.provider.paid:
-        print(f"This reads {len(message.text)} characters with {narrator.model} (paid once).")
+        count = len(spoken_text(message, narrator.pronunciations).text)
+        print(f"This reads {count} characters with {narrator.model} (paid once).")
         if _ask("Continue? [y/N] ").lower() not in ("y", "yes"):
             print("Nothing was generated.")
             return

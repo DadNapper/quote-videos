@@ -23,9 +23,9 @@ class WordSprite:
 
     @classmethod
     def build(
-        cls, word: PlacedWord, placement: Placement, font: str, axes: dict[str, float], size: float
+        cls, word: PlacedWord, placement: Placement, font: str, axes: dict[str, float]
     ) -> WordSprite:
-        face = load_font(font, axes, size * SCALE)
+        face = load_font(font, axes, word.size * SCALE)
         a, b, c, d = face.getbbox(word.shown, anchor="ls")
         margin = 6
         image = Image.new("L", (math.ceil(c - a) + 2 * margin, math.ceil(d - b) + 2 * margin))

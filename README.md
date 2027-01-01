@@ -110,6 +110,10 @@ Lower it for more natural dynamics, raise it for a louder video.
 
 Straight quotes and apostrophes are drawn curly on the note. The narrator still gets your exact text.
 
+To credit a quote, end with a line that starts with a dash, such as `— Isaiah 41:10`. It is drawn
+smaller and lighter (`text: attribution:` in each template) and appears silently once the quote has been read: the
+narrator does not say it, so it costs nothing.
+
 A blank line in a message starts a new paragraph. A single line break is kept.
 
 ## Cost

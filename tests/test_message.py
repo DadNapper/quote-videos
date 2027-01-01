@@ -53,6 +53,22 @@ def test_quotes_are_curled(typed, drawn):
     assert curl_quotes(typed) == drawn
 
 
+@pytest.mark.parametrize(
+    ("text", "credited"),
+    [
+        ('"Do not fear."\n\n— Isaiah 41:10', ["—", "Isaiah", "41:10"]),
+        ("Keep going.\n-Maya Angelou", ["-Maya", "Angelou"]),
+        ("— Isaiah 41:10", []),
+        ("One thing\n— or two —\nmatters.", []),
+        ("Wait — really?", []),
+        ("Pause.\n—", []),
+        ("...\n— Isaiah", []),
+    ],
+)
+def test_a_closing_line_with_a_dash_is_the_author(text, credited):
+    assert [w.text for w in parse_message(text).words if w.attribution] == credited
+
+
 def test_curly_quotes_are_drawn_but_never_narrated():
     message = parse_message('"Don\'t stop."')
     assert message.text == '"Don\'t stop."'

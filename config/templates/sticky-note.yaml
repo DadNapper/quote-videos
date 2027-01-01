@@ -1,5 +1,5 @@
 name: sticky-note
-description: Warm sticky note in a soft modern serif, on a dark desk, lit by a soft window.
+description: Warm sticky note in an elegant flared serif, on a dark desk, lit by a soft window.
 
 background:
   color: "#24262e"
@@ -25,7 +25,7 @@ note:
   rotation: -1.4          # degrees, clockwise positive
   corner_radius: 5
   curl: 16                # how far the bottom corners lift, px
-  padding: {top: 96, right: 118, bottom: 180, left: 118}
+  padding: {top: 96, right: 118, bottom: 212, left: 118}
   texture: {mottle: 0.01, grain: 0.02, fibers: 420, fiber_strength: 0.05}
 
 shadow:
@@ -34,16 +34,16 @@ shadow:
   ambient: {offset: [16, 38], blur: 42, opacity: 0.55}
 
 text:
-  font: fraunces/Fraunces.ttf
-  axes: {opsz: 144, wght: 430, SOFT: 50, WONK: 0}
+  font: marcellus/Marcellus.ttf
   color: "#2b2733"
   opacity: 0.94
-  size_max: 96
-  size_min: 62
-  line_height: 1.12
+  size_max: 72
+  size_min: 56
+  line_height: 1.2
   paragraph_gap: 0.5
   align: center
   valign: middle
+  attribution: {scale: 0.64, opacity: 0.75}   # a closing "— Author" line
 
 animation:
   mode: word              # word | phrase | line | character
@@ -57,8 +57,7 @@ timing: {intro: 0.5, hold: 2.0}
 
 branding:
   text: My Daily Grace Notes
-  font: fraunces/Fraunces.ttf
-  axes: {opsz: 36, wght: 430, SOFT: 50, WONK: 0}
+  font: marcellus/Marcellus.ttf
   size: 34
   color: "#5a4420"
   opacity: 0.6

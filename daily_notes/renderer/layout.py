@@ -54,7 +54,9 @@ class PlacedWord:
     width: float
     line: int  # line as wrapped on the note
     ink: Box  # visible extent
+    size: float
     tilt: float = 0.0
+    attribution: bool = False
 
 
 @dataclass(frozen=True)
@@ -84,15 +86,15 @@ def compute_layout(message: Message, template: Template) -> Layout:
     lines = message.lines()
     measure = _Measure(template)
 
-    longest = max(message.words, key=lambda w: measure.width(w.shown, style.size_min))
-    if measure.width(longest.shown, style.size_min) > width:
+    longest = max(message.words, key=lambda w: measure.width(w, style.size_min))
+    if measure.width(longest, style.size_min) > width:
         raise LayoutError(
             f"'{longest.text}' is too wide for one line in the '{template.name}' template. "
             "Split or shorten it."
         )
     problems: list[str] = []
     for size in range(style.size_max, style.size_min - 1, -2):
-        if any(measure.width(w.shown, size) > width for w in message.words):
+        if any(measure.width(w, size) > width for w in message.words):
             continue
         rows = _wrap_all(lines, size, width, measure)
         if _height(rows, size, template, measure) <= height:
@@ -143,15 +145,31 @@ def find_problems(layout: Layout, template: Template) -> list[str]:
     return problems
 
 
+Row = list[Word]
+MIN_ATTRIBUTION = 38  # px; smaller is hard to read on a phone
+
+
 class _Measure:
     def __init__(self, template: Template):
         self._style = template.text
 
-    def width(self, text: str, size: float) -> float:
-        return _unit_width(self._style.font, _axes(self._style.axes), text) * size
+    def size(self, word: Word, size: float) -> float:
+        """The word's own font size when the message is set at `size`."""
+        if not word.attribution:
+            return size
+        return min(size, max(size * self._style.attribution.scale, MIN_ATTRIBUTION))
 
-    def ink(self, text: str, size: float) -> Box:
-        return tuple(v * size for v in _unit_ink(self._style.font, _axes(self._style.axes), text))
+    def width(self, word: Word, size: float) -> float:
+        unit = _unit_width(self._style.font, _axes(self._style.axes), word.shown)
+        return unit * self.size(word, size)
+
+    def space(self, row: Row, size: float) -> float:
+        unit = _unit_width(self._style.font, _axes(self._style.axes), " ")
+        return unit * self.size(row[0], size)
+
+    def ink(self, word: Word, size: float) -> Box:
+        unit = _unit_ink(self._style.font, _axes(self._style.axes), word.shown)
+        return tuple(v * self.size(word, size) for v in unit)
 
 
 def _axes(axes: dict[str, float]) -> tuple[tuple[str, float], ...]:
@@ -172,9 +190,6 @@ def _unit_ink(font: str, axes, text: str) -> Box:
     return tuple(v / _EM for v in box)
 
 
-Row = list[Word]
-
-
 def _wrap_all(
     lines: list[Row], size: float, width: float, measure: _Measure
 ) -> list[tuple[Row, bool]]:
@@ -191,8 +206,8 @@ def _wrap_all(
 
 def wrap(words: Row, size: float, width: float, measure: _Measure) -> list[Row]:
     """Break one line into evenly filled rows (dynamic programming, not greedy filling)."""
-    space = measure.width(" ", size)
-    widths = [measure.width(w.shown, size) for w in words]
+    space = measure.space(words, size)
+    widths = [measure.width(w, size) for w in words]
     count = len(words)
     best: list[tuple[float, int]] = [(0.0, count)] * (count + 1)
     for i in range(count - 1, -1, -1):
@@ -231,8 +246,8 @@ def _baselines(rows, size: float, template: Template) -> list[float]:
 
 def _extent(rows, size, template, measure) -> tuple[list[float], float, float]:
     baselines = _baselines(rows, size, template)
-    top = min(measure.ink(w.shown, size)[1] for w in rows[0][0])
-    bottom = baselines[-1] + max(measure.ink(w.shown, size)[3] for w in rows[-1][0])
+    top = min(measure.ink(w, size)[1] for w in rows[0][0])
+    bottom = baselines[-1] + max(measure.ink(w, size)[3] for w in rows[-1][0])
     return baselines, top, bottom
 
 
@@ -262,22 +277,34 @@ def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
     if style.valign == "middle":
         offset += (note_height - pad.top - pad.bottom - text_height) / 2
     left, available = x0 + pad.left, note.width - pad.left - pad.right
-    space = measure.width(" ", size)
     # Seeded by the text, so the same message is always written the same way.
     wobble = random.Random(" ".join(w.text for row, _ in rows for w in row))
 
     placed: list[PlacedWord] = []
     for line, ((row, _), baseline) in enumerate(zip(rows, baselines, strict=True)):
-        widths = [measure.width(w.shown, size) for w in row]
+        widths = [measure.width(w, size) for w in row]
+        space = measure.space(row, size)
         slack = available - sum(widths) - space * (len(row) - 1)
         x = left + {"left": 0, "center": slack / 2, "right": slack}[style.align]
         for word, width in zip(row, widths, strict=True):
             y = baseline + offset + wobble.uniform(-1, 1) * style.jitter.offset
             tilt = wobble.uniform(-1, 1) * style.jitter.rotation
-            a, b, c, d = measure.ink(word.shown, size)
+            a, b, c, d = measure.ink(word, size)
             ink = Placement(tilt, x + width / 2, y).bounds((x + a, y + b, x + c, y + d))
             placed.append(
-                PlacedWord(word.index, word.text, word.shown, x, y, width, line, ink, tilt)
+                PlacedWord(
+                    word.index,
+                    word.text,
+                    word.shown,
+                    x,
+                    y,
+                    width,
+                    line,
+                    ink,
+                    measure.size(word, size),
+                    tilt,
+                    word.attribution,
+                )
             )
             x += width + space
 
@@ -291,7 +318,7 @@ def _place(rows, size: int, template: Template, measure: _Measure) -> Layout:
         y = box[3] - brand.inset
         ink = (x + a, y + b, x + c, y + d)
         name = template.signature
-        signature = PlacedWord(-1, name, name, x, y, width, -1, ink)
+        signature = PlacedWord(-1, name, name, x, y, width, -1, ink, brand.size)
 
     logo = None
     if template.logo:

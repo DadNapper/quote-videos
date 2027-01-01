@@ -38,6 +38,9 @@ text: inside the safe area, on the note, and never touching the message.
 **Curly quotes are for drawing only.** The narrator, timings and manifest keep the message as typed,
 so the change cannot alter a reading or make cached narration be paid for again.
 
+**The author line is shown, not read.** A last line starting with a dash is left out of the narration
+request and written 0.4 s after the speech ends. The closing hold starts after that.
+
 **Text is never shrunk below the template's minimum size.** The message is refused, with an
 estimate of how many words fit.
 

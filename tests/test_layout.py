@@ -5,7 +5,7 @@ from conftest import SAMPLE
 from daily_notes.content.message import parse_message
 from daily_notes.errors import ConfigError, LayoutError
 from daily_notes.renderer.artwork import draw_scene
-from daily_notes.renderer.layout import compute_layout, find_problems
+from daily_notes.renderer.layout import MIN_ATTRIBUTION, compute_layout, find_problems
 from daily_notes.templates import Template, load_template, template_names
 
 LONG = (
@@ -128,3 +128,14 @@ def test_logo_must_be_in_the_brand_folder():
     data["branding"]["logo"]["file"] = "../fonts/kalam/OFL.txt"
     with pytest.raises(ValueError, match="logo file not found"):
         Template.model_validate(data)
+
+
+@pytest.mark.parametrize("name", template_names())
+def test_the_author_is_smaller_than_the_message(name):
+    template = load_template(name)
+    layout = compute_layout(parse_message(SAMPLE + "\n\n— Isaiah 41:10"), template)
+    message = [w.size for w in layout.words if not w.attribution]
+    author = [w.size for w in layout.words if w.attribution]
+    assert set(message) == {layout.font_size}
+    assert len(author) == 3 and len(set(author)) == 1
+    assert MIN_ATTRIBUTION <= author[0] < layout.font_size * 0.75

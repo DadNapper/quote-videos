@@ -40,9 +40,7 @@ def draw_scene(template: Template, layout: Layout) -> np.ndarray:
         brand = template.branding
         from .ink import WordSprite  # local import: ink also uses this module's helpers
 
-        sprite = WordSprite.build(
-            layout.signature, layout.placement, brand.font, brand.axes, brand.size
-        )
+        sprite = WordSprite.build(layout.signature, layout.placement, brand.font, brand.axes)
         sprite.blend(canvas, rgb(brand.color), sprite.mask * brand.opacity)
     canvas += rng.normal(0, template.background.grain, (HEIGHT, WIDTH, 1)).astype(np.float32)
     return np.clip(canvas + 0.5, 0, 255).astype(np.uint8)
