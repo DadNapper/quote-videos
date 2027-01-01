@@ -72,6 +72,17 @@ their manifest. `youtube publish` refuses them, and any video whose text differs
 matters is then YouTube's, not this computer's. API uploads from projects Google has not audited may be
 public since 2 November 2026; older guides say they are locked as private.
 
+**Videos go out at 4 PM Pacific, 7 PM Eastern.** The studies disagree, so this is a slot that does well in
+both time zones. [Buffer](https://buffer.com/resources/best-time-to-post-on-youtube/) (1.8 million videos)
+has 7 PM among its three best times for Shorts on every day but Monday, and Friday 4 PM as the best of all.
+[PostEverywhere](https://posteverywhere.ai/blog/best-time-to-schedule-youtube-shorts) (6,500 Shorts) finds
+evenings weaker, and 3-6 PM average or better on five days. None covers devotional channels, and Buffer adds
+that Shorts keep being shown for weeks, so the time matters less than the video. After a month, compare with
+the channel's own audience times in YouTube Studio. The time is `publish_time` in the calendar.
+
+**The timer uploads everything approved, not one video a day.** The Google app stays in "Testing", where a
+sign-in lasts 7 days. Uploading early means that one sign-in covers a month.
+
 **An upload is written down before the file is sent.** If the connection or the computer fails, the next
 run asks YouTube whether that upload finished, and sends only what is missing. If YouTube no longer
 knows, the owner is asked to look rather than risk publishing twice.

@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import sqlite3
-from contextlib import closing
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
+
+from ..errors import YouTubeError
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS youtube_uploads (
@@ -38,6 +41,18 @@ class UploadLedger:
         connection = sqlite3.connect(self._path)
         connection.execute(_SCHEMA)
         return connection
+
+    @contextmanager
+    def exclusive(self) -> Iterator[None]:
+        """Keeps the timer and a person from uploading the same day at the same moment."""
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        lock = self._path.with_name("youtube-lock.db")
+        with closing(sqlite3.connect(lock, timeout=0, isolation_level=None)) as db:
+            try:
+                db.execute("BEGIN EXCLUSIVE")
+            except sqlite3.OperationalError:
+                raise YouTubeError("Another upload is running. Try again later.") from None
+            yield
 
     def get(self, day: date) -> Upload | None:
         with closing(self._connect()) as db:

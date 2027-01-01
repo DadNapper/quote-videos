@@ -9,6 +9,7 @@ import random
 import re
 import time
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,20 @@ class SessionExpired(YouTubeError):
     """An unfinished upload can no longer be continued, or asked whether it finished."""
 
 
+class UploadLimit(YouTubeError):
+    """No more uploads today. The rest can wait for tomorrow."""
+
+
+class Refused(YouTubeError):
+    """The channel or the sign-in lacks a permission."""
+
+
+@dataclass(frozen=True)
+class Channel:
+    id: str
+    title: str
+
+
 class YouTube:
     def __init__(
         self,
@@ -48,13 +63,13 @@ class YouTube:
         self._attempts = attempts
         self._sleep = sleep
 
-    def channel(self) -> str:
-        """The name of the channel that videos will go to."""
+    def channel(self) -> Channel:
+        """Where videos will go."""
         query = {"part": "snippet", "mine": "true"}
         found = self._request("GET", "/youtube/v3/channels", params=query).json().get("items")
         if not found:
             raise YouTubeError(_HELP["youtubeSignupRequired"])
-        return found[0]["snippet"]["title"]
+        return Channel(found[0]["id"], found[0]["snippet"]["title"])
 
     def start_upload(self, size: int, body: dict[str, Any]) -> str:
         """Register the video's details. Nothing appears on the channel until the file is sent."""
@@ -152,4 +167,9 @@ def _error_from(response: httpx.Response, *, session: bool) -> YouTubeError:
         reason, message = error["errors"][0]["reason"], error["message"]
     except (ValueError, KeyError, IndexError, TypeError):
         reason, message = "", f"HTTP {response.status_code}"
-    return YouTubeError(_HELP.get(reason) or f"YouTube refused the request: {message}")
+    kind = YouTubeError
+    if reason in ("uploadLimitExceeded", "quotaExceeded"):
+        kind = UploadLimit
+    elif reason == "forbidden":
+        kind = Refused
+    return kind(_HELP.get(reason) or f"YouTube refused the request: {message}")

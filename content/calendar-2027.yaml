@@ -14,8 +14,13 @@
 # approval: pending | approved | rejected
 
 year: 2027
-publish_time: "10:00"
+publish_time: "16:00"  # 7 PM Eastern; why: docs/DECISIONS.md
 timezone: America/Los_Angeles
+
+# ElevenLabs' free plan requires this in the title of everything published with its voice.
+# Empty it only for narration made on a paid plan. Videos already on YouTube keep their title.
+# https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+title_credit: elevenlabs.io
 
 # Measured on the finished videos that have measured_seconds. Measure again if the narrator changes.
 pace:
@@ -76,6 +81,7 @@ entries:
     measured_seconds: 22.0
     search: New Year Encouragement After a Hard Year
     keywords: [new year encouragement, new year message, hard year, God sees you, new beginnings]
+    approval: approved
     about: For everyone who got through last year without telling anyone how hard it was.
     note: God carrying his people is a Bible image (Isaiah 46:4), also used in the "Footprints" poem.
 
@@ -92,8 +98,10 @@ entries:
     theme: Looking toward the future
     also: [New beginnings, Hope during difficult times]
     verified: true
+    measured_seconds: 27.0
     search: Isaiah 43:19 on New Beginnings
     keywords: [new beginnings, Isaiah 43:19, God is doing a new thing, hope for the future, bible verse for a new year]
+    approval: approved
     about: What small new thing have you noticed lately? It counts, even if nobody else has seen it.
     note: Spoken to Israel in exile about a way home, so no particular outcome is promised to the viewer.
 
@@ -111,8 +119,10 @@ entries:
     theme: Purpose
     also: [Not giving up, Serving others]
     verified: true
+    measured_seconds: 26.3
     search: Jonathan Edwards on Living with Purpose
     keywords: [living with purpose, Jonathan Edwards, Jonathan Edwards resolutions, Christian purpose, faith in everyday life]
+    approval: approved
     about: A young preacher wrote this down as a promise to himself. Here is one way to keep it on an ordinary day.
     note: His biographer says the resolutions were all written before he was twenty.
 
@@ -128,8 +138,10 @@ entries:
     theme: Finding peace
     also: [Quiet reflection]
     verified: true
+    measured_seconds: 25.7
     search: Psalm 46:10, Be Still and Know
     keywords: [be still, Psalm 46:10, be still and know that I am God, bible verse for peace, quiet time with God]
+    approval: approved
     about: One minute of quiet is enough to begin with. Save this for a day that won't settle down.
     note: In the psalm this is said over nations at war, which makes the stillness stronger.
 
@@ -145,6 +157,7 @@ entries:
     measured_seconds: 21.8
     search: Prayer for Worry and Overthinking
     keywords: [prayer for worry, prayer for anxiety, prayer for overthinking, morning prayer, giving worry to God]
+    approval: approved
     about: For the mornings when worry is awake first. Pray it along with us, or make it your own.
 
   - date: 2027-01-06
@@ -160,8 +173,10 @@ entries:
     theme: Strengthening faith
     also: [Celebrating life, Finding light in darkness]
     verified: true
+    measured_seconds: 25.6
     search: Matthew 2:10 for Epiphany
     keywords: [Epiphany, Matthew 2:10, wise men, star of Bethlehem, bible verse about joy]
+    approval: approved
     about: The wise men celebrated before they reached the door. What small light are you following?
     note: Verse 9 puts the star over the house, and verse 11 is when they go in and see the child.
 
@@ -178,6 +193,7 @@ entries:
     measured_seconds: 22.2
     search: Encouragement for Seasons of Waiting
     keywords: [patience, waiting on God, God's timing, Christian encouragement, when nothing is happening]
+    approval: approved
     about: For anyone in a season where nothing seems to be happening.
     note: Other devotionals also compare waiting with rising dough. The cloth, and not lifting it, is ours.
 
@@ -193,8 +209,10 @@ entries:
     theme: Courage
     also: [Overcoming fear]
     verified: true
+    measured_seconds: 26.7
     search: Psalm 56:3, a Bible Verse for Fear
     keywords: [overcoming fear, Psalm 56:3, when I am afraid, bible verse for fear, trusting God, courage]
+    approval: approved
     about: If you're putting on a brave face today, this one is for you.
     note: The psalm's heading places it when David was held by the Philistines in Gath.
 
@@ -213,6 +231,7 @@ entries:
     measured_seconds: 26.9
     search: Psalm 34:18 for a Broken Heart
     keywords: [broken heart, Psalm 34:18, God is near the brokenhearted, bible verse for heartbreak, comfort for grief]
+    approval: approved
     about: For a heavy heart, or for someone you know who has one. You're welcome to send it to them.
 
   - date: 2027-01-10
@@ -230,8 +249,10 @@ entries:
     theme: Rest
     also: [Surrender]
     verified: true
+    measured_seconds: 25.1
     search: Hannah Whitall Smith on Rest in God
     keywords: [rest in God, Hannah Whitall Smith, Christian's Secret of a Happy Life, bedtime devotional, surrender to God]
+    approval: approved
     about: Something to remember when your head touches the pillow tonight.
     note: >-
       The bed comparison begins in her text, so the reflection leans on the quotation more than most.
@@ -250,8 +271,10 @@ entries:
     theme: Forgiveness
     also: [Kindness, Reconciliation]
     verified: true
+    measured_seconds: 25.7
     search: Ephesians 4:32 on Forgiveness
     keywords: [forgiveness, Ephesians 4:32, how to forgive, bible verse about forgiveness, be kind to one another]
+    approval: approved
     about: Forgiveness can be slow. This is a small place to start. It never means staying where you are being harmed.
     note: The warning about harm is in the description because the narration has no room for it.
 
@@ -265,8 +288,10 @@ entries:
       there too.
     theme: Humility
     also: [Serving others]
+    measured_seconds: 20.7
     search: Encouragement When You Feel Unappreciated
     keywords: [feeling unappreciated, humility, serving others, unseen work, Christian encouragement]
+    approval: approved
     about: To everyone who keeps a family, a church or a workplace standing without being thanked for it.
 
   - date: 2027-01-13
@@ -280,8 +305,10 @@ entries:
     theme: Trusting God's timing
     also: [Waiting on God, Patience]
     verified: true
+    measured_seconds: 27.3
     search: Psalm 27:14 on Waiting for God
     keywords: [waiting on God, Psalm 27:14, God's timing, wait for the Lord, bible verse about patience]
+    approval: approved
     about: Are you waiting on an answer? You're in good company here.
     note: Says the answer is slow, not that it will be the one the viewer wants.
 
@@ -301,6 +328,7 @@ entries:
     measured_seconds: 25.7
     search: G. K. Chesterton on Hope
     keywords: [hope, G. K. Chesterton, Chesterton quotes, hope in hard times, Christian hope]
+    approval: approved
     about: For the days when hope is mostly a matter of getting up and putting the kettle on.
 
   - date: 2027-01-15
@@ -315,8 +343,10 @@ entries:
     theme: Unanswered prayers
     also: [Strength during hardship, God's mercy]
     verified: true
+    measured_seconds: 26.4
     search: 2 Corinthians 12:9 on Unanswered Prayer
     keywords: [unanswered prayer, 2 Corinthians 12:9, my grace is sufficient, strength in weakness, bible verse about grace]
+    approval: approved
     about: For anyone who has prayed the same prayer many times.
     note: Verse 8 says Paul begged three times. The reflection does not promise that trouble will end.
 
@@ -330,8 +360,10 @@ entries:
       of watching you start.
     theme: Second chances
     also: [Forgiving yourself]
+    measured_seconds: 22.5
     search: God's Grace and Second Chances
     keywords: [second chances, God's grace, starting over, forgiving yourself, Christian encouragement]
+    approval: approved
     about: If January hasn't gone the way you planned, there is still plenty of grace in it.
     note: Falls on a Saturday, and still makes sense on any other day.
 
@@ -347,8 +379,10 @@ entries:
     theme: God's unconditional love
     also: [Acceptance]
     verified: true
+    measured_seconds: 26.5
     search: Zephaniah 3:17 on God's Love
     keywords: [God loves you, Zephaniah 3:17, God sings over you, bible verse about God's love, unconditional love]
+    approval: approved
     about: You don't have to earn this one. Just listen.
 
   - date: 2027-01-18
@@ -362,8 +396,10 @@ entries:
     theme: Compassion
     also: [Loving others, Serving others]
     verified: true
+    measured_seconds: 26.7
     search: 1 John 3:18 on Love in Action
     keywords: [love in action, 1 John 3:18, bible verse about love, compassion, serving others]
+    approval: approved
     about: Who came to mind? Go on, we'll wait.
     note: Martin Luther King Jr. Day in the US. It suits a day of service without mentioning him or politics.
 
@@ -377,8 +413,10 @@ entries:
       day is over.
     theme: Marriage and family
     also: [Patience, Kindness]
+    measured_seconds: 21.5
     search: Prayer for Family and Home
     keywords: [prayer for family, prayer for my home, family prayer, prayer for my children, Christian family]
+    approval: approved
     about: A prayer for real families, on real days. Add the names of your own people to it.
 
   - date: 2027-01-20
@@ -394,8 +432,10 @@ entries:
     theme: Acceptance
     also: [God's unconditional love]
     verified: true
+    measured_seconds: 25.1
     search: J. R. Miller on the Love of Jesus
     keywords: [love of Jesus, J. R. Miller, when faith feels weak, Jesus loves you, Christian hope]
+    approval: approved
     about: For the days when your faith feels small.
 
   - date: 2027-01-21
@@ -412,8 +452,10 @@ entries:
     theme: Strength during hardship
     also: [God's presence, Resilience]
     verified: true
+    measured_seconds: 24.6
     search: Isaiah 43:2 for Hard Times
     keywords: [hard times, Isaiah 43:2, when you pass through the waters, bible verse for strength, God is with you]
+    approval: approved
     about: If you're in the middle of something deep this week, keep your feet moving.
 
   - date: 2027-01-22
@@ -426,8 +468,10 @@ entries:
       just lying about.
     theme: Appreciating ordinary moments
     also: [Contentment, Everyday gratitude]
+    measured_seconds: 24.6
     search: Gratitude for Ordinary Days
     keywords: [gratitude, ordinary days, appreciating the little things, thankfulness, Christian encouragement]
+    approval: approved
     about: Look around the room you're in. What would you miss?
 
   - date: 2027-01-23
@@ -441,8 +485,10 @@ entries:
     theme: Trusting God's plan
     also: [Surrender]
     verified: true
+    measured_seconds: 23.9
     search: Proverbs 16:9 on God's Plan
     keywords: [God's plan, Proverbs 16:9, trusting God's plan, when plans change, the Lord directs his steps]
+    approval: approved
     about: Who is in your life today because something didn't go to plan?
 
   - date: 2027-01-24
@@ -458,8 +504,10 @@ entries:
     theme: Spiritual maturity
     also: [Renewal]
     verified: true
+    measured_seconds: 30.6
     search: 2 Corinthians 4:16 on Inner Renewal
     keywords: [renewed day by day, 2 Corinthians 4:16, do not lose heart, bible verse about aging, spiritual growth]
+    approval: approved
     about: For anyone who has had words with their knees this morning.
 
   - date: 2027-01-25
@@ -475,8 +523,10 @@ entries:
     theme: Surrender
     also: [Releasing worry]
     verified: true
+    measured_seconds: 26.1
     search: George MacDonald on Worry About Tomorrow
     keywords: [worry about tomorrow, George MacDonald, George MacDonald quotes, trusting God with the future, surrender to God]
+    approval: approved
     about: Tomorrow is heavier than it looks. You were never meant to carry it today.
     note: >-
       "He" is God in the sermon this comes from, and the reflection says so at once. The line is spoken by
@@ -493,8 +543,10 @@ entries:
     theme: Everyday gratitude
     also: [Comfort during suffering]
     verified: true
+    measured_seconds: 27.1
     search: 1 Thessalonians 5:18 on Gratitude
     keywords: [give thanks, 1 Thessalonians 5:18, gratitude in hard times, bible verse about gratitude, thankfulness]
+    approval: approved
     about: Gratitude doesn't have to pretend. Name one thing, however small.
     note: The difference between "in" and "for" is a familiar point in sermons. The wording is ours.
 
@@ -508,8 +560,10 @@ entries:
       back in.
     theme: Overcoming discouragement
     also: [Waiting on God, Not giving up]
+    measured_seconds: 22.3
     search: Encouragement to Keep Going
     keywords: [keep going, do not give up, feeling discouraged, Christian encouragement, hope in hard times]
+    approval: approved
     about: For the low hours. Stay a little longer.
 
   - date: 2027-01-28
@@ -523,8 +577,10 @@ entries:
     theme: Faith during uncertainty
     also: [Wisdom]
     verified: true
+    measured_seconds: 23.4
     search: Psalm 119:105 on God's Guidance
     keywords: [God's guidance, Psalm 119:105, your word is a lamp to my feet, bible verse for guidance, faith in uncertainty]
+    approval: approved
     about: What is the next right thing for you? That may be all you need to know today.
     note: The thought is a familiar one in sermons. The wording is ours.
 

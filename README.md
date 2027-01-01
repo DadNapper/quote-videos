@@ -3,7 +3,7 @@
 Write a short message; get a narrated YouTube Short in which the words appear on a note
 as they are spoken.
 
-**Status: Phase 2**, publishing to YouTube by hand. Nothing is uploaded unless you answer yes.
+**Status: Phase 2**, publishing to YouTube. Nothing is uploaded unless you approve the day or answer yes.
 See [ROADMAP.md](ROADMAP.md) for what comes next and [docs/DECISIONS.md](docs/DECISIONS.md) for
 why it works the way it does.
 
@@ -92,7 +92,9 @@ timings, layout and validation result.
 | `voices list`, `voices audition` | Find and compare narrators |
 | `usage` | Paid characters used this month |
 | `calendar build`, `check`, `render DATE` | Plan the year, check it, make one day's video |
+| `calendar review`, `calendar approve` | Watch the finished videos on one page, allow them to be published |
 | `youtube login`, `youtube publish [DATE]` | Connect the channel, upload one day's video |
+| `youtube auto`, `youtube status` | Schedule all approved days (the timer runs this), see where each day stands |
 
 Animation modes: `word` (default), `phrase`, `line`, `character`.
 
@@ -145,7 +147,7 @@ stays at the end (`hold`). The pause between the pages is `pauses: page:` in `co
 `daily-notes calendar build` to update the review document and the JSON beside it.
 `daily-notes calendar check --sources` compares every verse and quote with its published source.
 `daily-notes calendar render 2027-01-09` makes one day's video in `output/calendar/`; add
-`--provider mock` for a free one with placeholder sound. Videos are not made or published automatically.
+`--provider mock` for a free one with placeholder sound. Videos are not made automatically, and only approved ones are published.
 See [docs/CONTENT-FRAMEWORK.md](docs/CONTENT-FRAMEWORK.md) for the rules.
 
 ## Publish to YouTube
@@ -182,7 +184,34 @@ time, with this computer on or off. After that time it is public at once. The qu
 
 Running the command again never uploads a day twice, and continues an upload that was interrupted.
 Custom thumbnails need a [phone-verified channel](https://www.youtube.com/verify).
-`config/youtube.yaml` holds the category and the "made for kids" and "AI use" answers.
+`config/youtube.yaml` holds the channel's ID, the category and the "made for kids" and "AI use" answers.
+A sign-in to any other channel is refused.
+
+### Publish automatically
+
+Once a month:
+
+```bash
+daily-notes calendar review            # makes output/calendar/index.html, to watch every video
+daily-notes calendar approve --all --except 2027-01-09
+daily-notes youtube login              # the sign-in lasts 7 days
+daily-notes youtube auto               # or wait for the timer
+```
+
+Every day at 9:00 a timer runs `youtube auto`. It uploads up to 10 approved days as private, each with its
+publish time, so a month is on YouTube within three or four days. From then on YouTube publishes them by
+itself: the computer may be off and the sign-in may expire. A day that passes unapproved is skipped.
+Changing an entry after its upload does not change the video on YouTube.
+
+If one of the next 3 days is not ready, a Windows notification appears. To install the timer:
+
+```bash
+cp deploy/grace-notes-*.service deploy/grace-notes-*.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now grace-notes-upload.timer
+journalctl --user -u grace-notes-upload -n 30      # what the last run did
+systemctl --user disable --now grace-notes-upload.timer    # stop it
+```
 
 ## Cost
 

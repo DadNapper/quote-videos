@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from collections.abc import Iterable
 from datetime import date, timedelta
 from itertools import combinations
 from pathlib import Path
@@ -262,6 +263,7 @@ class Calendar(Strict):
     year: int
     publish_time: str = Field(pattern=r"^\d\d:\d\d$")
     timezone: str
+    title_credit: str = ""  # ends every YouTube title
     pace: Pace
     sources: dict[str, Source]
     entries: tuple[Entry, ...] = Field(min_length=1)
@@ -280,6 +282,18 @@ def load_calendar(path: Path = CALENDAR) -> Calendar:
         return Calendar.model_validate(load_yaml(path))
     except ValidationError as error:
         raise ConfigError(describe_validation(path.name, error)) from None
+
+
+def with_approval(text: str, days: Iterable[date]) -> str:
+    """The calendar file with these days approved. Everything else, comments included, is kept."""
+    for day in days:
+        start = text.index(f"  - date: {day}\n")
+        end = text.find("\n  - date: ", start)
+        end = len(text) if end < 0 else end
+        entry = re.sub(r"^    approval: .*\n", "", text[start:end], flags=re.MULTILINE)
+        entry = entry.replace("\n    about: ", "\n    approval: approved\n    about: ", 1)
+        text = text[:start] + entry + text[end:]
+    return text
 
 
 def find_problems(calendar: Calendar, template: Template) -> list[str]:
@@ -327,11 +341,11 @@ def _entry_problems(entry: Entry, calendar: Calendar, template: Template) -> lis
         compute_pages(parse_message(entry.message), template)
     except DailyNotesError as error:
         found.append(f"does not fit the note: {error}")
-    if len(youtube_title(entry)) > MAX_TITLE:
+    if len(youtube_title(entry, calendar)) > MAX_TITLE:
         found.append(f"the YouTube title is over {MAX_TITLE} characters.")
     if len(youtube_description(entry, calendar)) > MAX_DESCRIPTION:
         found.append(f"the YouTube description is over {MAX_DESCRIPTION} characters.")
-    if re.search("[<>]", youtube_title(entry) + youtube_description(entry, calendar)):
+    if re.search("[<>]", youtube_title(entry, calendar) + youtube_description(entry, calendar)):
         found.append("YouTube does not allow < or > in a title or description.")
     found += _keyword_problems(entry)
 
@@ -383,8 +397,8 @@ def similarity(a: str, b: str) -> float:
     return len(first & second) / max(len(first | second), 1)
 
 
-def youtube_title(entry: Entry) -> str:
-    return f"{entry.title} | {entry.search}"
+def youtube_title(entry: Entry, calendar: Calendar) -> str:
+    return " | ".join(filter(None, (entry.title, entry.search, calendar.title_credit)))
 
 
 def hashtags(entry: Entry) -> list[str]:
@@ -461,7 +475,7 @@ def to_records(calendar: Calendar, template: Template) -> list[dict]:
                 "adaptation": entry.adapted,
                 "copyright_status": rights,
                 "verification_status": entry.verification,
-                "youtube_title": youtube_title(entry),
+                "youtube_title": youtube_title(entry, calendar),
                 "youtube_description": youtube_description(entry, calendar),
                 "youtube_tags": youtube_tags(entry),
                 "hashtags": hashtags(entry),

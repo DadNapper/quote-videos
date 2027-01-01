@@ -1,0 +1,11 @@
+# Copied to ~/.config/systemd/user. See "Publish automatically" in README.md.
+[Unit]
+Description=Schedule My Daily Grace Notes videos every day
+
+[Timer]
+OnCalendar=*-*-* 09:00
+# A run missed while the computer was off happens as soon as it is back.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

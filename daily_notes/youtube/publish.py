@@ -17,17 +17,19 @@ from pydantic import Field, ValidationError
 
 from ..config import ROOT, Strict, describe_validation, load_yaml
 from ..content.calendar import Calendar, Entry, youtube_description, youtube_tags, youtube_title
+from ..content.message import parse_message
 from ..errors import ConfigError, YouTubeError
 from ..media import MediaTools
 from ..pipeline import manifest_path, render_stills, validate_video
 from ..storage.uploads import UploadLedger
 from ..templates import load_template
-from .client import SessionExpired, YouTube
+from .client import Channel, SessionExpired, YouTube
 
 PROCESSING_SECONDS = 600
 
 
 class YouTubeOptions(Strict):
+    channel_id: str = Field(pattern=r"^UC[\w-]{22}$")
     category_id: str = Field("22", pattern=r"^\d+$")
     language: str = "en"
     made_for_kids: bool
@@ -40,6 +42,39 @@ def load_youtube_options(path: Path | None = None) -> YouTubeOptions:
         return YouTubeOptions.model_validate(load_yaml(path))
     except ValidationError as error:
         raise ConfigError(describe_validation(path.name, error)) from None
+
+
+def right_channel(youtube: YouTube, options: YouTubeOptions) -> Channel:
+    channel = youtube.channel()
+    if channel.id != options.channel_id:
+        raise YouTubeError(
+            f"You are signed in to the channel '{channel.title}', which is not the one in "
+            "config/youtube.yaml. Run `daily-notes youtube login` and choose the other channel."
+        )
+    return channel
+
+
+def due(entry: Entry, calendar: Calendar) -> datetime:
+    local = datetime.fromisoformat(f"{entry.date}T{calendar.publish_time}")
+    return local.replace(tzinfo=ZoneInfo(calendar.timezone))
+
+
+def check_finished(entry: Entry, video: Path) -> dict[str, Any]:
+    """The video's record, if it was really made from the entry as it is now."""
+    again = f"Run `daily-notes calendar render {entry.date}`."
+    try:
+        manifest = json.loads(manifest_path(video).read_text("utf-8"))
+    except (OSError, ValueError):
+        manifest = None
+    if manifest is None or not video.is_file():
+        raise YouTubeError(f"There is no finished video at {video}. {again}")
+    if not manifest.get("publishable"):
+        raise YouTubeError(f"{video.name} has placeholder sound or failed its checks. {again}")
+    message = parse_message(entry.message)
+    # The record keeps the text without its page breaks, and lists the pages beside it.
+    if manifest["message"] != message.text or len(manifest["pages"]) != len(message.pages()):
+        raise YouTubeError(f"The calendar text has changed since {video.name} was made. {again}")
+    return manifest
 
 
 @dataclass(frozen=True)
@@ -71,23 +106,12 @@ def make_plan(
         raise YouTubeError(f"The entry for {entry.date} is marked as rejected.")
     if entry.sourced and not entry.verified:
         raise YouTubeError(f"The quotation for {entry.date} has not been verified.")
-    again = f"Run `daily-notes calendar render {entry.date}`."
-    try:
-        manifest = json.loads(manifest_path(video).read_text("utf-8"))
-    except (OSError, ValueError):
-        raise YouTubeError(f"There is no finished video at {video}. {again}") from None
-    if not video.is_file():
-        raise YouTubeError(f"There is no finished video at {video}. {again}")
-    if not manifest.get("publishable"):
-        raise YouTubeError(f"{video.name} has placeholder sound or failed its checks. {again}")
-    if manifest["message"] != entry.message:
-        raise YouTubeError(f"The calendar text has changed since {video.name} was made. {again}")
+    manifest = check_finished(entry, video)
     report = validate_video(media, video, manifest)
     if not report.passed:
         raise YouTubeError(f"{video.name} failed its checks. {'; '.join(report.failures)}")
 
-    due = datetime.fromisoformat(f"{entry.date}T{calendar.publish_time}")
-    due = due.replace(tzinfo=ZoneInfo(calendar.timezone))
+    at = due(entry, calendar)
     status: dict[str, Any] = {
         "privacyStatus": "private",
         "selfDeclaredMadeForKids": options.made_for_kids,
@@ -95,16 +119,16 @@ def make_plan(
     }
     if private:
         when = "PRIVATE: only you can see it, until you change that in YouTube Studio"
-    elif due > (now or datetime.now(UTC)):
-        status["publishAt"] = due.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-        when = f"SCHEDULED: YouTube makes it public on {due:%A %B} {due.day} at {due:%H:%M %Z}"
+    elif at > (now or datetime.now(UTC)):
+        status["publishAt"] = at.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        when = f"SCHEDULED: YouTube makes it public on {at:%A %B} {at.day} at {at:%H:%M %Z}"
     else:
         status["privacyStatus"] = "public"
         when = "PUBLIC: everyone can see it as soon as it is uploaded"
 
     body = {
         "snippet": {
-            "title": youtube_title(entry),
+            "title": youtube_title(entry, calendar),
             "description": youtube_description(entry, calendar),
             "tags": youtube_tags(entry),
             "categoryId": options.category_id,

@@ -1,5 +1,8 @@
 # How videos are declared on YouTube. Titles, descriptions and tags come from the calendar.
 
+# The only channel videos may go to. Any other sign-in is refused. My Daily Grace Notes:
+channel_id: UCRPv2bcddGvfutGlZSfDsdQ
+
 category_id: "22"        # People & Blogs. 27 is Education, 24 is Entertainment
 language: en             # of the title, description and narration
 

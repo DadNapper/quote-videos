@@ -214,6 +214,13 @@ def test_both_outputs_come_from_the_same_record():
     assert record["youtube_title"] in page
 
 
+def test_a_credit_the_narrator_requires_ends_the_title():
+    planned = calendar(original())
+    plain = to_records(planned, NOTE)[0]["youtube_title"]
+    credited = planned.model_copy(update={"title_credit": "elevenlabs.io"})
+    assert to_records(credited, NOTE)[0]["youtube_title"] == f"{plain} | elevenlabs.io"
+
+
 def test_a_quotation_gets_its_own_page_and_an_original_flows_on():
     quoted = parse_message(verse().message)
     assert len(quoted.pages()) == 2

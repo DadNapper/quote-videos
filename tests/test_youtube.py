@@ -14,10 +14,13 @@ from PIL import Image
 from test_calendar import calendar, original, verse
 
 from daily_notes import cli, config
+from daily_notes.content.calendar import load_calendar, with_approval
+from daily_notes.content.message import parse_message
 from daily_notes.errors import ConfigError, YouTubeError
 from daily_notes.pipeline import manifest_path
 from daily_notes.storage.uploads import UploadLedger
 from daily_notes.validation.checks import Report
+from daily_notes.youtube import automatic
 from daily_notes.youtube import publish as publishing
 from daily_notes.youtube.auth import SCOPES, GoogleSignIn
 from daily_notes.youtube.client import YouTube
@@ -32,8 +35,14 @@ from daily_notes.youtube.publish import (
 
 DAY = date(2027, 1, 1)
 FILE = bytes(range(256)) * 40
-OPTIONS = YouTubeOptions(made_for_kids=False, ai_disclosure=True)
+CHANNEL_ID = "UC" + "a" * 22
+OPTIONS = YouTubeOptions(channel_id=CHANNEL_ID, made_for_kids=False, ai_disclosure=True)
 BEFORE, AFTER = datetime(2027, 1, 1, 17, 59, tzinfo=UTC), datetime(2027, 1, 1, 18, 1, tzinfo=UTC)
+
+
+def refusal(reason):
+    error = {"message": "Raw text", "errors": [{"reason": reason}]}
+    return httpx.Response(403, json={"error": error})
 
 
 class FakeYouTube:
@@ -45,6 +54,9 @@ class FakeYouTube:
         self.lose_reply = False
         self.expired = False
         self.states = ["processing", "succeeded"]
+        self.channel_id = CHANNEL_ID
+        self.daily_limit = 100
+        self.thumbnails_allowed = True
 
     def client(self):
         transport = httpx.MockTransport(self.handle)
@@ -55,6 +67,8 @@ class FakeYouTube:
         assert request.headers["authorization"] == "Bearer token"
         path = request.url.path
         if path == "/upload/youtube/v3/videos":
+            if len(self.videos) >= self.daily_limit:
+                return refusal("uploadLimitExceeded")
             session = f"https://www.googleapis.com/session/{len(self.sessions)}"
             body = json.loads(request.content)
             assert request.url.params["part"] == ",".join(body)
@@ -64,12 +78,15 @@ class FakeYouTube:
         if path.startswith("/session/"):
             return self.receive(request, self.sessions[str(request.url)])
         if path == "/youtube/v3/channels":
-            return httpx.Response(200, json={"items": [{"snippet": {"title": "My Channel"}}]})
+            item = {"id": self.channel_id, "snippet": {"title": "My Channel"}}
+            return httpx.Response(200, json={"items": [item]})
         if path == "/youtube/v3/videos":
             state = self.states.pop(0) if len(self.states) > 1 else self.states[0]
             item = {"processingDetails": {"processingStatus": state}}
             return httpx.Response(200, json={"items": [item]})
         if path == "/upload/youtube/v3/thumbnails/set":
+            if not self.thumbnails_allowed:
+                return refusal("forbidden")
             self.thumbnails[request.url.params["videoId"]] = request.content
             return httpx.Response(200, json={})
         raise AssertionError(path)
@@ -111,6 +128,18 @@ def ledger(tmp_path):
     return UploadLedger(tmp_path / "notes.db")
 
 
+def made_from(entry):
+    """What the renderer records about a video."""
+    message = parse_message(entry.message)
+    pages = [{} for _ in message.pages()]
+    return {
+        "publishable": True,
+        "message": message.text,
+        "pages": pages,
+        "template": "sticky-note",
+    }
+
+
 def report(passed):
     return Report([("audible", passed, "-20 dB RMS")])
 
@@ -125,7 +154,7 @@ def plan_for(tmp_path, monkeypatch):
         entry = entry or original()
         video = tmp_path / "day.mp4"
         video.write_bytes(file)
-        record = {"publishable": True, "message": entry.message, "template": "sticky-note"}
+        record = made_from(entry)
         manifest_path(video).write_text(json.dumps(record | (manifest or {})), "utf-8")
         return make_plan(entry, calendar(entry), OPTIONS, None, video, now=now, **options)
 
@@ -166,6 +195,12 @@ def test_private_is_never_scheduled(plan_for, now):
 def test_unfit_videos_are_refused(plan_for, entry, manifest, problem):
     with pytest.raises(YouTubeError, match=problem):
         plan_for(entry, manifest=manifest)
+
+
+def test_a_quotation_on_two_pages_is_accepted_until_its_pages_change(plan_for):
+    assert plan_for(verse()).video.exists()
+    with pytest.raises(YouTubeError, match="has changed"):
+        plan_for(verse(), manifest={"pages": [{}]})
 
 
 def test_a_damaged_video_is_refused(plan_for, monkeypatch):
@@ -256,8 +291,7 @@ def test_the_thumbnail_is_the_finished_first_page():
 
 def test_google_problems_are_explained():
     def reply(reason):
-        error = {"message": "Raw text", "errors": [{"reason": reason}]}
-        transport = httpx.MockTransport(lambda _: httpx.Response(403, json={"error": error}))
+        transport = httpx.MockTransport(lambda _: refusal(reason))
         http = httpx.Client(transport=transport, base_url="https://x")
         return YouTube("token", client=http, sleep=lambda _: None)
 
@@ -328,6 +362,138 @@ def test_retrying_a_thumbnail_does_not_suggest_a_second_upload(command, server, 
     server.states = ["succeeded"]
     assert command() == 0
     assert len(server.videos) == len(server.thumbnails) == 1
+
+
+def test_the_wrong_channel_is_refused(command, server, capsys):
+    server.channel_id = "UC" + "b" * 22
+    assert command(answer="y") == 1
+    assert not server.sessions
+    assert "not the one in config/youtube.yaml" in capsys.readouterr().err
+
+
+def test_two_uploads_never_run_together(command, server, tmp_path, capsys):
+    with UploadLedger(tmp_path / "daily-notes.db").exclusive():
+        assert command(answer="y") == 1
+    assert not server.sessions
+    assert "Another upload is running" in capsys.readouterr().err
+    assert command(answer="y") == 0
+
+
+# --- the daily job ---
+
+
+@pytest.fixture
+def job(server, ledger, tmp_path, monkeypatch):
+    """Runs the job over January 1, 2, 3... with the given approvals, at 9:59 on January 1."""
+    monkeypatch.setattr(publishing, "validate_video", lambda *_: report(True))
+    monkeypatch.setattr(publishing, "_thumbnail", lambda *_: b"picture")
+    monkeypatch.setattr(publishing.time, "sleep", lambda _: None)
+    server.states = ["succeeded"]
+    said = []
+
+    def run(*approvals, now=BEFORE, without=(), connect=server.client):
+        entries = [original(date=date(2027, 1, n), approval=a) for n, a in enumerate(approvals, 1)]
+        planned = calendar(*entries)
+
+        def plan(entry):
+            video = tmp_path / f"{entry.date}.mp4"
+            if entry.date.day not in without:
+                video.write_bytes(FILE + str(entry.date).encode())
+                record = made_from(entry)
+                manifest_path(video).write_text(json.dumps(record), "utf-8")
+            return make_plan(entry, planned, OPTIONS, None, video, now=now)
+
+        return automatic.run(planned, ledger, plan, connect, said.append, now=now)
+
+    run.said = said
+    return run
+
+
+YES, WAIT, NO = "approved", "pending", "rejected"
+
+
+def test_the_job_schedules_approved_days_only(job, server):
+    problems = job(YES, WAIT, NO, YES)
+    times = [v["body"]["status"] for v in server.videos]
+    assert [t["publishAt"][:10] for t in times] == ["2027-01-01", "2027-01-04"]
+    assert all(t["privacyStatus"] == "private" for t in times)
+    assert problems == [
+        "2027-01-02: waits for your approval."
+    ]  # a rejected day is meant to be empty
+
+
+def test_the_job_never_publishes_late_or_twice(job, server):
+    assert job(YES, YES, YES, YES, YES, now=AFTER) == []
+    assert [v["body"]["status"]["publishAt"][8:10] for v in server.videos] == [
+        "02",
+        "03",
+        "04",
+        "05",
+    ]
+    assert job(YES, YES, YES, YES, YES, now=AFTER) == []
+    assert len(server.videos) == len(server.thumbnails) == 4
+
+
+def test_the_job_needs_no_sign_in_when_there_is_nothing_to_do(job):
+    job(YES, YES, YES, YES)
+
+    def expired():
+        raise YouTubeError("Sign in again.")
+
+    assert job(YES, YES, YES, YES, connect=expired) == []
+
+
+def test_an_expired_sign_in_is_reported_while_days_wait(job, server):
+    def expired():
+        raise YouTubeError("Sign in again.")
+
+    assert job(YES, YES, YES, YES, connect=expired)[0] == "Sign in again."
+    assert not server.videos
+
+
+def test_a_missing_video_does_not_hold_up_the_others(job, server):
+    problems = job(YES, YES, YES, YES, without=(2,))
+    assert len(server.videos) == 3
+    assert "no finished video" in problems[0]
+
+
+def test_the_daily_limit_is_no_problem_while_the_next_days_are_up(job, server):
+    server.daily_limit = 5
+    assert job(*[YES] * 8) == []
+    server.daily_limit = 100
+    assert job(*[YES] * 8) == []
+    assert len(server.videos) == 8
+
+
+def test_refused_thumbnails_are_mentioned_once_and_are_no_failure(job, server):
+    server.thumbnails_allowed = False
+    assert job(YES, YES, YES, YES) == []
+    assert sum("Thumbnails" in line for line in job.said) == 1
+    server.thumbnails_allowed = True
+    job(YES, YES, YES, YES)
+    assert len(server.thumbnails) == 4
+
+
+def test_the_end_of_the_calendar_is_announced(job):
+    assert job(YES, YES) == [
+        "2027-01-03: the calendar has no entry.",
+        "2027-01-04: the calendar has no entry.",
+    ]
+
+
+def test_approving_changes_nothing_else_in_the_file(tmp_path):
+    old = load_calendar.__defaults__[0].read_text("utf-8")
+    old = old.replace("    approval: approved\n", "")
+    new = with_approval(
+        with_approval(old, [date(2027, 1, 2)]), [date(2027, 1, 2), date(2027, 1, 31)]
+    )
+    added = [line for line in new.splitlines() if line == "    approval: approved"]
+    assert len(added) == 2
+    assert new.replace("    approval: approved\n", "") == old
+    copy = tmp_path / "calendar.yaml"
+    copy.write_text(new, "utf-8")
+    approved = [e.date.day for e in load_calendar(copy).entries if e.approval == "approved"]
+    assert approved == [2, 31]
 
 
 # --- signing in ---
